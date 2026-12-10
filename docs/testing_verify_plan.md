@@ -59,7 +59,7 @@
 | T4.1 | 训练收敛 | 查看 `n10_s1/train.log` 的 loss | 整体下降，没有 NaN |
 | T4.2 | 评估是确定的 | 对 `n10_s1` 的 checkpoint 用种子 1000 再评估一次（输出到临时目录） | 两次的 `pc_success` 和 `avg_max_reward` 完全相同（如果不同，记录差异大小，写进局限性） |
 | T4.3 | 评估起始状态相同 | `eval_info.json` 不保存每回合种子（只有按回合顺序的列表），所以对比两个不同 run 的前 10 个评估视频的首帧 | 首帧逐一相同（源码 `lerobot_eval.py` 第 583 行：第 i 回合 = `start_seed + i`） |
-| T4.3b | 离线误差合理 | 查看 `n10_s1/val_curve.csv` | 数值有限；`train_l1` ≤ `val_l1`（通常如此）；20k 的 `train_l1` 与训练日志末尾的 `l1_loss` 量级一致 |
+| T4.3b | 离线误差合理 | 查看 `n10_s1/val_curve.csv` | 8 行（5k…40k）；数值有限；`train_l1` ≤ `val_l1`（通常如此）。注意：不要与训练日志的 `l1_loss` 比较（口径不同，见实现计划 4.4） |
 | T4.4 | 训练种子确实起作用 | 等 `n10_s2` 完成后对比 `n10_s1` | 两者的 loss 曲线不完全相同 |
 | T4.5 | 回合数正确 | `eval_info.json` 中逐回合记录的条数 | = 50 |
 | T4.6 | 机会水平基线 | `python scripts/chance_baseline.py`：用与 `lerobot-eval` **相同的种子方式**，对 50 个评估起始位置分别跑"随机动作"和"原地不动"两种策略 | 得到两种基线的成功率和 `avg_max_reward`，写入 `outputs/chance_baseline.csv`；报告的图中画为参考线 |
@@ -130,3 +130,5 @@
 | T4.2 | 2026-12-10 | 通过（提前完成） | GPU 评估不可复现；改为 CPU 评估后，同一模型两次评估逐位相同 |
 | T4.3 | 2026-12-10 | 通过（提前完成） | 评估第 0–4 回合的初始状态与 `chance_baseline_episodes.csv` 中种子 1000–1004 的初始奖励完全一致（如 0.016161…、0、…），确认第 i 回合 = 种子 1000 + i |
 | 可复现性 | 2026-12-10 | 通过 | 两次完整冒烟测试：模型权重哈希、训练 loss、`episodes.csv` 逐字节相同 |
+| offline_val | 2026-12-10 | 通过 | 冒烟测试模型：留出集 758 帧、训练帧 1,347 帧；手算误差与 `ACTPolicy.forward` 的 `l1_loss` 一致（0.845609）；重跑 `val_curve.csv` 逐字节相同；接入流程后 `offline_val_ok = true`，`aggregate` 正确生成 `val_curves.csv` |
+| G1 | 2026-12-10 | 通过 | "训练 → 解析日志 → 评估 → 离线误差 → metrics.json → aggregate" 全流程跑通 |

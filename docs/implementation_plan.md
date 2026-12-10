@@ -30,10 +30,10 @@
 | 环境 | `pusht`，`obs_type` 用 LeRobot 默认（预期 `pixels_agent_pos`） | 以训练输出的 `train_config.json` 为准并写入 manifest |
 | 策略 | ACT，LeRobot 默认配置 | 唯一的修改见下面的 `n_action_steps` |
 | `n_action_steps` | **10**（预先决定，不根据结果调） | 默认值 100 接近 PushT 一条示范的长度（约 125 步），几乎是开环执行。10 步 ≈ 1 秒（10 fps）。`chunk_size` 保持默认 |
-| 训练步数 | 20,000（可在冒烟测试后**统一**下调，见第 5 节） | 所有 N 相同 |
+| 训练步数 | **40,000**（决策门 G2 按冒烟测试计时决定，见变更记录） | 所有 N 相同 |
 | 批大小 | 8 | |
 | 训练日志频率 | 每 100 步（`--log_freq=100`） | 每个 run 得到 200 个点的训练曲线 |
-| checkpoint | 每 5,000 步（5k、10k、15k、20k） | 用于离线留出集误差；评估成功率只用 20k 那个 |
+| checkpoint | 每 5,000 步（5k、10k、…、40k，共 8 个） | 用于离线留出集误差；评估成功率只用 40k 那个 |
 | 训练种子 | 1, 2, 3 | |
 | 评估回合 | 50 | |
 | 评估种子 | 1000 | 第 i 回合用种子 1000 + i（已在 `lerobot_eval.py` 第 583 行确认），所有模型面对同一批起始状态 |
@@ -196,11 +196,12 @@ lerobot-eval \
 ### 4.4 `scripts/offline_val.py`
 
 - 对 run 的每个 checkpoint，加载策略（含保存下来的预处理器），在留出集 episode 200–205 的全部帧上，以 `policy.eval()` 和 `torch.no_grad()` 计算：
-  - `val_l1`：预测动作块与真实动作块的 L1 误差（与训练 `l1_loss` 同口径，在归一化空间）；
+  - `val_l1`：预测动作块与真实动作块的 L1 误差（归一化空间，忽略填充步，与 `ACTPolicy.forward` 的 `l1_loss` 公式相同——已在一个批次上核对到 1e-6）；
   - `val_l1_first`：动作块第 1 步的 L1 误差（与实际执行最相关）；
-  - 同时在**训练子集**上随机抽同样数量的帧算 `train_l1`，用来与 `val_l1` 对比，判断过拟合。
-- 固定随机种子 0 选帧，批大小 64。
-- 风险：0.7.0 的策略加载和预处理接口需在冒烟测试中确认；如果 2 小时内做不通，这一步降级为可选，报告中改用训练 loss 和等效轮数讨论过拟合。
+  - 同时在**训练子集**上最多抽 2,000 帧（N=10 时为全部 1,347 帧）算 `train_l1`、`train_l1_first`，用来与 `val_l1` 对比，判断过拟合。
+- **口径说明：** eval 模式下 ACT 用零向量作为 VAE 隐变量、关闭 dropout，与部署时一致；而训练日志里的 `l1_loss` 是 train 模式（用 VAE 后验隐变量、开 dropout）算的，两者不可直接比较。所以过拟合判断只比较本脚本算出的 `train_l1` 与 `val_l1`。
+- 固定随机种子 0 选帧，批大小 64，在 GPU 上运行，开启 cuDNN 确定性；帧只解码一次，所有 checkpoint 用完全相同的批次。重跑结果逐字节相同。
+- 冒烟测试：2 个 checkpoint 用时约 17 秒；40k 步时 8 个 checkpoint 预计约 1 分钟。
 
 ### 4.5 `scripts/aggregate.py`
 
@@ -266,7 +267,8 @@ T 的估计和各决策门的决定要写入第 8 节的变更记录。
 | 2026-12-10 | 评估加 `--eval.use_async_envs=false` | 冒烟测试：异步环境要用 `forkserver` 启动子进程，Windows 不支持（`ValueError: cannot find context for 'forkserver'`）。PushT 每秒约 550 步，同步执行无明显影响 |
 | 2026-12-10 | 训练加 `--cudnn_deterministic=true`；评估改在 **CPU** 上运行，并通过 `scripts/lerobot_eval_det.py` 启动 | 冒烟测试：同一种子重跑，训练 loss 和评估结果都不同。开启 cuDNN 确定性后训练逐位相同（模型权重哈希一致）。评估在 GPU 上即使开启全部确定性开关仍有差异（同一模型两次的单回合最大奖励 0.134 和 0.117），在 CPU 上逐位相同，且速度一样（每回合约 1.05 s）。现在整个流程端到端可复现：两次完整运行的权重、loss、`episodes.csv` 逐字节相同 |
 | 2026-12-10 | `common.py` 在导入时把 `HF_HOME` 默认设为 `D:\cache\huggingface` | 冒烟测试中，在 `setx` 之前打开的终端里运行时，主进程把数据集缓存写到了 C 盘（已删除那两个新建目录） |
-| 2026-12-10 | **冒烟测试实测（G2/G3 的依据）**：每步 0.0448 s（已开确定性），训练启动 34 s，评估每回合 1.05 s + 启动 8 s，checkpoint 590.8 MB。估算单次 T（含离线误差约 1 min）：20k 步 17.5 min，40k 步 32.4 min | 按 G2 规则：9 × T(20k) = 2.6 h ≤ 10 h，且 9 × T(40k) = 4.9 h ≤ 10 h → **用 40k 步**；按 G3：15 × T(40k) = 8.1 h ≤ 12 h → **包含扩展实验**。硬盘：15 个 run × 8 个 checkpoint ≈ 69 GB（D 盘约 340 GB 可用）。**待用户确认后修改 `steps`** |
+| 2026-12-10 | **冒烟测试实测（G2/G3 的依据）**：每步 0.0448 s（已开确定性），训练启动 34 s，评估每回合 1.05 s + 启动 8 s，checkpoint 590.8 MB。估算单次 T（含离线误差约 1 min）：20k 步 17.5 min，40k 步 32.4 min | 按 G2 规则：9 × T(20k) = 2.6 h ≤ 10 h，且 9 × T(40k) = 4.9 h ≤ 10 h → **用 40k 步**；按 G3：15 × T(40k) = 8.1 h ≤ 12 h → **包含扩展实验**。硬盘：15 个 run × 8 个 checkpoint ≈ 69 GB（D 盘约 340 GB 可用）。用户已确认，`steps` 改为 40000 |
+| 2026-12-10 | 新增 `scripts/offline_val.py` 并接入流程；`val_curve.csv` 增加 `train_l1_first` 列 | 冒烟测试通过：与 ACT `forward()` 的 `l1_loss` 一致、重跑逐字节相同、`aggregate` 正确生成 `val_curves.csv` 和 `val_l1_final`、`val_l1_best_step` |
 | 2026-12-10 | 训练改用 `scripts/lerobot_train_win.py` 启动（替代直接调用 `lerobot-train`），评估用 `python -m lerobot.scripts.lerobot_eval` | LeRobot 每次保存 checkpoint 都会创建 `checkpoints/last` 符号链接；本机没有符号链接权限（实测 WinError 1314），训练会在第一次保存时崩溃。启动脚本只把 `update_last_checkpoint` 换成写 `last.txt`，训练逻辑不变 |
 | 2026-12-10 | 命令中加 `--dataset.revision=v3.0`、`--trackio.enable=false`（显式写出）；子进程设置 `TQDM_DISABLE=1` | 固定数据集版本；让日志保持逐行、体积小 |
 | 2026-12-10 | `episodes.csv` 的 `env_seed` 由 `eval_seed + episode_ix` 推出 | `eval_info.json` 的 `per_task[].metrics` 只保留回合顺序的奖励和成功列表，不保留每回合种子；源码中第 i 回合的种子就是 `start_seed + i` |

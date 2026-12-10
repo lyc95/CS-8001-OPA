@@ -13,7 +13,7 @@ extension_n_demos: [25, 200]
 holdout_episodes: [200, 201, 202, 203, 204, 205]   # never used for training
 train_seeds: [1, 2, 3]
 
-steps: 20000                    # decision gate G2 may change this uniformly, based on timing only
+steps: 40000                    # G2 (timing only): 9 x T(40k) = 4.9 h <= 10 h -> 40k; was 20000
 batch_size: 8
 log_freq: 100
 save_freq: 5000

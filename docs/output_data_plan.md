@@ -105,7 +105,9 @@ outputs/
 
 ### `val_curve.csv`
 
-`step, val_l1, val_l1_first, train_l1, n_val_frames, n_train_frames_sampled`
+`step, val_l1, val_l1_first, train_l1, train_l1_first, n_val_frames, n_train_frames_sampled`
+
+全部在 eval 模式下计算（零隐变量、无 dropout，与部署一致），与训练日志里 train 模式的 `l1_loss` 不可直接比较。
 
 ## 4. 汇总文件（aggregate.py 派生，覆盖重写）
 

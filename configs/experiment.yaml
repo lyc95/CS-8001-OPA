@@ -9,9 +9,11 @@ policy_overrides:
   n_action_steps: 10            # default 100 ~ one whole PushT demo; fixed a priori
 
 core_n_demos: [10, 50, 100]
-extension_n_demos: [25, 200]
-holdout_episodes: [200, 201, 202, 203, 204, 205]   # never used for training
-train_seeds: [1, 2, 3]
+extension_n_demos: [25, 196]    # 196 = every non-held-out episode
+holdout:                        # drawn once from all episodes; never used for training (scripts/subsets.py)
+  n_episodes: 10
+  rng_seed: 0
+train_seeds: [1, 2, 3]          # also seed the per-seed random permutation of the training pool
 
 steps: 40000                    # G2 (timing only): 9 x T(40k) = 4.9 h <= 10 h -> 40k; was 20000
 batch_size: 8
@@ -20,10 +22,14 @@ save_freq: 5000
 num_workers: 4                  # fixed after the smoke test; identical for all runs
 cudnn_deterministic: true       # same seed -> same result (smoke test: without it, reruns differed)
 
-eval_episodes: 50
+eval_checkpoints: [10000, 20000, 40000]   # closed-loop evaluation; the primary result is the last one
+eval_sets:                      # episode i of a set uses env seed <seed> + i
+  test: {n_episodes: 200, seed: 1000}      # reported results
+  select: {n_episodes: 50, seed: 2000}     # only to pick the best checkpoint (preregistration 5.3)
 eval_batch_size: 10
 eval_use_async_envs: false      # async envs need the 'forkserver' start method, unavailable on Windows
-eval_seed: 1000                 # episode i uses env seed eval_seed + i
+eval_threads: 6                 # CPU results depend on the thread count; fixed for every evaluation
+parallel_eval: true             # evaluate run k on the CPU while run k+1 trains on the GPU
 device: cuda                    # training
 eval_device: cpu                # evaluation: bit-reproducible on CPU (GPU inference was not), same speed
 
@@ -33,11 +39,13 @@ offline_val:
   max_train_frames: 2000        # frames sampled from the training subset for train_l1
   seed: 0
 
-smoke:
-  n_demos: 10
-  seed: 1
+smoke:                          # two tiny runs so that train/eval overlap is exercised
+  runs: [[10, 1], [10, 2]]      # [n_demos, seed]
   steps: 200
   save_freq: 100
   log_freq: 20
-  eval_episodes: 5
+  eval_checkpoints: [100, 200]
+  eval_sets:
+    test: {n_episodes: 5, seed: 1000}
+    select: {n_episodes: 3, seed: 2000}
   eval_batch_size: 5

@@ -37,7 +37,8 @@ def rollout(env, policy: str, seed: int) -> tuple[bool, float, float]:
 
 def main() -> None:
     cfg = load_config()
-    n_ep, seed0 = cfg["eval_episodes"], cfg["eval_seed"]
+    test = cfg["eval_sets"]["test"]          # same start states as the reported results
+    n_ep, seed0 = test["n_episodes"], test["seed"]
     env = gym.make("gym_pusht/PushT-v0", obs_type="pixels_agent_pos")
     env.action_space.seed(seed0)
     init = [initial_reward(env, seed0 + i) for i in range(n_ep)]

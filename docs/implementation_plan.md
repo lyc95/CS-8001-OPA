@@ -38,7 +38,7 @@
 | 评估回合 | 50 | |
 | 评估种子 | 1000 | 第 i 回合用种子 1000 + i（已在 `lerobot_eval.py` 第 583 行确认），所有模型面对同一批起始状态 |
 | 评估视频 | 每个 run 渲染前 10 回合（LeRobot 默认） | 用于定性分析失败模式 |
-| 归一化统计量 | 使用数据集自带的 stats（基于完整数据集） | 不重新计算；作为局限性写入报告 |
+| 归一化统计量 | 状态和动作用数据集自带的 stats（基于完整数据集）；图像用 ImageNet 统计量（LeRobot 默认 `--dataset.use_imagenet_stats=true`，与预训练 ResNet18 配套） | 不重新计算；"状态/动作 stats 来自完整数据集"作为局限性写入报告 |
 | 硬件 | 本地 RTX 4070 SUPER，Windows | |
 | 日志 | trackio 关闭（默认即关闭），不上传 Hub | LeRobot 0.7 已用 trackio 取代 wandb |
 
@@ -262,5 +262,9 @@ T 的估计和各决策门的决定要写入第 8 节的变更记录。
 | 日期 | 变更 | 原因 |
 |---|---|---|
 | 2026-12-10 | 命令模板：`--eval_freq` → `--env_eval_freq=0`；删除 `--wandb.enable`；加 `--log_freq=100`、`--save_freq=5000`、`--num_workers` | 对照 LeRobot 0.7.0 源码（`configs/train.py`），0.7.0 改用 trackio，`env_eval_freq` 默认 20,000 |
+| 2026-12-10 | 训练改用 `scripts/lerobot_train_win.py` 启动（替代直接调用 `lerobot-train`），评估用 `python -m lerobot.scripts.lerobot_eval` | LeRobot 每次保存 checkpoint 都会创建 `checkpoints/last` 符号链接；本机没有符号链接权限（实测 WinError 1314），训练会在第一次保存时崩溃。启动脚本只把 `update_last_checkpoint` 换成写 `last.txt`，训练逻辑不变 |
+| 2026-12-10 | 命令中加 `--dataset.revision=v3.0`、`--trackio.enable=false`（显式写出）；子进程设置 `TQDM_DISABLE=1` | 固定数据集版本；让日志保持逐行、体积小 |
+| 2026-12-10 | `episodes.csv` 的 `env_seed` 由 `eval_seed + episode_ix` 推出 | `eval_info.json` 的 `per_task[].metrics` 只保留回合顺序的奖励和成功列表，不保留每回合种子；源码中第 i 回合的种子就是 `start_seed + i` |
+| 2026-12-10 | `git_dirty` 也把 `scripts/`、`configs/` 中未跟踪的文件算作"有修改" | 否则新写但未提交的脚本会被记录成"干净"的 commit |
 | 2026-12-10 | T1.4：命令模板中的全部参数已用 `--help` 确认存在（policy 下的参数需加 `--policy.type=act` 才显示）；T1.5：记录 ACT 默认超参数（2.1 节）；G2 增加"时间允许时用 40k 步"规则 | `push_to_hub` 默认为 True，必须显式关闭；学习率 1e-5 恒定，大 N 可能训练不足 |
 | 2026-12-10 | 新增留出集 episode 200–205、中途 checkpoint、`parse_logs.py`、`offline_val.py`、`aggregate.py`、`analyze.py`；`results.csv` 改为由 run 目录派生 | 数据充分性评审：原计划只保存平均值，无法做置信区间、配对比较、失败模式和过拟合分析 |

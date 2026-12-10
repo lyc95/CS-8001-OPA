@@ -1,0 +1,7 @@
+n_demos,episode_first,episode_last,n_frames,mean_episode_len,epochs_equiv,disjoint_from_holdout
+10,0,9,1347,134.7,118.78,True
+25,0,24,3172,126.88,50.44,True
+50,0,49,6235,124.7,25.66,True
+100,0,99,11844,118.44,13.51,True
+200,0,199,24892,124.46,6.43,True
+holdout,200,205,758,126.33,,

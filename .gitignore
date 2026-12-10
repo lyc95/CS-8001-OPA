@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# Large or regenerable experiment artifacts (docs/output_data_plan.md, section 7)
+outputs/runs/*/train/checkpoints/
+outputs/runs/*/eval/videos/
+outputs/smoke_test/
+outputs/scratch/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

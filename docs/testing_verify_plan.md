@@ -58,7 +58,7 @@
 |---|---|---|---|
 | T4.1 | 训练收敛 | 查看 `n10_s1/train.log` 的 loss | 整体下降，没有 NaN |
 | T4.2 | 评估是确定的 | 对 `n10_s1` 的 checkpoint 用种子 1000 再评估一次（输出到临时目录） | 两次的 `pc_success` 和 `avg_max_reward` 完全相同（如果不同，记录差异大小，写进局限性） |
-| T4.3 | 评估起始状态相同 | 对比两个不同 run 的 `eval_info.json` 中 `per_episode[].seed`，以及评估视频首帧 | 种子都是 1000–1049（源码 `lerobot_eval.py` 第 583 行：第 i 回合 = `start_seed + i`）；首帧相同 |
+| T4.3 | 评估起始状态相同 | `eval_info.json` 不保存每回合种子（只有按回合顺序的列表），所以对比两个不同 run 的前 10 个评估视频的首帧 | 首帧逐一相同（源码 `lerobot_eval.py` 第 583 行：第 i 回合 = `start_seed + i`） |
 | T4.3b | 离线误差合理 | 查看 `n10_s1/val_curve.csv` | 数值有限；`train_l1` ≤ `val_l1`（通常如此）；20k 的 `train_l1` 与训练日志末尾的 `l1_loss` 量级一致 |
 | T4.4 | 训练种子确实起作用 | 等 `n10_s2` 完成后对比 `n10_s1` | 两者的 loss 曲线不完全相同 |
 | T4.5 | 回合数正确 | `eval_info.json` 中逐回合记录的条数 | = 50 |
@@ -110,3 +110,9 @@
 | T1.1–T1.3、T1.6 | 2026-12-10 | 通过 | 见 environment_setup.md E3–E7（T1.6 的 `collect_env.py` 待写代码时完成） |
 | T1.4 | 2026-12-10 | 通过 | `lerobot-train`：`dataset.repo_id`、`dataset.episodes`（`list[int]`）、`dataset.video_backend`、`policy.type`、`env.type`、`seed`、`steps`、`batch_size`、`num_workers`（默认 4）、`log_freq`（默认 200）、`save_freq`、`env_eval_freq`（默认 20000）、`output_dir`、`trackio.enable` 均存在；加 `--policy.type=act` 后 `policy.n_action_steps`、`policy.device`、`policy.push_to_hub` 均存在。`lerobot-eval`：`env.type`、`eval.n_episodes`、`eval.batch_size`、`seed`、`output_dir` 存在；`policy.path` 由解析器的 path 机制处理（`configs/eval.py` 第 49 行），不出现在 help 中 |
 | T1.5 | 2026-12-10 | 通过 | 默认值已记入实现计划 2.1 节。要点：`chunk_size` = `n_action_steps` = 100；`push_to_hub` 默认 True；AdamW 学习率 1e-5 恒定、无调度器 |
+| T1.6 | 2026-12-10 | 通过 | `collect_env.py` 生成 `outputs/env_info.json`（含 ACT 全部默认值）和 `pip_freeze.txt`。正式实验前要在提交代码后重新运行一次，让其中的 git 状态为干净 |
+| T2.1–T2.4、T2.7 | 2026-12-10 | 通过 | `check_subset.py`：N = 10/25/50/100/200 的 episode 数、编号 0..N-1、帧数（1347/3172/6235/11844/24892）、嵌套关系都正确；留出集 200–205（758 帧）与所有子集不相交 |
+| T2.5 | 2026-12-10 | 通过 | `--dry-run`：核心 9 个、加扩展 15 个，按种子优先排序；命令中种子、episode 列表、评估种子 1000 正确 |
+| T2.8 | 2026-12-10 | 部分通过 | 用模拟日志测试：30 行正确解析、列名正确、行数不符时报错。**真实日志格式待冒烟测试确认** |
+| T2.9 | 2026-12-10 | 部分通过 | 空目录上运行 `aggregate.py` 正常输出表头；有数据时的幂等性待冒烟测试后确认 |
+| T4.6 | 2026-12-10 | 通过 | `chance_baseline.py`：随机动作 0% / 0.0934，原地不动 0% / 0.0486，与预测量一致 |

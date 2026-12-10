@@ -1,0 +1,83 @@
+{
+  "collected_at": "2026-12-10T22:42:14",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "cpu_count": 16,
+  "ram_gb": 31.7,
+  "python": "3.12.16",
+  "python_executable": "D:\\conda_envs\\lerobot\\python.exe",
+  "packages": {
+    "torch": "2.14.0+cu130",
+    "torchvision": "0.29.0+cu130",
+    "torchcodec": "0.17.0",
+    "lerobot": "0.7.0",
+    "gym-pusht": "0.1.8",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.6",
+    "av": "15.1.0",
+    "accelerate": "1.16.0",
+    "opencv-python": "4.14.0.94",
+    "pymunk": "6.11.1",
+    "datasets": "5.2.0",
+    "huggingface-hub": "2.6.0"
+  },
+  "cuda_runtime": "13.0",
+  "cudnn": 92400,
+  "cuda_available": true,
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4070 SUPER",
+    "memory_gb": 11.99,
+    "capability": "8.9",
+    "driver": "621.47"
+  },
+  "dataset": {
+    "repo_id": "lerobot/pusht",
+    "revision": "v3.0"
+  },
+  "act_defaults": {
+    "n_obs_steps": 1,
+    "device": "cpu",
+    "dtype": null,
+    "use_amp": false,
+    "use_peft": false,
+    "push_to_hub": true,
+    "repo_id": null,
+    "private": null,
+    "tags": null,
+    "license": null,
+    "pretrained_path": null,
+    "pretrained_revision": null,
+    "chunk_size": 100,
+    "n_action_steps": 100,
+    "normalization_mapping": {
+      "VISUAL": "MEAN_STD",
+      "STATE": "MEAN_STD",
+      "ACTION": "MEAN_STD"
+    },
+    "vision_backbone": "resnet18",
+    "pretrained_backbone_weights": "ResNet18_Weights.IMAGENET1K_V1",
+    "replace_final_stride_with_dilation": false,
+    "pre_norm": false,
+    "dim_model": 512,
+    "n_heads": 8,
+    "dim_feedforward": 3200,
+    "feedforward_activation": "relu",
+    "n_encoder_layers": 4,
+    "n_decoder_layers": 1,
+    "use_vae": true,
+    "latent_dim": 32,
+    "n_vae_encoder_layers": 4,
+    "temporal_ensemble_coeff": null,
+    "dropout": 0.1,
+    "kl_weight": 10.0,
+    "optimizer_lr": 1e-05,
+    "optimizer_weight_decay": 0.0001,
+    "optimizer_lr_backbone": 1e-05,
+    "optimizer_fused": null
+  },
+  "act_overrides": {
+    "n_action_steps": 10
+  },
+  "git_commit": "dfe6552",
+  "git_dirty": false
+}

@@ -12,6 +12,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 import subprocess
 import sys
@@ -97,15 +98,42 @@ def build_commands(cfg: dict, st: dict, n: int, seed: int, run_dir: Path) -> tup
     return train, eval_, last
 
 
+# A tqdm progress-bar update, e.g. "Training:  45%|████▌     | 90/200 [00:30<00:12,  9.1step/s]".
+# LeRobot ignores TQDM_DISABLE, and at 40k steps these fragments would make train.log ~4 MB.
+PROGRESS_RE = re.compile(r"[A-Za-z][\w ]{0,60}:\s+\d{1,3}%\|[^|\n]{0,80}\|\s*\d+/\d+\s*\[[^\]\n]{0,80}\]")
+CONFIG_FILES = ("config.json", "train_config.json", "policy_preprocessor.json", "policy_postprocessor.json",
+                "policy_preprocessor_step_3_normalizer_processor.safetensors",
+                "policy_postprocessor_step_0_unnormalizer_processor.safetensors")
+
+
+def clean_log(raw: Path, clean: Path) -> None:
+    """Write `clean` = `raw` without progress-bar fragments (raw is kept locally, not in git)."""
+    text = PROGRESS_RE.sub("", raw.read_text(encoding="utf-8", errors="replace"))
+    lines = [ln.rstrip() for ln in text.replace("\r", "\n").splitlines()]
+    clean.write_text("\n".join(ln for ln in lines if ln.strip()) + "\n", encoding="utf-8", newline="\n")
+
+
 def run_logged(cmd: list[str], log: Path) -> tuple[int, float]:
-    """Run a command, streaming stdout+stderr into `log`. Returns (returncode, minutes)."""
+    """Run a command; full output goes to <name>_raw.log, a progress-bar-free copy to `log`.
+    Returns (returncode, minutes)."""
+    raw = log.with_name(log.stem + "_raw" + log.suffix)
     t0 = time.perf_counter()
-    with open(log, "w", encoding="utf-8", newline="\n") as f:
+    with open(raw, "w", encoding="utf-8", newline="\n") as f:
         f.write(f"# {now_iso()}  $ {subprocess.list2cmdline(cmd)}\n")
         f.flush()
         proc = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, cwd=PROJECT_ROOT,
                               env=subprocess_env(), check=False)
-    return proc.returncode, (time.perf_counter() - t0) / 60
+    minutes = (time.perf_counter() - t0) / 60
+    clean_log(raw, log)
+    return proc.returncode, minutes
+
+
+def copy_configs(pretrained_dir: Path, dest: Path) -> None:
+    """Keep the resolved configs and normalization stats in git (checkpoints/ is git-ignored)."""
+    dest.mkdir(parents=True, exist_ok=True)
+    for name in CONFIG_FILES:
+        if (pretrained_dir / name).exists():
+            shutil.copy2(pretrained_dir / name, dest / name)
 
 
 def tail(path: Path, n: int = 40) -> str:
@@ -155,6 +183,7 @@ def execute_run(cfg: dict, st: dict, r: dict, runs_root: Path, lengths: list[int
     missing = [c for c in expected if not (ckpt_root / c / "pretrained_model").is_dir()]
     if missing:
         raise RunError("train", f"missing checkpoints {missing}")
+    copy_configs(ckpt_root / last / "pretrained_model", run_dir / "config")
 
     # 2. parse training log
     rc = subprocess.run([sys.executable, str(SCRIPTS_DIR / "parse_logs.py"), str(run_dir / "train.log"),
@@ -182,8 +211,7 @@ def execute_run(cfg: dict, st: dict, r: dict, runs_root: Path, lengths: list[int
     import csv
     with open(run_dir / "train_curve.csv", encoding="utf-8") as f:
         curve = list(csv.DictReader(f))
-    tc = read_json(run_dir / "train" / "checkpoints" / last / "pretrained_model" / "train_config.json") \
-        if (run_dir / "train" / "checkpoints" / last / "pretrained_model" / "train_config.json").exists() else {}
+    tc = read_json(run_dir / "config" / "train_config.json") if (run_dir / "config" / "train_config.json").exists() else {}
     eval_info = read_json(run_dir / "eval" / "eval_info.json")
     overall = {k: v for k, v in eval_info["overall"].items() if not k.endswith("video_paths")}
     write_json(run_dir / "metrics.json", {

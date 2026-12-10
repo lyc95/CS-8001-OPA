@@ -5,6 +5,7 @@ __pycache__/
 # Large or regenerable experiment artifacts (docs/output_data_plan.md, section 7)
 outputs/runs/*/train/checkpoints/
 outputs/runs/*/eval/videos/
+outputs/runs/*/*_raw.log
 outputs/smoke_test/
 outputs/scratch/
 

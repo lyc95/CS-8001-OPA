@@ -64,6 +64,12 @@ def main() -> int:
     print(f"holdout: episodes {holdout[0]}..{holdout[-1]} frames {h_frames}")
 
     OUTPUTS.mkdir(exist_ok=True)
+    # Per-episode lengths: lets the report compare the first-N subsets with the whole dataset.
+    with open(OUTPUTS / "dataset_episodes.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["episode_index", "length", "is_holdout", "smallest_n_containing"])
+        for i, ln in enumerate(lengths):
+            w.writerow([i, ln, int(i in holdout), next((n for n in all_n if i < n), "")])
     with open(OUTPUTS / "subset_info.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()

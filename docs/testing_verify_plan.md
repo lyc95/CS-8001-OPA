@@ -131,4 +131,6 @@
 | T4.3 | 2026-12-10 | 通过（提前完成） | 评估第 0–4 回合的初始状态与 `chance_baseline_episodes.csv` 中种子 1000–1004 的初始奖励完全一致（如 0.016161…、0、…），确认第 i 回合 = 种子 1000 + i |
 | 可复现性 | 2026-12-10 | 通过 | 两次完整冒烟测试：模型权重哈希、训练 loss、`episodes.csv` 逐字节相同 |
 | offline_val | 2026-12-10 | 通过 | 冒烟测试模型：留出集 758 帧、训练帧 1,347 帧；手算误差与 `ACTPolicy.forward` 的 `l1_loss` 一致（0.845609）；重跑 `val_curve.csv` 逐字节相同；接入流程后 `offline_val_ok = true`，`aggregate` 正确生成 `val_curves.csv` |
+| T2.6 | 2026-12-10 | 通过 | 训练日志打印 `dataset.num_frames=1347`、`dataset.num_episodes=10`，与 `subset_info.csv` 一致 |
+| 数据评审 | 2026-12-10 | 已修复 | ① 配置文件只在 git 忽略的 `checkpoints/` 中 → 复制到 `runs/*/config/`；② LeRobot 不理会 `TQDM_DISABLE`，进度条使日志膨胀（40k 步约 4 MB）→ 另存去掉进度条的日志，原始日志只留本地；③ 新增 `dataset_episodes.csv`；④ 后台运行时主脚本输出写入 `outputs/run_all.log`。重跑冒烟测试：清理后日志 0 个进度条片段、10 行指标全保留，从原始日志和清理后日志解析出的训练曲线逐字节相同；结果与之前相同（0.085） |
 | G1 | 2026-12-10 | 通过 | "训练 → 解析日志 → 评估 → 离线误差 → metrics.json → aggregate" 全流程跑通 |

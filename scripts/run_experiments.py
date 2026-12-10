@@ -29,8 +29,8 @@ import time
 import traceback
 from pathlib import Path
 
-from common import (OUTPUTS, PROJECT_ROOT, SCRIPTS_DIR, SMOKE_DIR, episode_lengths, git_state, load_config,
-                    now_iso, read_json, run_id, subprocess_env, write_json)
+from common import (OUTPUTS, PROJECT_ROOT, SCRIPTS_DIR, SMOKE_DIR, disable_power_throttling, episode_lengths,
+                    git_state, load_config, now_iso, read_json, run_id, subprocess_env, write_json)
 from subsets import holdout_episodes, train_episodes
 
 _PROCS: set[subprocess.Popen] = set()
@@ -48,8 +48,12 @@ def keep_system_awake() -> None:
     if sys.platform != "win32":
         return
     import ctypes
+    from ctypes import wintypes
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    k.SetThreadExecutionState.argtypes = [wintypes.DWORD]
+    k.SetThreadExecutionState.restype = wintypes.DWORD
     es_continuous, es_system_required = 0x80000000, 0x00000001
-    if not ctypes.windll.kernel32.SetThreadExecutionState(es_continuous | es_system_required):
+    if not k.SetThreadExecutionState(es_continuous | es_system_required):
         log("WARNING: could not prevent system sleep; disable sleep manually for long runs")
 
 
@@ -388,6 +392,8 @@ def main() -> int:
         log(f"WARNING: code is not at a clean commit ({gs}); results will record git_dirty.")
 
     keep_system_awake()
+    if not disable_power_throttling() and sys.platform == "win32":
+        log("WARNING: could not opt out of Windows power throttling; runs may be ~1.8x slower")
     parallel = cfg["parallel_eval"] and not a.serial
     failed: list[str] = []
 

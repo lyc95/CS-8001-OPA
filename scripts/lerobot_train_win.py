@@ -11,7 +11,12 @@ Usage: python scripts/lerobot_train_win.py <same arguments as lerobot-train>
 """
 from pathlib import Path
 
-import lerobot.scripts.lerobot_train as lerobot_train
+from common import disable_power_throttling
+
+# Module level, so DataLoader workers (which re-import this module under 'spawn') are covered too.
+disable_power_throttling()
+
+import lerobot.scripts.lerobot_train as lerobot_train  # noqa: E402
 
 
 def _write_last_marker(checkpoint_dir: Path) -> None:

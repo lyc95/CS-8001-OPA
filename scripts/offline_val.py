@@ -27,7 +27,9 @@ os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 
 import torch  # noqa: E402
 
-from common import load_config, read_json  # noqa: E402
+from common import disable_power_throttling, load_config, read_json  # noqa: E402
+
+disable_power_throttling()   # Windows throttles windowless background processes (see common.py)
 
 COLS = ["step", "val_l1", "val_l1_first", "train_l1", "train_l1_first", "n_val_frames", "n_train_frames_sampled"]
 

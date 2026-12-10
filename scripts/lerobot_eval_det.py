@@ -14,6 +14,10 @@ Usage: python scripts/lerobot_eval_det.py --num-threads N <same arguments as ler
 import os
 import sys
 
+from common import disable_power_throttling
+
+disable_power_throttling()   # Windows throttles windowless background processes (see common.py)
+
 if len(sys.argv) < 3 or sys.argv[1] != "--num-threads":
     sys.exit("usage: lerobot_eval_det.py --num-threads N <lerobot-eval arguments>")
 _threads = int(sys.argv[2])

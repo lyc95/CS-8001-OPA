@@ -23,6 +23,31 @@ os.environ.setdefault("HF_HOME", r"D:\cache\huggingface")
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
 
+def disable_power_throttling() -> bool:
+    """Opt this process out of Windows power throttling (EcoQoS / "efficiency mode").
+
+    Windows 11 throttles windowless background processes, which on this hybrid CPU (P- and E-cores)
+    made training ~1.8x and CPU evaluation ~1.7x slower (0.079 vs 0.045 s/step, measured on a live
+    run). Scheduling only: results are unchanged. Returns True on success (always False off Windows).
+    """
+    if sys.platform != "win32":
+        return False
+    import ctypes
+    from ctypes import wintypes
+
+    class _State(ctypes.Structure):
+        _fields_ = [("Version", ctypes.c_ulong), ("ControlMask", ctypes.c_ulong), ("StateMask", ctypes.c_ulong)]
+
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    # Declare HANDLE types: by default ctypes truncates the 64-bit pseudo-handle (-1) to a 32-bit int.
+    k.GetCurrentProcess.restype = wintypes.HANDLE
+    k.SetProcessInformation.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
+    k.SetProcessInformation.restype = wintypes.BOOL
+    # Version 1; control EXECUTION_SPEED (0x1) and IGNORE_TIMER_RESOLUTION (0x4); state 0 = not throttled
+    state = _State(1, 0x1 | 0x4, 0x0)
+    return bool(k.SetProcessInformation(k.GetCurrentProcess(), 4, ctypes.byref(state), ctypes.sizeof(state)))
+
+
 def load_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
     with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f)

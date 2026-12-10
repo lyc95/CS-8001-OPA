@@ -39,7 +39,8 @@
 | 评估种子 | 1000 | 第 i 回合用种子 1000 + i（已在 `lerobot_eval.py` 第 583 行确认），所有模型面对同一批起始状态 |
 | 评估视频 | 每个 run 渲染前 10 回合（LeRobot 默认） | 用于定性分析失败模式 |
 | 归一化统计量 | 状态和动作用数据集自带的 stats（基于完整数据集）；图像用 ImageNet 统计量（LeRobot 默认 `--dataset.use_imagenet_stats=true`，与预训练 ResNet18 配套） | 不重新计算；"状态/动作 stats 来自完整数据集"作为局限性写入报告 |
-| 硬件 | 本地 RTX 4070 SUPER，Windows | |
+| 硬件 | 本地 RTX 4070 SUPER，Windows；训练在 GPU 上，评估在 CPU 上 | 评估放在 CPU 是为了逐位可复现（见变更记录） |
+| 确定性 | 训练 `--cudnn_deterministic=true`；评估用 `lerobot_eval_det.py` 在 CPU 上运行 | 同一种子 → 相同的模型和相同的评估结果 |
 | 日志 | trackio 关闭（默认即关闭），不上传 Hub | LeRobot 0.7 已用 trackio 取代 wandb |
 
 ### 2.1 ACT 默认超参数（T1.5，2026-12-10 从 LeRobot 0.7.0 的 `ACTConfig` 读出）
@@ -262,6 +263,10 @@ T 的估计和各决策门的决定要写入第 8 节的变更记录。
 | 日期 | 变更 | 原因 |
 |---|---|---|
 | 2026-12-10 | 命令模板：`--eval_freq` → `--env_eval_freq=0`；删除 `--wandb.enable`；加 `--log_freq=100`、`--save_freq=5000`、`--num_workers` | 对照 LeRobot 0.7.0 源码（`configs/train.py`），0.7.0 改用 trackio，`env_eval_freq` 默认 20,000 |
+| 2026-12-10 | 评估加 `--eval.use_async_envs=false` | 冒烟测试：异步环境要用 `forkserver` 启动子进程，Windows 不支持（`ValueError: cannot find context for 'forkserver'`）。PushT 每秒约 550 步，同步执行无明显影响 |
+| 2026-12-10 | 训练加 `--cudnn_deterministic=true`；评估改在 **CPU** 上运行，并通过 `scripts/lerobot_eval_det.py` 启动 | 冒烟测试：同一种子重跑，训练 loss 和评估结果都不同。开启 cuDNN 确定性后训练逐位相同（模型权重哈希一致）。评估在 GPU 上即使开启全部确定性开关仍有差异（同一模型两次的单回合最大奖励 0.134 和 0.117），在 CPU 上逐位相同，且速度一样（每回合约 1.05 s）。现在整个流程端到端可复现：两次完整运行的权重、loss、`episodes.csv` 逐字节相同 |
+| 2026-12-10 | `common.py` 在导入时把 `HF_HOME` 默认设为 `D:\cache\huggingface` | 冒烟测试中，在 `setx` 之前打开的终端里运行时，主进程把数据集缓存写到了 C 盘（已删除那两个新建目录） |
+| 2026-12-10 | **冒烟测试实测（G2/G3 的依据）**：每步 0.0448 s（已开确定性），训练启动 34 s，评估每回合 1.05 s + 启动 8 s，checkpoint 590.8 MB。估算单次 T（含离线误差约 1 min）：20k 步 17.5 min，40k 步 32.4 min | 按 G2 规则：9 × T(20k) = 2.6 h ≤ 10 h，且 9 × T(40k) = 4.9 h ≤ 10 h → **用 40k 步**；按 G3：15 × T(40k) = 8.1 h ≤ 12 h → **包含扩展实验**。硬盘：15 个 run × 8 个 checkpoint ≈ 69 GB（D 盘约 340 GB 可用）。**待用户确认后修改 `steps`** |
 | 2026-12-10 | 训练改用 `scripts/lerobot_train_win.py` 启动（替代直接调用 `lerobot-train`），评估用 `python -m lerobot.scripts.lerobot_eval` | LeRobot 每次保存 checkpoint 都会创建 `checkpoints/last` 符号链接；本机没有符号链接权限（实测 WinError 1314），训练会在第一次保存时崩溃。启动脚本只把 `update_last_checkpoint` 换成写 `last.txt`，训练逻辑不变 |
 | 2026-12-10 | 命令中加 `--dataset.revision=v3.0`、`--trackio.enable=false`（显式写出）；子进程设置 `TQDM_DISABLE=1` | 固定数据集版本；让日志保持逐行、体积小 |
 | 2026-12-10 | `episodes.csv` 的 `env_seed` 由 `eval_seed + episode_ix` 推出 | `eval_info.json` 的 `per_task[].metrics` 只保留回合顺序的奖励和成功列表，不保留每回合种子；源码中第 i 回合的种子就是 `start_seed + i` |

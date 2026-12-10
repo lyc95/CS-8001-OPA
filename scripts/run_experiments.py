@@ -78,18 +78,20 @@ def build_commands(cfg: dict, st: dict, n: int, seed: int, run_dir: Path) -> tup
         f"--log_freq={st['log_freq']}",
         f"--save_freq={st['save_freq']}",
         "--env_eval_freq=0",
+        f"--cudnn_deterministic={str(cfg['cudnn_deterministic']).lower()}",
         "--trackio.enable=false",
         f"--output_dir={run_dir / 'train'}",
     ]
     last = step_id(st["steps"], st["steps"])
     eval_ = [
-        py, "-m", "lerobot.scripts.lerobot_eval",
+        py, str(SCRIPTS_DIR / "lerobot_eval_det.py"),
         f"--policy.path={run_dir / 'train' / 'checkpoints' / last / 'pretrained_model'}",
         f"--env.type={cfg['env_type']}",
         f"--eval.n_episodes={st['eval_episodes']}",
         f"--eval.batch_size={st['eval_batch_size']}",
+        f"--eval.use_async_envs={str(cfg['eval_use_async_envs']).lower()}",
         f"--seed={cfg['eval_seed']}",
-        f"--policy.device={cfg['device']}",
+        f"--policy.device={cfg['eval_device']}",
         f"--output_dir={run_dir / 'eval'}",
     ]
     return train, eval_, last

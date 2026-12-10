@@ -18,11 +18,14 @@ batch_size: 8
 log_freq: 100
 save_freq: 5000
 num_workers: 4                  # fixed after the smoke test; identical for all runs
+cudnn_deterministic: true       # same seed -> same result (smoke test: without it, reruns differed)
 
 eval_episodes: 50
 eval_batch_size: 10
+eval_use_async_envs: false      # async envs need the 'forkserver' start method, unavailable on Windows
 eval_seed: 1000                 # episode i uses env seed eval_seed + i
-device: cuda
+device: cuda                    # training
+eval_device: cpu                # evaluation: bit-reproducible on CPU (GPU inference was not), same speed
 
 offline_val:
   enabled: true

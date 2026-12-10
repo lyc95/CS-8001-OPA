@@ -18,6 +18,10 @@ RUNS_DIR = OUTPUTS / "runs"
 SMOKE_DIR = OUTPUTS / "smoke_test"
 SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 
+# Keep the Hugging Face cache on D: even in terminals opened before `setx HF_HOME` (C: is nearly full).
+os.environ.setdefault("HF_HOME", r"D:\cache\huggingface")
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+
 
 def load_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
     with open(path, encoding="utf-8") as f:

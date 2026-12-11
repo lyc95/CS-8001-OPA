@@ -1,0 +1,698 @@
+{
+  "meta": {
+    "value": {
+      "runs_ok": 15,
+      "n_values": [
+        10,
+        25,
+        50,
+        100,
+        196
+      ],
+      "final_step": 40000,
+      "test_episodes_per_run": 200,
+      "bootstrap_seed": 0,
+      "n_boot": 10000,
+      "n_boot_fit": 2000,
+      "git_commits": [
+        "3caa468"
+      ],
+      "any_git_dirty": false
+    },
+    "method": "inputs of this analysis"
+  },
+  "chance_reward_random": {
+    "value": 0.1007122321267857,
+    "method": "random actions on the 200 test start states"
+  },
+  "chance_reward_stay": {
+    "value": 0.0737959901680913,
+    "method": "agent stays still on the 200 test start states"
+  },
+  "chance_success_max": {
+    "value": 0.0,
+    "method": "max success of the two chance baselines",
+    "unit": "%"
+  },
+  "success_mean_n10": {
+    "value": 0.5,
+    "method": "mean over 3 seeds of the test success rate (200 episodes each) at step 40000",
+    "unit": "%",
+    "ci95": [
+      0.0,
+      1.3333333333333335
+    ],
+    "std": 0.5,
+    "per_seed": [
+      1.0,
+      0.0,
+      0.5
+    ]
+  },
+  "reward_mean_n10": {
+    "value": 0.21278209669205883,
+    "method": "mean over seeds of avg_max_reward; CI: hierarchical bootstrap",
+    "ci95": [
+      0.1834897266370177,
+      0.24253470266259838
+    ],
+    "std": 0.024315982976801785,
+    "per_seed": [
+      0.21641289168328512,
+      0.18685487587412353,
+      0.23507852251876785
+    ]
+  },
+  "success_pooled_wilson_n10": {
+    "value": 0.5,
+    "method": "pooled 600 episodes, Wilson 95% interval (ignores seed-to-seed variance)",
+    "unit": "%",
+    "ci95": [
+      0.17018776450543138,
+      1.4596206457234278
+    ]
+  },
+  "success_mean_n25": {
+    "value": 1.3333333333333333,
+    "method": "mean over 3 seeds of the test success rate (200 episodes each) at step 40000",
+    "unit": "%",
+    "ci95": [
+      0.16666666666666669,
+      3.166666666666667
+    ],
+    "std": 1.4433756729740645,
+    "per_seed": [
+      0.5,
+      0.5,
+      3.0
+    ]
+  },
+  "reward_mean_n25": {
+    "value": 0.26861493390429436,
+    "method": "mean over seeds of avg_max_reward; CI: hierarchical bootstrap",
+    "ci95": [
+      0.22494221467184009,
+      0.3132491312105836
+    ],
+    "std": 0.041548035094545646,
+    "per_seed": [
+      0.22468578007115866,
+      0.2738788730232773,
+      0.3072801486184471
+    ]
+  },
+  "success_pooled_wilson_n25": {
+    "value": 1.3333333333333333,
+    "method": "pooled 600 episodes, Wilson 95% interval (ignores seed-to-seed variance)",
+    "unit": "%",
+    "ci95": [
+      0.6771354114442925,
+      2.608736830262196
+    ]
+  },
+  "success_mean_n50": {
+    "value": 3.6666666666666665,
+    "method": "mean over 3 seeds of the test success rate (200 episodes each) at step 40000",
+    "unit": "%",
+    "ci95": [
+      1.8333333333333333,
+      6.0
+    ],
+    "std": 1.607275126832159,
+    "per_seed": [
+      2.5,
+      3.0,
+      5.5
+    ]
+  },
+  "reward_mean_n50": {
+    "value": 0.4396621480768166,
+    "method": "mean over seeds of avg_max_reward; CI: hierarchical bootstrap",
+    "ci95": [
+      0.39586466165595147,
+      0.4806590144076399
+    ],
+    "std": 0.03458789517266196,
+    "per_seed": [
+      0.4004653931933717,
+      0.46589628451283716,
+      0.45262476652424083
+    ]
+  },
+  "success_pooled_wilson_n50": {
+    "value": 3.6666666666666665,
+    "method": "pooled 600 episodes, Wilson 95% interval (ignores seed-to-seed variance)",
+    "unit": "%",
+    "ci95": [
+      2.433689589769876,
+      5.489161380073972
+    ]
+  },
+  "success_mean_n100": {
+    "value": 7.166666666666667,
+    "method": "mean over 3 seeds of the test success rate (200 episodes each) at step 40000",
+    "unit": "%",
+    "ci95": [
+      3.5000000000000004,
+      10.5
+    ],
+    "std": 3.1754264805429413,
+    "per_seed": [
+      9.0,
+      3.5000000000000004,
+      9.0
+    ]
+  },
+  "reward_mean_n100": {
+    "value": 0.436361281357963,
+    "method": "mean over seeds of avg_max_reward; CI: hierarchical bootstrap",
+    "ci95": [
+      0.39999543783882224,
+      0.47497383609754856
+    ],
+    "std": 0.02617912536176695,
+    "per_seed": [
+      0.4648650151706534,
+      0.4133916467466042,
+      0.43082718215663135
+    ]
+  },
+  "success_pooled_wilson_n100": {
+    "value": 7.166666666666667,
+    "method": "pooled 600 episodes, Wilson 95% interval (ignores seed-to-seed variance)",
+    "unit": "%",
+    "ci95": [
+      5.363893896299995,
+      9.514425165749893
+    ]
+  },
+  "success_mean_n196": {
+    "value": 11.833333333333334,
+    "method": "mean over 3 seeds of the test success rate (200 episodes each) at step 40000",
+    "unit": "%",
+    "ci95": [
+      9.0,
+      14.833333333333334
+    ],
+    "std": 1.5275252316519468,
+    "per_seed": [
+      11.5,
+      13.5,
+      10.5
+    ]
+  },
+  "reward_mean_n196": {
+    "value": 0.5594486127835686,
+    "method": "mean over seeds of avg_max_reward; CI: hierarchical bootstrap",
+    "ci95": [
+      0.5275499431876582,
+      0.5919771445209311
+    ],
+    "std": 0.011575038660125818,
+    "per_seed": [
+      0.5525090724611619,
+      0.5728109864983708,
+      0.5530257793911733
+    ]
+  },
+  "success_pooled_wilson_n196": {
+    "value": 11.833333333333334,
+    "method": "pooled 600 episodes, Wilson 95% interval (ignores seed-to-seed variance)",
+    "unit": "%",
+    "ci95": [
+      9.48844578392016,
+      14.663830734404446
+    ]
+  },
+  "delta_success_n25_vs_n10": {
+    "value": 0.8333333333333331,
+    "method": "paired bootstrap over 200 start states (each averaged over seeds)",
+    "unit": "percentage points",
+    "ci95": [
+      -0.16666666666666663,
+      1.9999999999999993
+    ],
+    "hypothesis": null
+  },
+  "delta_reward_n25_vs_n10": {
+    "value": 0.05583283721223552,
+    "method": "paired bootstrap over 200 start states (each averaged over seeds)",
+    "ci95": [
+      0.02902159800791964,
+      0.08282693560241976
+    ],
+    "hypothesis": null
+  },
+  "delta_success_n50_vs_n10": {
+    "value": 3.166666666666666,
+    "method": "paired bootstrap over 200 start states (each averaged over seeds)",
+    "unit": "percentage points",
+    "ci95": [
+      1.6666666666666663,
+      4.833333333333332
+    ],
+    "hypothesis": "H1"
+  },
+  "delta_reward_n50_vs_n10": {
+    "value": 0.22688005138475772,
+    "method": "paired bootstrap over 200 start states (each averaged over seeds)",
+    "ci95": [
+      0.19359219583959195,
+      0.26216902085518795
+    ],
+    "hypothesis": null
+  },
+  "delta_success_n100_vs_n10": {
+    "value": 6.666666666666666,
+    "method": "paired bootstrap over 200 start states (each averaged over seeds)",
+    "unit": "percentage points",
+    "ci95": [
+      4.499999999999999,
+      8.999999999999998
+    ],
+    "hypothesis": "H1"
+  },
+  "delta_reward_n100_vs_n10": {
+    "value": 0.22357918466590412,
+    "method": "paired bootstrap over 200 start states (each averaged over seeds)",
+    "ci95": [
+      0.1827284853609034,
+      0.2657932091228432
+    ],
+    "hypothesis": null
+  },
+  "delta_success_n50_vs_n25": {
+    "value": 2.333333333333333,
+    "method": "paired bootstrap over 200 start states (each averaged over seeds)",
+    "unit": "percentage points",
+    "ci95": [
+      0.6666666666666665,
+      4.166666666666666
+    ],
+    "hypothesis": null
+  },
+  "delta_reward_n50_vs_n25": {
+    "value": 0.17104721417252222,
+    "method": "paired bootstrap over 200 start states (each averaged over seeds)",
+    "ci95": [
+      0.14104779546282925,
+      0.2004357649688424
+    ],
+    "hypothesis": null
+  },
+  "delta_success_n100_vs_n50": {
+    "value": 3.4999999999999996,
+    "method": "paired bootstrap over 200 start states (each averaged over seeds)",
+    "unit": "percentage points",
+    "ci95": [
+      1.1666666666666665,
+      5.833333333333332
+    ],
+    "hypothesis": null
+  },
+  "delta_reward_n100_vs_n50": {
+    "value": -0.0033008667188535886,
+    "method": "paired bootstrap over 200 start states (each averaged over seeds)",
+    "ci95": [
+      -0.03791832582933546,
+      0.03091475516229341
+    ],
+    "hypothesis": null
+  },
+  "delta_success_n196_vs_n100": {
+    "value": 4.666666666666666,
+    "method": "paired bootstrap over 200 start states (each averaged over seeds)",
+    "unit": "percentage points",
+    "ci95": [
+      1.4999999999999998,
+      7.833333333333332
+    ],
+    "hypothesis": null
+  },
+  "delta_reward_n196_vs_n100": {
+    "value": 0.12308733142560566,
+    "method": "paired bootstrap over 200 start states (each averaged over seeds)",
+    "ci95": [
+      0.09151336916256538,
+      0.15448031906521043
+    ],
+    "hypothesis": null
+  },
+  "flat_n10_to_n25": {
+    "value": true,
+    "method": "pre-registered flattening rule: 95% CI of the paired difference includes 0 and estimate < 5 points"
+  },
+  "flat_n25_to_n50": {
+    "value": false,
+    "method": "pre-registered flattening rule: 95% CI of the paired difference includes 0 and estimate < 5 points"
+  },
+  "flat_n50_to_n100": {
+    "value": false,
+    "method": "pre-registered flattening rule: 95% CI of the paired difference includes 0 and estimate < 5 points"
+  },
+  "flat_n100_to_n196": {
+    "value": false,
+    "method": "pre-registered flattening rule: 95% CI of the paired difference includes 0 and estimate < 5 points"
+  },
+  "seed_std_ratio_success_n10_over_n196": {
+    "value": 0.32732683535398854,
+    "method": "sample std over seeds at N=10 divided by that at N=196"
+  },
+  "seed_std_ratio_reward_n10_over_n196": {
+    "value": 2.1007258542095855,
+    "method": "sample std over seeds at N=10 divided by that at N=196"
+  },
+  "success_best_ckpt_mean_n10": {
+    "value": 0.3333333333333333,
+    "method": "test success at the checkpoint chosen on the selection set (upper reference, not the primary result)",
+    "unit": "%",
+    "best_steps": [
+      10000,
+      40000,
+      40000
+    ]
+  },
+  "success_best_ckpt_mean_n25": {
+    "value": 1.8333333333333333,
+    "method": "test success at the checkpoint chosen on the selection set (upper reference, not the primary result)",
+    "unit": "%",
+    "best_steps": [
+      20000,
+      40000,
+      20000
+    ]
+  },
+  "success_best_ckpt_mean_n50": {
+    "value": 3.6666666666666665,
+    "method": "test success at the checkpoint chosen on the selection set (upper reference, not the primary result)",
+    "unit": "%",
+    "best_steps": [
+      40000,
+      40000,
+      40000
+    ]
+  },
+  "success_best_ckpt_mean_n100": {
+    "value": 7.166666666666667,
+    "method": "test success at the checkpoint chosen on the selection set (upper reference, not the primary result)",
+    "unit": "%",
+    "best_steps": [
+      40000,
+      40000,
+      40000
+    ]
+  },
+  "success_best_ckpt_mean_n196": {
+    "value": 11.833333333333334,
+    "method": "test success at the checkpoint chosen on the selection set (upper reference, not the primary result)",
+    "unit": "%",
+    "best_steps": [
+      40000,
+      40000,
+      40000
+    ]
+  },
+  "E1_delta_success_n10_step10k_vs_final": {
+    "value": -0.33333333333333326,
+    "method": "exploratory (E1): paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      -0.8333333333333331,
+      0.0
+    ]
+  },
+  "E1_delta_success_n10_step20k_vs_final": {
+    "value": 0.16666666666666663,
+    "method": "exploratory (E1): paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      -0.8333333333333331,
+      1.1666666666666665
+    ]
+  },
+  "E1_delta_success_n25_step10k_vs_final": {
+    "value": -1.1666666666666665,
+    "method": "exploratory (E1): paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      -2.166666666666666,
+      -0.33333333333333326
+    ]
+  },
+  "E1_delta_success_n25_step20k_vs_final": {
+    "value": 0.33333333333333326,
+    "method": "exploratory (E1): paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      -0.8333333333333331,
+      1.4999999999999998
+    ]
+  },
+  "E1_delta_success_n50_step10k_vs_final": {
+    "value": -3.166666666666666,
+    "method": "exploratory (E1): paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      -4.833333333333332,
+      -1.6666666666666663
+    ]
+  },
+  "E1_delta_success_n50_step20k_vs_final": {
+    "value": -2.166666666666666,
+    "method": "exploratory (E1): paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      -3.8333333333333326,
+      -0.49999999999999994
+    ]
+  },
+  "E1_delta_success_n100_step10k_vs_final": {
+    "value": -5.166666666666665,
+    "method": "exploratory (E1): paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      -7.666666666666665,
+      -2.8333333333333326
+    ]
+  },
+  "E1_delta_success_n100_step20k_vs_final": {
+    "value": -2.9999999999999996,
+    "method": "exploratory (E1): paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      -5.666666666666665,
+      -0.49999999999999994
+    ]
+  },
+  "E1_delta_success_n196_step10k_vs_final": {
+    "value": -10.166666666666664,
+    "method": "exploratory (E1): paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      -13.33333333333333,
+      -7.162500000000059
+    ]
+  },
+  "E1_delta_success_n196_step20k_vs_final": {
+    "value": -9.166666666666664,
+    "method": "exploratory (E1): paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      -12.33333333333333,
+      -6.166666666666665
+    ]
+  },
+  "E2_spearman_val_l1_vs_pc_success": {
+    "value": -0.5456664273986181,
+    "method": "exploratory (E2): Spearman over 45 run x checkpoint pairs (checkpoints of one run are not independent)",
+    "p_value": 0.00010589163946346306,
+    "n": 45
+  },
+  "E2_spearman_val_l1_vs_avg_max_reward": {
+    "value": -0.7072463768115941,
+    "method": "exploratory (E2): Spearman over 45 run x checkpoint pairs (checkpoints of one run are not independent)",
+    "p_value": 5.598834806597739e-08,
+    "n": 45
+  },
+  "E3_efficiency_fit": {
+    "value": {
+      "reported": true,
+      "A": 0.20207188026380707,
+      "A_ci95": [
+        0.09862227998535045,
+        0.9999999999997221
+      ],
+      "k": 1.3931791169951733,
+      "N50": 152.850011530806,
+      "N50_ci95": [
+        50.87647628207987,
+        2137.495563802898
+      ],
+      "N90": "> 196 (extrapolated estimate 740)",
+      "N90_ci95": [
+        120.04538036220612,
+        25742.002284395054
+      ],
+      "n_boot_converged": 2000,
+      "note": ""
+    },
+    "method": "exploratory (E3): binomial MLE of p(N) = A / (1 + exp(-k (log N - log N50))); N90 = N50 * 9^(1/k); CIs from a hierarchical bootstrap with refits"
+  },
+  "E4_delta_success_n50_vs_n10_tau0.70": {
+    "value": 20.66666666666666,
+    "method": "exploratory (E4): coverage threshold 0.7; paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      16.499999999999996,
+      25.0
+    ]
+  },
+  "E4_delta_success_n100_vs_n10_tau0.70": {
+    "value": 21.83333333333333,
+    "method": "exploratory (E4): coverage threshold 0.7; paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      17.33333333333333,
+      26.499999999999996
+    ]
+  },
+  "E4_delta_success_n50_vs_n10_tau0.80": {
+    "value": 17.999999999999996,
+    "method": "exploratory (E4): coverage threshold 0.8; paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      14.33333333333333,
+      21.999999999999996
+    ]
+  },
+  "E4_delta_success_n100_vs_n10_tau0.80": {
+    "value": 16.999999999999996,
+    "method": "exploratory (E4): coverage threshold 0.8; paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      12.83333333333333,
+      21.166666666666664
+    ]
+  },
+  "E4_delta_success_n50_vs_n10_tau0.90": {
+    "value": 10.166666666666664,
+    "method": "exploratory (E4): coverage threshold 0.9; paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      7.166666666666665,
+      13.166666666666664
+    ]
+  },
+  "E4_delta_success_n100_vs_n10_tau0.90": {
+    "value": 14.33333333333333,
+    "method": "exploratory (E4): coverage threshold 0.9; paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      10.833333333333332,
+      17.83333333333333
+    ]
+  },
+  "E4_delta_success_n50_vs_n10_tau0.95": {
+    "value": 3.166666666666666,
+    "method": "exploratory (E4): coverage threshold 0.95; paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      1.6666666666666663,
+      4.833333333333332
+    ]
+  },
+  "E4_delta_success_n100_vs_n10_tau0.95": {
+    "value": 6.666666666666666,
+    "method": "exploratory (E4): coverage threshold 0.95; paired bootstrap over start states",
+    "unit": "percentage points",
+    "ci95": [
+      4.499999999999999,
+      8.999999999999998
+    ]
+  },
+  "start_state_spearman_initial_reward_vs_success_all": {
+    "value": 0.055171305197582225,
+    "method": "Spearman over 200 start states (mean over all runs at the final step)",
+    "p_value": 0.43778398347972086
+  },
+  "start_state_spearman_initial_reward_vs_reward_all": {
+    "value": 0.4756085578282424,
+    "method": "Spearman over 200 start states (mean over all runs at the final step)",
+    "p_value": 1.1033701591318388e-12
+  },
+  "total_train_hours": {
+    "value": 7.841216666666666,
+    "method": "sum of training wall-clock time",
+    "unit": "h"
+  },
+  "total_eval_hours": {
+    "value": 3.174866666666667,
+    "method": "sum of closed-loop evaluation wall-clock time",
+    "unit": "h"
+  },
+  "train_minutes_per_run": {
+    "value": 31.364866666666664,
+    "method": "mean training wall-clock time per run",
+    "unit": "min"
+  },
+  "hypotheses": {
+    "H1": {
+      "supported": true,
+      "rule": "both paired-bootstrap 95% CIs (success) exclude 0, positive direction",
+      "evidence": {
+        "n50_vs_n10": {
+          "value": 3.166666666666666,
+          "ci95": [
+            1.6666666666666663,
+            4.833333333333332
+          ]
+        },
+        "n100_vs_n10": {
+          "value": 6.666666666666666,
+          "ci95": [
+            4.499999999999999,
+            8.999999999999998
+          ]
+        }
+      }
+    },
+    "H2": {
+      "supported": false,
+      "rule": "descriptive: seed std of success at N=10 > at N=100 (3 seeds: no formal test)",
+      "evidence": {
+        "std_n10": 0.5,
+        "std_n100": 3.1754264805429413,
+        "reward_std_n10": 0.024315982976801785,
+        "reward_std_n100": 0.02617912536176695
+      }
+    },
+    "H3": {
+      "supported": false,
+      "part_a_n10_min_before_final": true,
+      "part_b_n100_final_not_above_mid": false,
+      "rule": "majority of seeds: N=10 val_l1 minimum before 40000; N=100 val_l1(40000) <= val_l1(20000)",
+      "evidence": {
+        "n10_best_step_by_seed": {
+          "1": 5000,
+          "2": 10000,
+          "3": 30000
+        },
+        "n100_final_le_mid_by_seed": {
+          "1": false,
+          "2": false,
+          "3": false
+        }
+      }
+    },
+    "H4": {
+      "supported": true,
+      "rule": "for every N >= 50: mean - std of avg_max_reward > max chance baseline",
+      "evidence": {
+        "n50": 0.4050742529041546,
+        "n100": 0.410182155996196,
+        "n196": 0.5478735741234428,
+        "chance_max": 0.1007122321267857
+      }
+    }
+  }
+}

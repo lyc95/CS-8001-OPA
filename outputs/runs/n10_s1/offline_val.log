@@ -1,0 +1,19 @@
+# 2026-12-11T00:52:13  $ D:\conda_envs\lerobot\python.exe "D:\OMSCS\9. PHY AI\Demonstration-Efficiency-Curve-project\scripts\offline_val.py" --run-dir "D:\OMSCS\9. PHY AI\Demonstration-Efficiency-Curve-project\outputs\runs\n10_s1"
+W1211 00:52:19.066000 15328 site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+held-out frames 1310, training frames sampled 1215/1215, 8 checkpoints, device cuda
+Loading weights from local directory
+step   5000: val_l1 0.6543 (first 0.2065)  train_l1 0.1508 (first 0.1500)
+Loading weights from local directory
+step  10000: val_l1 0.6708 (first 0.1882)  train_l1 0.1225 (first 0.1295)
+Loading weights from local directory
+step  15000: val_l1 0.6663 (first 0.1980)  train_l1 0.1101 (first 0.1319)
+Loading weights from local directory
+step  20000: val_l1 0.6769 (first 0.1906)  train_l1 0.0972 (first 0.1021)
+Loading weights from local directory
+step  25000: val_l1 0.6595 (first 0.1896)  train_l1 0.0976 (first 0.1129)
+Loading weights from local directory
+step  30000: val_l1 0.6702 (first 0.1867)  train_l1 0.0908 (first 0.1050)
+Loading weights from local directory
+step  35000: val_l1 0.6709 (first 0.1915)  train_l1 0.0907 (first 0.1012)
+Loading weights from local directory
+step  40000: val_l1 0.6708 (first 0.1861)  train_l1 0.0792 (first 0.0921)

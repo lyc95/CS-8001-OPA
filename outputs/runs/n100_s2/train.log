@@ -1,0 +1,731 @@
+# 2026-12-11T02:58:11  $ D:\conda_envs\lerobot\python.exe "D:\OMSCS\9. PHY AI\Demonstration-Efficiency-Curve-project\scripts\lerobot_train_win.py" --dataset.repo_id=lerobot/pusht --dataset.revision=v3.0 --dataset.episodes=[0,2,5,9,12,13,16,17,18,26,28,29,30,36,39,40,42,43,44,46,49,51,52,55,56,57,58,59,62,65,71,72,73,75,76,77,81,84,86,87,88,90,98,99,102,103,104,105,114,115,119,120,121,122,124,127,128,131,134,135,139,140,144,147,148,149,150,151,152,154,155,156,157,159,161,164,166,169,170,171,175,176,177,178,179,180,183,186,188,189,191,192,193,194,195,196,197,198,199,204] --policy.type=act --policy.n_action_steps=10 --policy.device=cuda --policy.push_to_hub=false --env.type=pusht --seed=2 --steps=40000 --batch_size=8 --num_workers=4 --log_freq=100 --save_freq=5000 --env_eval_freq=0 --cudnn_deterministic=true --trackio.enable=false "--output_dir=D:\OMSCS\9. PHY AI\Demonstration-Efficiency-Curve-project\outputs\runs\n100_s2\train"
+W1211 02:58:17.318000 5144 site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+INFO 2026-12-11 02:58:18 ot_train.py:565 {'accelerator': {'activation_checkpointing': {'mode': <ActivationCheckpointingMode.NONE: 'none'>},
+                 'compile': {'backend': 'inductor',
+                             'enabled': False,
+                             'mode': None,
+                             'regional': True},
+                 'ddp': {'find_unused_parameters': True,
+                         'gradient_as_bucket_view': False,
+                         'static_graph': False},
+                 'fsdp': {'cpu_offload': False,
+                          'ignored_modules': None,
+                          'min_num_params': None,
+                          'mixed_precision_policy': {'cast_forward_inputs': True,
+                                                     'output_dtype': None,
+                                                     'param_dtype': None,
+                                                     'reduce_dtype': None},
+                          'reshard_after_forward': True,
+                          'wrap_modules': None},
+                 'grad_scaler': {'backoff_factor': 0.5,
+                                 'growth_factor': 2.0,
+                                 'growth_interval': 2000,
+                                 'init_scale': 65536.0},
+                 'gradient_accumulation': {'steps': 1,
+                                           'sync_each_batch': False},
+                 'init_process_group': {'backend': 'nccl',
+                                        'init_method': None,
+                                        'timeout': None},
+                 'mixed_precision': 'no'},
+ 'batch_size': 8,
+ 'checkpoint_format': <CheckpointFormat.SAFETENSORS: 'safetensors'>,
+ 'checkpoint_path': None,
+ 'cudnn_deterministic': True,
+ 'dataloader_multiprocessing_context': 'spawn',
+ 'dataset': {'depth_output_unit': 'mm',
+             'episodes': [0,
+                          2,
+                          5,
+                          9,
+                          12,
+                          13,
+                          16,
+                          17,
+                          18,
+                          26,
+                          28,
+                          29,
+                          30,
+                          36,
+                          39,
+                          40,
+                          42,
+                          43,
+                          44,
+                          46,
+                          49,
+                          51,
+                          52,
+                          55,
+                          56,
+                          57,
+                          58,
+                          59,
+                          62,
+                          65,
+                          71,
+                          72,
+                          73,
+                          75,
+                          76,
+                          77,
+                          81,
+                          84,
+                          86,
+                          87,
+                          88,
+                          90,
+                          98,
+                          99,
+                          102,
+                          103,
+                          104,
+                          105,
+                          114,
+                          115,
+                          119,
+                          120,
+                          121,
+                          122,
+                          124,
+                          127,
+                          128,
+                          131,
+                          134,
+                          135,
+                          139,
+                          140,
+                          144,
+                          147,
+                          148,
+                          149,
+                          150,
+                          151,
+                          152,
+                          154,
+                          155,
+                          156,
+                          157,
+                          159,
+                          161,
+                          164,
+                          166,
+                          169,
+                          170,
+                          171,
+                          175,
+                          176,
+                          177,
+                          178,
+                          179,
+                          180,
+                          183,
+                          186,
+                          188,
+                          189,
+                          191,
+                          192,
+                          193,
+                          194,
+                          195,
+                          196,
+                          197,
+                          198,
+                          199,
+                          204],
+             'eval_split': 0.0,
+             'exclude_episodes': None,
+             'image_transforms': {'backend': 'dataloader',
+                                  'enable': False,
+                                  'gpu_chunk_size': 32,
+                                  'gpu_compile': True,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
+                                                                            5.0],
+                                                                'translate': [0.05,
+                                                                              0.05]},
+                                                     'type': 'RandomAffine',
+                                                     'weight': 1.0},
+                                          'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'lerobot/pusht',
+             'repo_type': 'dataset',
+             'return_uint8': False,
+             'revision': 'v3.0',
+             'root': None,
+             'streaming': False,
+             'streaming_byte_budget_gb': 8.0,
+             'streaming_decode_threads': 2,
+             'streaming_decoded_queue_size': 8,
+             'streaming_episode_pool_size': None,
+             'streaming_native_http_connections': None,
+             'streaming_native_http_subranges': 1,
+             'streaming_prefetch_episodes': 8,
+             'streaming_sampling_strategy': <StreamingSamplingStrategy.REMAINING: 'remaining'>,
+             'streaming_sidecar_lock_timeout_s': 1800,
+             'use_imagenet_stats': True,
+             'video_backend': 'torchcodec',
+             'video_decoder_cache_size': None},
+ 'ema': None,
+ 'env': {'disable_env_checker': True,
+         'episode_length': 300,
+         'features': {},
+         'features_map': {},
+         'fps': 10,
+         'max_parallel_tasks': 1,
+         'obs_type': 'pixels_agent_pos',
+         'render_mode': 'rgb_array',
+         'server': None,
+         'task': 'PushT-v0',
+         'type': 'pusht',
+         'visualization_height': 384,
+         'visualization_width': 384},
+ 'env_eval_freq': 0,
+ 'eval': {'batch_size': 11,
+          'max_episode_steps': None,
+          'n_episodes': 50,
+          'recording': False,
+          'recording_private': False,
+          'recording_repo_id': None,
+          'use_async_envs': True},
+ 'eval_steps': 0,
+ 'job': {'detach': False,
+         'image': 'huggingface/lerobot-gpu:latest',
+         'tags': [],
+         'target': None,
+         'timeout': '2d'},
+ 'job_name': 'pusht_act',
+ 'log_freq': 100,
+ 'max_eval_samples': 0,
+ 'num_workers': 4,
+ 'optimizer': {'betas': [0.9, 0.999],
+               'eps': 1e-08,
+               'fused': None,
+               'grad_clip_norm': 10.0,
+               'lr': 1e-05,
+               'type': 'adamw',
+               'weight_decay': 0.0001},
+ 'output_dir': 'D:\\OMSCS\\9. PHY '
+               'AI\\Demonstration-Efficiency-Curve-project\\outputs\\runs\\n100_s2\\train',
+ 'parallelism': {'cfg_parallel': 1,
+                 'context_parallel': {'ring_degree': 1, 'ulysses_degree': 1},
+                 'dp_replicate': 1,
+                 'dp_shard': 1},
+ 'peft': None,
+ 'persistent_workers': True,
+ 'policy': {'chunk_size': 100,
+            'device': 'cuda',
+            'dim_feedforward': 3200,
+            'dim_model': 512,
+            'dropout': 0.1,
+            'dtype': None,
+            'feedforward_activation': 'relu',
+            'input_features': {},
+            'kl_weight': 10.0,
+            'latent_dim': 32,
+            'license': None,
+            'n_action_steps': 10,
+            'n_decoder_layers': 1,
+            'n_encoder_layers': 4,
+            'n_heads': 8,
+            'n_obs_steps': 1,
+            'n_vae_encoder_layers': 4,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'VISUAL': <NormalizationMode.MEAN_STD: 'MEAN_STD'>},
+            'optimizer_fused': None,
+            'optimizer_lr': 1e-05,
+            'optimizer_lr_backbone': 1e-05,
+            'optimizer_weight_decay': 0.0001,
+            'output_features': {},
+            'pre_norm': False,
+            'pretrained_backbone_weights': 'ResNet18_Weights.IMAGENET1K_V1',
+            'pretrained_path': None,
+            'pretrained_revision': None,
+            'private': None,
+            'push_to_hub': False,
+            'replace_final_stride_with_dilation': False,
+            'repo_id': None,
+            'tags': None,
+            'temporal_ensemble_coeff': None,
+            'type': 'act',
+            'use_amp': False,
+            'use_peft': False,
+            'use_vae': True,
+            'vision_backbone': 'resnet18'},
+ 'prefetch_factor': 4,
+ 'rename_map': {},
+ 'resume': False,
+ 'reward_model': None,
+ 'sample_weighting': None,
+ 'save_checkpoint': True,
+ 'save_checkpoint_to_hub': False,
+ 'save_freq': 5000,
+ 'scheduler': None,
+ 'seed': 2,
+ 'steps': 40000,
+ 'tf32': True,
+ 'tolerance_s': 0.0001,
+ 'trackio': {'capture_console': True,
+             'disable_artifact': True,
+             'enable': False,
+             'private': None,
+             'project': 'lerobot',
+             'resume': None,
+             'run_name': None,
+             'space_id': None},
+ 'use_policy_training_preset': True}
+INFO 2026-12-11 02:58:18 ot_train.py:572 Logs will be saved locally.
+INFO 2026-12-11 02:58:18 ot_train.py:589 Creating dataset
+INFO 2026-12-11 02:58:20 ot_train.py:628 Creating policy
+INFO 2026-12-11 02:58:20 ot_train.py:723 Creating optimizer and scheduler
+INFO 2026-12-11 02:58:20 ot_train.py:784 Output dir: D:\OMSCS\9. PHY AI\Demonstration-Efficiency-Curve-project\outputs\runs\n100_s2\train
+INFO 2026-12-11 02:58:20 ot_train.py:786 cfg.env.task='PushT-v0'
+INFO 2026-12-11 02:58:20 ot_train.py:787 Creating environment processors
+INFO 2026-12-11 02:58:20 ot_train.py:791 cfg.steps=40000 (40K)
+INFO 2026-12-11 02:58:20 ot_train.py:792 dataset.num_frames=12021 (12K)
+INFO 2026-12-11 02:58:20 ot_train.py:793 dataset.num_episodes=100
+INFO 2026-12-11 02:58:20 ot_train.py:794 Effective batch size: 8 x 1 dp workers x 1 grad accum = 8 (topology: dp_replicate=1, dp_shard=1)
+INFO 2026-12-11 02:58:20 ot_train.py:799 num_learnable_params=51588994 (52M)
+INFO 2026-12-11 02:58:20 ot_train.py:800 num_total_params=51588994 (52M)
+INFO 2026-12-11 02:58:20 ot_train.py:848 Start offline training on a fixed dataset, with effective batch size: 8
+W1211 02:58:27.177000 3344 site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+W1211 02:58:33.334000 28068 site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+W1211 02:58:38.771000 26800 site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+W1211 02:58:45.172000 13248 site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+INFO 2026-12-11 02:58:51 ot_train.py:894 step:100 smpl:800 ep:7 epch:0.07 loss:10.080 grdn:233.749 lr:1.0e-05 data_s:0.250 prep_s:0.001 updt_s:0.061 step_s:0.313 smp/s:26 mem_gb:0.94 l1_loss:0.648 kld_loss:0.943
+INFO 2026-12-11 02:58:57 ot_train.py:894 step:200 smpl:2K ep:13 epch:0.13 loss:3.655 grdn:106.768 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.052 step_s:0.053 smp/s:151 mem_gb:0.94 l1_loss:0.594 kld_loss:0.306
+INFO 2026-12-11 02:59:02 ot_train.py:894 step:300 smpl:2K ep:20 epch:0.20 loss:3.077 grdn:90.972 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.555 kld_loss:0.252
+INFO 2026-12-11 02:59:07 ot_train.py:894 step:400 smpl:3K ep:27 epch:0.27 loss:2.748 grdn:86.653 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.051 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.538 kld_loss:0.221
+INFO 2026-12-11 02:59:12 ot_train.py:894 step:500 smpl:4K ep:33 epch:0.33 loss:2.535 grdn:79.359 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.516 kld_loss:0.202
+INFO 2026-12-11 02:59:17 ot_train.py:894 step:600 smpl:5K ep:40 epch:0.40 loss:2.387 grdn:74.801 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.488 kld_loss:0.190
+INFO 2026-12-11 02:59:23 ot_train.py:894 step:700 smpl:6K ep:47 epch:0.47 loss:2.244 grdn:72.232 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.049 step_s:0.051 smp/s:158 mem_gb:0.94 l1_loss:0.484 kld_loss:0.176
+INFO 2026-12-11 02:59:28 ot_train.py:894 step:800 smpl:6K ep:53 epch:0.53 loss:2.118 grdn:69.817 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.466 kld_loss:0.165
+INFO 2026-12-11 02:59:33 ot_train.py:894 step:900 smpl:7K ep:60 epch:0.60 loss:2.014 grdn:66.762 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.049 step_s:0.051 smp/s:158 mem_gb:0.94 l1_loss:0.453 kld_loss:0.156
+INFO 2026-12-11 02:59:38 ot_train.py:894 step:1K smpl:8K ep:67 epch:0.67 loss:1.947 grdn:66.401 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.049 step_s:0.050 smp/s:159 mem_gb:0.94 l1_loss:0.457 kld_loss:0.149
+INFO 2026-12-11 02:59:43 ot_train.py:894 step:1K smpl:9K ep:73 epch:0.73 loss:1.861 grdn:64.730 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.450 kld_loss:0.141
+INFO 2026-12-11 02:59:48 ot_train.py:894 step:1K smpl:10K ep:80 epch:0.80 loss:1.788 grdn:61.919 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.049 step_s:0.050 smp/s:159 mem_gb:0.94 l1_loss:0.440 kld_loss:0.135
+INFO 2026-12-11 02:59:53 ot_train.py:894 step:1K smpl:10K ep:87 epch:0.87 loss:1.680 grdn:59.561 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.049 step_s:0.051 smp/s:158 mem_gb:0.94 l1_loss:0.430 kld_loss:0.125
+INFO 2026-12-11 02:59:58 ot_train.py:894 step:1K smpl:11K ep:93 epch:0.93 loss:1.622 grdn:59.870 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.049 step_s:0.051 smp/s:158 mem_gb:0.94 l1_loss:0.420 kld_loss:0.120
+INFO 2026-12-11 03:00:03 ot_train.py:894 step:2K smpl:12K ep:100 epch:1.00 loss:1.554 grdn:56.563 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.423 kld_loss:0.113
+INFO 2026-12-11 03:00:08 ot_train.py:894 step:2K smpl:13K ep:106 epch:1.06 loss:1.472 grdn:55.256 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.051 smp/s:156 mem_gb:0.94 l1_loss:0.404 kld_loss:0.107
+INFO 2026-12-11 03:00:14 ot_train.py:894 step:2K smpl:14K ep:113 epch:1.13 loss:1.408 grdn:53.832 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:151 mem_gb:0.94 l1_loss:0.395 kld_loss:0.101
+INFO 2026-12-11 03:00:19 ot_train.py:894 step:2K smpl:14K ep:120 epch:1.20 loss:1.350 grdn:51.321 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.391 kld_loss:0.096
+INFO 2026-12-11 03:00:24 ot_train.py:894 step:2K smpl:15K ep:126 epch:1.26 loss:1.306 grdn:50.688 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.052 smp/s:153 mem_gb:0.94 l1_loss:0.397 kld_loss:0.091
+INFO 2026-12-11 03:00:29 ot_train.py:894 step:2K smpl:16K ep:133 epch:1.33 loss:1.246 grdn:50.253 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.387 kld_loss:0.086
+INFO 2026-12-11 03:00:35 ot_train.py:894 step:2K smpl:17K ep:140 epch:1.40 loss:1.197 grdn:49.282 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.052 smp/s:153 mem_gb:0.94 l1_loss:0.383 kld_loss:0.081
+INFO 2026-12-11 03:00:40 ot_train.py:894 step:2K smpl:18K ep:146 epch:1.46 loss:1.163 grdn:48.676 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.052 step_s:0.054 smp/s:149 mem_gb:0.94 l1_loss:0.387 kld_loss:0.078
+INFO 2026-12-11 03:00:46 ot_train.py:894 step:2K smpl:18K ep:153 epch:1.53 loss:1.097 grdn:45.415 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.053 step_s:0.054 smp/s:147 mem_gb:0.94 l1_loss:0.377 kld_loss:0.072
+INFO 2026-12-11 03:00:51 ot_train.py:894 step:2K smpl:19K ep:160 epch:1.60 loss:1.052 grdn:45.209 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.052 step_s:0.054 smp/s:149 mem_gb:0.94 l1_loss:0.377 kld_loss:0.067
+INFO 2026-12-11 03:00:56 ot_train.py:894 step:2K smpl:20K ep:166 epch:1.66 loss:1.021 grdn:44.524 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.053 step_s:0.054 smp/s:147 mem_gb:0.94 l1_loss:0.371 kld_loss:0.065
+INFO 2026-12-11 03:01:02 ot_train.py:894 step:3K smpl:21K ep:173 epch:1.73 loss:0.977 grdn:43.804 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.053 step_s:0.055 smp/s:146 mem_gb:0.94 l1_loss:0.361 kld_loss:0.062
+INFO 2026-12-11 03:01:07 ot_train.py:894 step:3K smpl:22K ep:180 epch:1.80 loss:0.955 grdn:42.833 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.053 step_s:0.054 smp/s:148 mem_gb:0.94 l1_loss:0.364 kld_loss:0.059
+INFO 2026-12-11 03:01:13 ot_train.py:894 step:3K smpl:22K ep:186 epch:1.86 loss:0.897 grdn:40.989 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:151 mem_gb:0.94 l1_loss:0.351 kld_loss:0.055
+INFO 2026-12-11 03:01:18 ot_train.py:894 step:3K smpl:23K ep:193 epch:1.93 loss:0.867 grdn:39.376 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.051 smp/s:156 mem_gb:0.94 l1_loss:0.352 kld_loss:0.051
+INFO 2026-12-11 03:01:23 ot_train.py:894 step:3K smpl:24K ep:200 epch:2.00 loss:0.829 grdn:38.266 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.049 step_s:0.051 smp/s:157 mem_gb:0.94 l1_loss:0.350 kld_loss:0.048
+INFO 2026-12-11 03:01:28 ot_train.py:894 step:3K smpl:25K ep:206 epch:2.06 loss:0.811 grdn:38.176 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.052 smp/s:153 mem_gb:0.94 l1_loss:0.345 kld_loss:0.047
+INFO 2026-12-11 03:01:33 ot_train.py:894 step:3K smpl:26K ep:213 epch:2.13 loss:0.775 grdn:37.001 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.343 kld_loss:0.043
+INFO 2026-12-11 03:01:39 ot_train.py:894 step:3K smpl:26K ep:220 epch:2.20 loss:0.743 grdn:35.799 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.051 step_s:0.053 smp/s:152 mem_gb:0.94 l1_loss:0.335 kld_loss:0.041
+INFO 2026-12-11 03:01:44 ot_train.py:894 step:3K smpl:27K ep:226 epch:2.26 loss:0.722 grdn:35.447 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.052 step_s:0.053 smp/s:150 mem_gb:0.94 l1_loss:0.335 kld_loss:0.039
+INFO 2026-12-11 03:01:49 ot_train.py:894 step:4K smpl:28K ep:233 epch:2.33 loss:0.699 grdn:34.292 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.052 step_s:0.054 smp/s:149 mem_gb:0.94 l1_loss:0.332 kld_loss:0.037
+INFO 2026-12-11 03:01:54 ot_train.py:894 step:4K smpl:29K ep:240 epch:2.40 loss:0.674 grdn:33.621 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.045 step_s:0.046 smp/s:173 mem_gb:0.94 l1_loss:0.329 kld_loss:0.035
+INFO 2026-12-11 03:01:58 ot_train.py:894 step:4K smpl:30K ep:246 epch:2.46 loss:0.656 grdn:32.010 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.331 kld_loss:0.032
+INFO 2026-12-11 03:02:04 ot_train.py:894 step:4K smpl:30K ep:253 epch:2.53 loss:0.635 grdn:32.112 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.329 kld_loss:0.031
+INFO 2026-12-11 03:02:09 ot_train.py:894 step:4K smpl:31K ep:260 epch:2.60 loss:0.614 grdn:31.130 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:152 mem_gb:0.94 l1_loss:0.319 kld_loss:0.030
+INFO 2026-12-11 03:02:14 ot_train.py:894 step:4K smpl:32K ep:266 epch:2.66 loss:0.598 grdn:29.168 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.049 step_s:0.050 smp/s:159 mem_gb:0.94 l1_loss:0.324 kld_loss:0.027
+INFO 2026-12-11 03:02:19 ot_train.py:894 step:4K smpl:33K ep:273 epch:2.73 loss:0.583 grdn:29.682 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.049 step_s:0.050 smp/s:159 mem_gb:0.94 l1_loss:0.320 kld_loss:0.026
+INFO 2026-12-11 03:02:24 ot_train.py:894 step:4K smpl:34K ep:280 epch:2.80 loss:0.561 grdn:28.627 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.049 step_s:0.051 smp/s:158 mem_gb:0.94 l1_loss:0.314 kld_loss:0.025
+INFO 2026-12-11 03:02:29 ot_train.py:894 step:4K smpl:34K ep:286 epch:2.86 loss:0.546 grdn:28.625 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.312 kld_loss:0.023
+INFO 2026-12-11 03:02:34 ot_train.py:894 step:4K smpl:35K ep:293 epch:2.93 loss:0.532 grdn:28.381 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.048 step_s:0.050 smp/s:161 mem_gb:0.94 l1_loss:0.309 kld_loss:0.022
+INFO 2026-12-11 03:02:39 ot_train.py:894 step:4K smpl:36K ep:299 epch:2.99 loss:0.519 grdn:26.562 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.314 kld_loss:0.021
+INFO 2026-12-11 03:02:45 ot_train.py:894 step:5K smpl:37K ep:306 epch:3.06 loss:0.505 grdn:26.971 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.051 step_s:0.052 smp/s:153 mem_gb:0.94 l1_loss:0.301 kld_loss:0.020
+INFO 2026-12-11 03:02:49 ot_train.py:894 step:5K smpl:38K ep:313 epch:3.13 loss:0.496 grdn:25.974 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.047 step_s:0.048 smp/s:166 mem_gb:0.94 l1_loss:0.302 kld_loss:0.019
+INFO 2026-12-11 03:02:54 ot_train.py:894 step:5K smpl:38K ep:319 epch:3.19 loss:0.490 grdn:26.412 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.045 smp/s:179 mem_gb:0.94 l1_loss:0.301 kld_loss:0.019
+INFO 2026-12-11 03:02:59 ot_train.py:894 step:5K smpl:39K ep:326 epch:3.26 loss:0.472 grdn:25.408 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.049 step_s:0.051 smp/s:158 mem_gb:0.94 l1_loss:0.298 kld_loss:0.017
+INFO 2026-12-11 03:03:04 ot_train.py:894 step:5K smpl:40K ep:333 epch:3.33 loss:0.462 grdn:25.144 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.292 kld_loss:0.017
+INFO 2026-12-11 03:03:04 ot_train.py:936 Checkpoint policy after step 5000
+INFO 2026-12-11 03:03:04 n\_torch.py:299 Model weights successfully saved to D:\OMSCS\9. PHY AI\Demonstration-Efficiency-Curve-project\outputs\runs\n100_s2\train\checkpoints\005000\pretrained_model!
+INFO 2026-12-11 03:03:09 ot_train.py:894 step:5K smpl:41K ep:339 epch:3.39 loss:0.463 grdn:25.390 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.049 step_s:0.050 smp/s:160 mem_gb:0.94 l1_loss:0.300 kld_loss:0.016
+INFO 2026-12-11 03:03:14 ot_train.py:894 step:5K smpl:42K ep:346 epch:3.46 loss:0.448 grdn:24.150 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.051 smp/s:157 mem_gb:0.94 l1_loss:0.290 kld_loss:0.016
+INFO 2026-12-11 03:03:20 ot_train.py:894 step:5K smpl:42K ep:353 epch:3.53 loss:0.441 grdn:23.371 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:151 mem_gb:0.94 l1_loss:0.295 kld_loss:0.015
+INFO 2026-12-11 03:03:25 ot_train.py:894 step:5K smpl:43K ep:359 epch:3.59 loss:0.431 grdn:24.227 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.049 step_s:0.051 smp/s:157 mem_gb:0.94 l1_loss:0.288 kld_loss:0.014
+INFO 2026-12-11 03:03:30 ot_train.py:894 step:6K smpl:44K ep:366 epch:3.66 loss:0.427 grdn:23.617 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.051 smp/s:156 mem_gb:0.94 l1_loss:0.291 kld_loss:0.014
+INFO 2026-12-11 03:03:35 ot_train.py:894 step:6K smpl:45K ep:373 epch:3.73 loss:0.422 grdn:22.673 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.051 step_s:0.052 smp/s:153 mem_gb:0.94 l1_loss:0.290 kld_loss:0.013
+INFO 2026-12-11 03:03:40 ot_train.py:894 step:6K smpl:46K ep:379 epch:3.79 loss:0.414 grdn:22.804 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.051 smp/s:156 mem_gb:0.94 l1_loss:0.287 kld_loss:0.013
+INFO 2026-12-11 03:03:46 ot_train.py:894 step:6K smpl:46K ep:386 epch:3.86 loss:0.413 grdn:22.317 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.053 step_s:0.054 smp/s:148 mem_gb:0.94 l1_loss:0.285 kld_loss:0.013
+INFO 2026-12-11 03:03:51 ot_train.py:894 step:6K smpl:47K ep:393 epch:3.93 loss:0.404 grdn:21.841 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.289 kld_loss:0.012
+INFO 2026-12-11 03:03:56 ot_train.py:894 step:6K smpl:48K ep:399 epch:3.99 loss:0.400 grdn:22.233 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.052 step_s:0.053 smp/s:151 mem_gb:0.94 l1_loss:0.284 kld_loss:0.012
+INFO 2026-12-11 03:04:02 ot_train.py:894 step:6K smpl:49K ep:406 epch:4.06 loss:0.393 grdn:22.023 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.052 step_s:0.053 smp/s:150 mem_gb:0.94 l1_loss:0.277 kld_loss:0.012
+INFO 2026-12-11 03:04:07 ot_train.py:894 step:6K smpl:50K ep:413 epch:4.13 loss:0.385 grdn:21.793 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.052 step_s:0.054 smp/s:149 mem_gb:0.94 l1_loss:0.275 kld_loss:0.011
+INFO 2026-12-11 03:04:12 ot_train.py:894 step:6K smpl:50K ep:419 epch:4.19 loss:0.372 grdn:20.775 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:152 mem_gb:0.94 l1_loss:0.271 kld_loss:0.010
+INFO 2026-12-11 03:04:18 ot_train.py:894 step:6K smpl:51K ep:426 epch:4.26 loss:0.370 grdn:20.333 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:152 mem_gb:0.94 l1_loss:0.273 kld_loss:0.010
+INFO 2026-12-11 03:04:23 ot_train.py:894 step:6K smpl:52K ep:433 epch:4.33 loss:0.376 grdn:21.138 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.052 step_s:0.053 smp/s:151 mem_gb:0.94 l1_loss:0.279 kld_loss:0.010
+INFO 2026-12-11 03:04:28 ot_train.py:894 step:7K smpl:53K ep:439 epch:4.39 loss:0.368 grdn:20.620 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.052 smp/s:153 mem_gb:0.94 l1_loss:0.268 kld_loss:0.010
+INFO 2026-12-11 03:04:33 ot_train.py:894 step:7K smpl:54K ep:446 epch:4.46 loss:0.362 grdn:20.231 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.268 kld_loss:0.009
+INFO 2026-12-11 03:04:39 ot_train.py:894 step:7K smpl:54K ep:453 epch:4.53 loss:0.357 grdn:20.661 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:152 mem_gb:0.94 l1_loss:0.266 kld_loss:0.009
+INFO 2026-12-11 03:04:44 ot_train.py:894 step:7K smpl:55K ep:459 epch:4.59 loss:0.352 grdn:19.694 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.051 step_s:0.053 smp/s:151 mem_gb:0.94 l1_loss:0.262 kld_loss:0.009
+INFO 2026-12-11 03:04:49 ot_train.py:894 step:7K smpl:56K ep:466 epch:4.66 loss:0.348 grdn:19.619 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.262 kld_loss:0.009
+INFO 2026-12-11 03:04:54 ot_train.py:894 step:7K smpl:57K ep:473 epch:4.73 loss:0.346 grdn:20.396 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.051 step_s:0.053 smp/s:152 mem_gb:0.94 l1_loss:0.258 kld_loss:0.009
+INFO 2026-12-11 03:04:59 ot_train.py:894 step:7K smpl:58K ep:479 epch:4.79 loss:0.340 grdn:19.152 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.259 kld_loss:0.008
+INFO 2026-12-11 03:05:05 ot_train.py:894 step:7K smpl:58K ep:486 epch:4.86 loss:0.341 grdn:19.283 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.051 smp/s:157 mem_gb:0.94 l1_loss:0.259 kld_loss:0.008
+INFO 2026-12-11 03:05:10 ot_train.py:894 step:7K smpl:59K ep:492 epch:4.92 loss:0.342 grdn:18.972 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.265 kld_loss:0.008
+INFO 2026-12-11 03:05:15 ot_train.py:894 step:8K smpl:60K ep:499 epch:4.99 loss:0.332 grdn:18.846 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.049 step_s:0.050 smp/s:158 mem_gb:0.94 l1_loss:0.255 kld_loss:0.008
+INFO 2026-12-11 03:05:20 ot_train.py:894 step:8K smpl:61K ep:506 epch:5.06 loss:0.325 grdn:18.590 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.049 step_s:0.050 smp/s:159 mem_gb:0.94 l1_loss:0.250 kld_loss:0.008
+INFO 2026-12-11 03:05:25 ot_train.py:894 step:8K smpl:62K ep:512 epch:5.12 loss:0.324 grdn:18.256 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.051 smp/s:156 mem_gb:0.94 l1_loss:0.252 kld_loss:0.007
+INFO 2026-12-11 03:05:30 ot_train.py:894 step:8K smpl:62K ep:519 epch:5.19 loss:0.319 grdn:17.998 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.048 step_s:0.049 smp/s:162 mem_gb:0.94 l1_loss:0.244 kld_loss:0.007
+INFO 2026-12-11 03:05:35 ot_train.py:894 step:8K smpl:63K ep:526 epch:5.26 loss:0.317 grdn:17.904 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.048 step_s:0.049 smp/s:162 mem_gb:0.94 l1_loss:0.246 kld_loss:0.007
+INFO 2026-12-11 03:05:40 ot_train.py:894 step:8K smpl:64K ep:532 epch:5.32 loss:0.316 grdn:17.937 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.049 step_s:0.050 smp/s:159 mem_gb:0.94 l1_loss:0.250 kld_loss:0.007
+INFO 2026-12-11 03:05:45 ot_train.py:894 step:8K smpl:65K ep:539 epch:5.39 loss:0.316 grdn:18.127 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.246 kld_loss:0.007
+INFO 2026-12-11 03:05:50 ot_train.py:894 step:8K smpl:66K ep:546 epch:5.46 loss:0.314 grdn:17.242 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.052 smp/s:153 mem_gb:0.94 l1_loss:0.249 kld_loss:0.007
+INFO 2026-12-11 03:05:56 ot_train.py:894 step:8K smpl:66K ep:552 epch:5.52 loss:0.310 grdn:17.511 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.052 smp/s:153 mem_gb:0.94 l1_loss:0.244 kld_loss:0.007
+INFO 2026-12-11 03:06:01 ot_train.py:894 step:8K smpl:67K ep:559 epch:5.59 loss:0.300 grdn:18.014 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.235 kld_loss:0.006
+INFO 2026-12-11 03:06:06 ot_train.py:894 step:8K smpl:68K ep:566 epch:5.66 loss:0.306 grdn:17.902 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.048 step_s:0.050 smp/s:161 mem_gb:0.94 l1_loss:0.242 kld_loss:0.006
+INFO 2026-12-11 03:06:11 ot_train.py:894 step:9K smpl:69K ep:572 epch:5.72 loss:0.307 grdn:17.823 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.046 step_s:0.047 smp/s:170 mem_gb:0.94 l1_loss:0.247 kld_loss:0.006
+INFO 2026-12-11 03:06:15 ot_train.py:894 step:9K smpl:70K ep:579 epch:5.79 loss:0.304 grdn:17.805 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.045 smp/s:177 mem_gb:0.94 l1_loss:0.239 kld_loss:0.006
+INFO 2026-12-11 03:06:20 ot_train.py:894 step:9K smpl:70K ep:586 epch:5.86 loss:0.300 grdn:17.371 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.051 smp/s:156 mem_gb:0.94 l1_loss:0.240 kld_loss:0.006
+INFO 2026-12-11 03:06:25 ot_train.py:894 step:9K smpl:71K ep:592 epch:5.92 loss:0.294 grdn:16.567 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.049 step_s:0.051 smp/s:158 mem_gb:0.94 l1_loss:0.240 kld_loss:0.005
+INFO 2026-12-11 03:06:31 ot_train.py:894 step:9K smpl:72K ep:599 epch:5.99 loss:0.289 grdn:16.898 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:151 mem_gb:0.94 l1_loss:0.231 kld_loss:0.006
+INFO 2026-12-11 03:06:36 ot_train.py:894 step:9K smpl:73K ep:606 epch:6.06 loss:0.292 grdn:16.889 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.234 kld_loss:0.006
+INFO 2026-12-11 03:06:41 ot_train.py:894 step:9K smpl:74K ep:612 epch:6.12 loss:0.285 grdn:16.936 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.051 smp/s:156 mem_gb:0.94 l1_loss:0.229 kld_loss:0.006
+INFO 2026-12-11 03:06:46 ot_train.py:894 step:9K smpl:74K ep:619 epch:6.19 loss:0.281 grdn:17.046 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.051 smp/s:156 mem_gb:0.94 l1_loss:0.228 kld_loss:0.005
+INFO 2026-12-11 03:06:51 ot_train.py:894 step:9K smpl:75K ep:626 epch:6.26 loss:0.284 grdn:16.505 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.053 step_s:0.055 smp/s:146 mem_gb:0.94 l1_loss:0.232 kld_loss:0.005
+INFO 2026-12-11 03:06:57 ot_train.py:894 step:10K smpl:76K ep:632 epch:6.32 loss:0.282 grdn:16.538 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.052 step_s:0.053 smp/s:150 mem_gb:0.94 l1_loss:0.229 kld_loss:0.005
+INFO 2026-12-11 03:07:02 ot_train.py:894 step:10K smpl:77K ep:639 epch:6.39 loss:0.283 grdn:16.710 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.052 smp/s:153 mem_gb:0.94 l1_loss:0.228 kld_loss:0.005
+INFO 2026-12-11 03:07:07 ot_train.py:894 step:10K smpl:78K ep:646 epch:6.46 loss:0.276 grdn:16.067 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.045 step_s:0.046 smp/s:172 mem_gb:0.94 l1_loss:0.226 kld_loss:0.005
+INFO 2026-12-11 03:07:11 ot_train.py:894 step:10K smpl:78K ep:652 epch:6.52 loss:0.275 grdn:16.219 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:180 mem_gb:0.94 l1_loss:0.226 kld_loss:0.005
+INFO 2026-12-11 03:07:16 ot_train.py:894 step:10K smpl:79K ep:659 epch:6.59 loss:0.272 grdn:15.647 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:151 mem_gb:0.94 l1_loss:0.222 kld_loss:0.005
+INFO 2026-12-11 03:07:22 ot_train.py:894 step:10K smpl:80K ep:666 epch:6.66 loss:0.272 grdn:15.585 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.222 kld_loss:0.005
+INFO 2026-12-11 03:07:22 ot_train.py:936 Checkpoint policy after step 10000
+INFO 2026-12-11 03:07:22 n\_torch.py:299 Model weights successfully saved to D:\OMSCS\9. PHY AI\Demonstration-Efficiency-Curve-project\outputs\runs\n100_s2\train\checkpoints\010000\pretrained_model!
+INFO 2026-12-11 03:07:27 ot_train.py:894 step:10K smpl:81K ep:672 epch:6.72 loss:0.274 grdn:15.867 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:152 mem_gb:0.94 l1_loss:0.225 kld_loss:0.005
+INFO 2026-12-11 03:07:32 ot_train.py:894 step:10K smpl:82K ep:679 epch:6.79 loss:0.266 grdn:15.977 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.218 kld_loss:0.005
+INFO 2026-12-11 03:07:38 ot_train.py:894 step:10K smpl:82K ep:685 epch:6.85 loss:0.265 grdn:15.060 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.219 kld_loss:0.005
+INFO 2026-12-11 03:07:43 ot_train.py:894 step:10K smpl:83K ep:692 epch:6.92 loss:0.266 grdn:15.668 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.219 kld_loss:0.005
+INFO 2026-12-11 03:07:48 ot_train.py:894 step:10K smpl:84K ep:699 epch:6.99 loss:0.270 grdn:15.872 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.225 kld_loss:0.005
+INFO 2026-12-11 03:07:53 ot_train.py:894 step:11K smpl:85K ep:705 epch:7.05 loss:0.259 grdn:15.016 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.218 kld_loss:0.004
+INFO 2026-12-11 03:07:58 ot_train.py:894 step:11K smpl:86K ep:712 epch:7.12 loss:0.258 grdn:15.696 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.051 step_s:0.053 smp/s:151 mem_gb:0.94 l1_loss:0.212 kld_loss:0.005
+INFO 2026-12-11 03:08:04 ot_train.py:894 step:11K smpl:86K ep:719 epch:7.19 loss:0.257 grdn:15.522 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:151 mem_gb:0.94 l1_loss:0.212 kld_loss:0.004
+INFO 2026-12-11 03:08:09 ot_train.py:894 step:11K smpl:87K ep:725 epch:7.25 loss:0.256 grdn:14.943 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.052 smp/s:155 mem_gb:0.94 l1_loss:0.213 kld_loss:0.004
+INFO 2026-12-11 03:08:14 ot_train.py:894 step:11K smpl:88K ep:732 epch:7.32 loss:0.252 grdn:15.440 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.051 smp/s:156 mem_gb:0.94 l1_loss:0.211 kld_loss:0.004
+INFO 2026-12-11 03:08:19 ot_train.py:894 step:11K smpl:89K ep:739 epch:7.39 loss:0.259 grdn:15.286 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.051 smp/s:156 mem_gb:0.94 l1_loss:0.217 kld_loss:0.004
+INFO 2026-12-11 03:08:24 ot_train.py:894 step:11K smpl:90K ep:745 epch:7.45 loss:0.255 grdn:15.144 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.212 kld_loss:0.004
+INFO 2026-12-11 03:08:29 ot_train.py:894 step:11K smpl:90K ep:752 epch:7.52 loss:0.250 grdn:14.904 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.049 step_s:0.051 smp/s:157 mem_gb:0.94 l1_loss:0.211 kld_loss:0.004
+INFO 2026-12-11 03:08:34 ot_train.py:894 step:11K smpl:91K ep:759 epch:7.59 loss:0.253 grdn:15.088 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.049 step_s:0.050 smp/s:159 mem_gb:0.94 l1_loss:0.210 kld_loss:0.004
+INFO 2026-12-11 03:08:40 ot_train.py:894 step:12K smpl:92K ep:765 epch:7.65 loss:0.252 grdn:15.365 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.049 step_s:0.050 smp/s:159 mem_gb:0.94 l1_loss:0.213 kld_loss:0.004
+INFO 2026-12-11 03:08:45 ot_train.py:894 step:12K smpl:93K ep:772 epch:7.72 loss:0.247 grdn:15.317 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.050 step_s:0.051 smp/s:156 mem_gb:0.94 l1_loss:0.209 kld_loss:0.004
+INFO 2026-12-11 03:08:50 ot_train.py:894 step:12K smpl:94K ep:779 epch:7.79 loss:0.247 grdn:14.616 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.052 smp/s:153 mem_gb:0.94 l1_loss:0.210 kld_loss:0.004
+INFO 2026-12-11 03:08:55 ot_train.py:894 step:12K smpl:94K ep:785 epch:7.85 loss:0.243 grdn:14.781 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.051 smp/s:156 mem_gb:0.94 l1_loss:0.205 kld_loss:0.004
+INFO 2026-12-11 03:09:00 ot_train.py:894 step:12K smpl:95K ep:792 epch:7.92 loss:0.245 grdn:14.526 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.051 smp/s:156 mem_gb:0.94 l1_loss:0.210 kld_loss:0.003
+INFO 2026-12-11 03:09:05 ot_train.py:894 step:12K smpl:96K ep:799 epch:7.99 loss:0.238 grdn:14.690 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.052 step_s:0.053 smp/s:151 mem_gb:0.94 l1_loss:0.203 kld_loss:0.004
+INFO 2026-12-11 03:09:11 ot_train.py:894 step:12K smpl:97K ep:805 epch:8.05 loss:0.238 grdn:14.569 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.051 smp/s:155 mem_gb:0.94 l1_loss:0.201 kld_loss:0.004
+INFO 2026-12-11 03:09:16 ot_train.py:894 step:12K smpl:98K ep:812 epch:8.12 loss:0.240 grdn:14.370 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:152 mem_gb:0.94 l1_loss:0.204 kld_loss:0.004
+INFO 2026-12-11 03:09:21 ot_train.py:894 step:12K smpl:98K ep:819 epch:8.19 loss:0.237 grdn:14.745 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.052 smp/s:153 mem_gb:0.94 l1_loss:0.200 kld_loss:0.004
+INFO 2026-12-11 03:09:26 ot_train.py:894 step:12K smpl:99K ep:825 epch:8.25 loss:0.234 grdn:14.174 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.051 smp/s:156 mem_gb:0.94 l1_loss:0.199 kld_loss:0.003
+INFO 2026-12-11 03:09:32 ot_train.py:894 step:12K smpl:100K ep:832 epch:8.32 loss:0.237 grdn:14.347 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:152 mem_gb:0.94 l1_loss:0.203 kld_loss:0.003
+INFO 2026-12-11 03:09:37 ot_train.py:894 step:13K smpl:101K ep:839 epch:8.39 loss:0.237 grdn:14.642 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.051 smp/s:157 mem_gb:0.94 l1_loss:0.201 kld_loss:0.004
+INFO 2026-12-11 03:09:42 ot_train.py:894 step:13K smpl:102K ep:845 epch:8.45 loss:0.230 grdn:14.276 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.052 smp/s:153 mem_gb:0.94 l1_loss:0.198 kld_loss:0.003
+INFO 2026-12-11 03:09:47 ot_train.py:894 step:13K smpl:102K ep:852 epch:8.52 loss:0.235 grdn:13.688 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.052 step_s:0.053 smp/s:150 mem_gb:0.94 l1_loss:0.202 kld_loss:0.003
+INFO 2026-12-11 03:09:53 ot_train.py:894 step:13K smpl:103K ep:858 epch:8.58 loss:0.228 grdn:13.978 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:151 mem_gb:0.94 l1_loss:0.197 kld_loss:0.003
+INFO 2026-12-11 03:09:58 ot_train.py:894 step:13K smpl:104K ep:865 epch:8.65 loss:0.233 grdn:13.926 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:151 mem_gb:0.94 l1_loss:0.201 kld_loss:0.003
+INFO 2026-12-11 03:10:03 ot_train.py:894 step:13K smpl:105K ep:872 epch:8.72 loss:0.226 grdn:13.773 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.052 step_s:0.054 smp/s:149 mem_gb:0.94 l1_loss:0.196 kld_loss:0.003
+INFO 2026-12-11 03:10:09 ot_train.py:894 step:13K smpl:106K ep:878 epch:8.78 loss:0.227 grdn:14.068 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.052 step_s:0.053 smp/s:150 mem_gb:0.94 l1_loss:0.195 kld_loss:0.003
+INFO 2026-12-11 03:10:14 ot_train.py:894 step:13K smpl:106K ep:885 epch:8.85 loss:0.225 grdn:14.042 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.052 step_s:0.054 smp/s:149 mem_gb:0.94 l1_loss:0.194 kld_loss:0.003
+INFO 2026-12-11 03:10:19 ot_train.py:894 step:13K smpl:107K ep:892 epch:8.92 loss:0.228 grdn:13.986 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.052 step_s:0.053 smp/s:150 mem_gb:0.94 l1_loss:0.197 kld_loss:0.003
+INFO 2026-12-11 03:10:24 ot_train.py:894 step:14K smpl:108K ep:898 epch:8.98 loss:0.222 grdn:13.711 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.046 step_s:0.048 smp/s:168 mem_gb:0.94 l1_loss:0.192 kld_loss:0.003
+INFO 2026-12-11 03:10:29 ot_train.py:894 step:14K smpl:109K ep:905 epch:9.05 loss:0.224 grdn:13.862 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.045 smp/s:178 mem_gb:0.94 l1_loss:0.193 kld_loss:0.003
+INFO 2026-12-11 03:10:34 ot_train.py:894 step:14K smpl:110K ep:912 epch:9.12 loss:0.216 grdn:13.502 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.049 step_s:0.051 smp/s:158 mem_gb:0.94 l1_loss:0.187 kld_loss:0.003
+INFO 2026-12-11 03:10:39 ot_train.py:894 step:14K smpl:110K ep:918 epch:9.18 loss:0.219 grdn:13.697 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.051 smp/s:157 mem_gb:0.94 l1_loss:0.190 kld_loss:0.003
+INFO 2026-12-11 03:10:44 ot_train.py:894 step:14K smpl:111K ep:925 epch:9.25 loss:0.222 grdn:13.891 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:152 mem_gb:0.94 l1_loss:0.193 kld_loss:0.003
+INFO 2026-12-11 03:10:49 ot_train.py:894 step:14K smpl:112K ep:932 epch:9.32 loss:0.220 grdn:13.650 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.049 step_s:0.050 smp/s:159 mem_gb:0.94 l1_loss:0.190 kld_loss:0.003
+INFO 2026-12-11 03:10:54 ot_train.py:894 step:14K smpl:113K ep:938 epch:9.38 loss:0.217 grdn:13.476 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.053 smp/s:152 mem_gb:0.94 l1_loss:0.188 kld_loss:0.003
+INFO 2026-12-11 03:11:00 ot_train.py:894 step:14K smpl:114K ep:945 epch:9.45 loss:0.217 grdn:13.378 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.051 step_s:0.052 smp/s:152 mem_gb:0.94 l1_loss:0.190 kld_loss:0.003
+INFO 2026-12-11 03:11:05 ot_train.py:894 step:14K smpl:114K ep:952 epch:9.52 loss:0.217 grdn:13.494 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.051 smp/s:156 mem_gb:0.94 l1_loss:0.189 kld_loss:0.003
+INFO 2026-12-11 03:11:10 ot_train.py:894 step:14K smpl:115K ep:958 epch:9.58 loss:0.215 grdn:13.392 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.050 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.188 kld_loss:0.003
+INFO 2026-12-11 03:11:15 ot_train.py:894 step:14K smpl:116K ep:965 epch:9.65 loss:0.213 grdn:13.612 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.051 step_s:0.052 smp/s:154 mem_gb:0.94 l1_loss:0.185 kld_loss:0.003
+INFO 2026-12-11 03:11:20 ot_train.py:894 step:15K smpl:117K ep:972 epch:9.72 loss:0.213 grdn:13.102 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.048 step_s:0.050 smp/s:161 mem_gb:0.94 l1_loss:0.186 kld_loss:0.003
+INFO 2026-12-11 03:11:24 ot_train.py:894 step:15K smpl:118K ep:978 epch:9.78 loss:0.213 grdn:13.485 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.186 kld_loss:0.003
+INFO 2026-12-11 03:11:29 ot_train.py:894 step:15K smpl:118K ep:985 epch:9.85 loss:0.214 grdn:13.610 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.187 kld_loss:0.003
+INFO 2026-12-11 03:11:33 ot_train.py:894 step:15K smpl:119K ep:992 epch:9.92 loss:0.210 grdn:12.912 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.185 kld_loss:0.003
+INFO 2026-12-11 03:11:38 ot_train.py:894 step:15K smpl:120K ep:998 epch:9.98 loss:0.211 grdn:12.856 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.045 smp/s:176 mem_gb:0.94 l1_loss:0.187 kld_loss:0.002
+INFO 2026-12-11 03:11:38 ot_train.py:936 Checkpoint policy after step 15000
+INFO 2026-12-11 03:11:38 n\_torch.py:299 Model weights successfully saved to D:\OMSCS\9. PHY AI\Demonstration-Efficiency-Curve-project\outputs\runs\n100_s2\train\checkpoints\015000\pretrained_model!
+INFO 2026-12-11 03:11:42 ot_train.py:894 step:15K smpl:121K ep:1K epch:10.05 loss:0.208 grdn:13.624 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.045 step_s:0.046 smp/s:172 mem_gb:0.94 l1_loss:0.183 kld_loss:0.003
+INFO 2026-12-11 03:11:47 ot_train.py:894 step:15K smpl:122K ep:1K epch:10.12 loss:0.203 grdn:13.000 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:181 mem_gb:0.94 l1_loss:0.179 kld_loss:0.002
+INFO 2026-12-11 03:11:51 ot_train.py:894 step:15K smpl:122K ep:1K epch:10.18 loss:0.209 grdn:13.415 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:183 mem_gb:0.94 l1_loss:0.184 kld_loss:0.003
+INFO 2026-12-11 03:11:55 ot_train.py:894 step:15K smpl:123K ep:1K epch:10.25 loss:0.203 grdn:12.879 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:189 mem_gb:0.94 l1_loss:0.179 kld_loss:0.002
+INFO 2026-12-11 03:12:00 ot_train.py:894 step:16K smpl:124K ep:1K epch:10.32 loss:0.206 grdn:12.533 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.045 step_s:0.046 smp/s:173 mem_gb:0.94 l1_loss:0.184 kld_loss:0.002
+INFO 2026-12-11 03:12:05 ot_train.py:894 step:16K smpl:125K ep:1K epch:10.38 loss:0.203 grdn:12.580 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.045 smp/s:180 mem_gb:0.94 l1_loss:0.181 kld_loss:0.002
+INFO 2026-12-11 03:12:09 ot_train.py:894 step:16K smpl:126K ep:1K epch:10.45 loss:0.205 grdn:13.074 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.045 smp/s:179 mem_gb:0.94 l1_loss:0.181 kld_loss:0.002
+INFO 2026-12-11 03:12:13 ot_train.py:894 step:16K smpl:126K ep:1K epch:10.51 loss:0.199 grdn:13.213 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.174 kld_loss:0.002
+INFO 2026-12-11 03:12:18 ot_train.py:894 step:16K smpl:127K ep:1K epch:10.58 loss:0.200 grdn:13.026 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.042 smp/s:192 mem_gb:0.94 l1_loss:0.177 kld_loss:0.002
+INFO 2026-12-11 03:12:22 ot_train.py:894 step:16K smpl:128K ep:1K epch:10.65 loss:0.201 grdn:12.439 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:184 mem_gb:0.94 l1_loss:0.178 kld_loss:0.002
+INFO 2026-12-11 03:12:26 ot_train.py:894 step:16K smpl:129K ep:1K epch:10.71 loss:0.203 grdn:13.100 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:181 mem_gb:0.94 l1_loss:0.179 kld_loss:0.002
+INFO 2026-12-11 03:12:31 ot_train.py:894 step:16K smpl:130K ep:1K epch:10.78 loss:0.200 grdn:12.778 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.045 smp/s:178 mem_gb:0.94 l1_loss:0.177 kld_loss:0.002
+INFO 2026-12-11 03:12:35 ot_train.py:894 step:16K smpl:130K ep:1K epch:10.85 loss:0.200 grdn:12.504 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.045 smp/s:179 mem_gb:0.94 l1_loss:0.179 kld_loss:0.002
+INFO 2026-12-11 03:12:39 ot_train.py:894 step:16K smpl:131K ep:1K epch:10.91 loss:0.199 grdn:12.716 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.039 step_s:0.041 smp/s:197 mem_gb:0.94 l1_loss:0.177 kld_loss:0.002
+INFO 2026-12-11 03:12:44 ot_train.py:894 step:16K smpl:132K ep:1K epch:10.98 loss:0.199 grdn:12.561 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:188 mem_gb:0.94 l1_loss:0.177 kld_loss:0.002
+INFO 2026-12-11 03:12:48 ot_train.py:894 step:17K smpl:133K ep:1K epch:11.05 loss:0.193 grdn:12.214 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.045 smp/s:178 mem_gb:0.94 l1_loss:0.171 kld_loss:0.002
+INFO 2026-12-11 03:12:53 ot_train.py:894 step:17K smpl:134K ep:1K epch:11.11 loss:0.194 grdn:12.923 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.045 smp/s:180 mem_gb:0.94 l1_loss:0.171 kld_loss:0.002
+INFO 2026-12-11 03:12:57 ot_train.py:894 step:17K smpl:134K ep:1K epch:11.18 loss:0.193 grdn:12.509 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.171 kld_loss:0.002
+INFO 2026-12-11 03:13:01 ot_train.py:894 step:17K smpl:135K ep:1K epch:11.25 loss:0.192 grdn:12.443 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:194 mem_gb:0.94 l1_loss:0.172 kld_loss:0.002
+INFO 2026-12-11 03:13:05 ot_train.py:894 step:17K smpl:136K ep:1K epch:11.31 loss:0.194 grdn:12.472 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:189 mem_gb:0.94 l1_loss:0.173 kld_loss:0.002
+INFO 2026-12-11 03:13:10 ot_train.py:894 step:17K smpl:137K ep:1K epch:11.38 loss:0.190 grdn:12.201 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:181 mem_gb:0.94 l1_loss:0.169 kld_loss:0.002
+INFO 2026-12-11 03:13:14 ot_train.py:894 step:17K smpl:138K ep:1K epch:11.45 loss:0.191 grdn:12.638 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.171 kld_loss:0.002
+INFO 2026-12-11 03:13:18 ot_train.py:894 step:17K smpl:138K ep:1K epch:11.51 loss:0.194 grdn:12.251 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:187 mem_gb:0.94 l1_loss:0.175 kld_loss:0.002
+INFO 2026-12-11 03:13:22 ot_train.py:894 step:17K smpl:139K ep:1K epch:11.58 loss:0.193 grdn:12.419 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:188 mem_gb:0.94 l1_loss:0.172 kld_loss:0.002
+INFO 2026-12-11 03:13:27 ot_train.py:894 step:18K smpl:140K ep:1K epch:11.65 loss:0.191 grdn:12.570 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:191 mem_gb:0.94 l1_loss:0.172 kld_loss:0.002
+INFO 2026-12-11 03:13:31 ot_train.py:894 step:18K smpl:141K ep:1K epch:11.71 loss:0.196 grdn:12.715 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:187 mem_gb:0.94 l1_loss:0.176 kld_loss:0.002
+INFO 2026-12-11 03:13:35 ot_train.py:894 step:18K smpl:142K ep:1K epch:11.78 loss:0.190 grdn:12.075 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.170 kld_loss:0.002
+INFO 2026-12-11 03:13:40 ot_train.py:894 step:18K smpl:142K ep:1K epch:11.85 loss:0.188 grdn:12.101 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.045 smp/s:179 mem_gb:0.94 l1_loss:0.169 kld_loss:0.002
+INFO 2026-12-11 03:13:44 ot_train.py:894 step:18K smpl:143K ep:1K epch:11.91 loss:0.186 grdn:11.960 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.045 smp/s:178 mem_gb:0.94 l1_loss:0.167 kld_loss:0.002
+INFO 2026-12-11 03:13:49 ot_train.py:894 step:18K smpl:144K ep:1K epch:11.98 loss:0.188 grdn:11.936 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:181 mem_gb:0.94 l1_loss:0.169 kld_loss:0.002
+INFO 2026-12-11 03:13:53 ot_train.py:894 step:18K smpl:145K ep:1K epch:12.05 loss:0.187 grdn:11.909 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:188 mem_gb:0.94 l1_loss:0.169 kld_loss:0.002
+INFO 2026-12-11 03:13:57 ot_train.py:894 step:18K smpl:146K ep:1K epch:12.11 loss:0.184 grdn:11.837 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.166 kld_loss:0.002
+INFO 2026-12-11 03:14:02 ot_train.py:894 step:18K smpl:146K ep:1K epch:12.18 loss:0.182 grdn:11.865 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.164 kld_loss:0.002
+INFO 2026-12-11 03:14:06 ot_train.py:894 step:18K smpl:147K ep:1K epch:12.25 loss:0.184 grdn:12.143 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:189 mem_gb:0.94 l1_loss:0.165 kld_loss:0.002
+INFO 2026-12-11 03:14:10 ot_train.py:894 step:18K smpl:148K ep:1K epch:12.31 loss:0.181 grdn:11.753 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:192 mem_gb:0.94 l1_loss:0.163 kld_loss:0.002
+INFO 2026-12-11 03:14:14 ot_train.py:894 step:19K smpl:149K ep:1K epch:12.38 loss:0.178 grdn:11.541 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.160 kld_loss:0.002
+INFO 2026-12-11 03:14:19 ot_train.py:894 step:19K smpl:150K ep:1K epch:12.44 loss:0.183 grdn:11.961 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:187 mem_gb:0.94 l1_loss:0.165 kld_loss:0.002
+INFO 2026-12-11 03:14:23 ot_train.py:894 step:19K smpl:150K ep:1K epch:12.51 loss:0.184 grdn:12.336 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.044 smp/s:183 mem_gb:0.94 l1_loss:0.166 kld_loss:0.002
+INFO 2026-12-11 03:14:27 ot_train.py:894 step:19K smpl:151K ep:1K epch:12.58 loss:0.185 grdn:12.279 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.168 kld_loss:0.002
+INFO 2026-12-11 03:14:31 ot_train.py:894 step:19K smpl:152K ep:1K epch:12.64 loss:0.184 grdn:11.752 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:193 mem_gb:0.94 l1_loss:0.166 kld_loss:0.002
+INFO 2026-12-11 03:14:36 ot_train.py:894 step:19K smpl:153K ep:1K epch:12.71 loss:0.179 grdn:11.834 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:189 mem_gb:0.94 l1_loss:0.162 kld_loss:0.002
+INFO 2026-12-11 03:14:40 ot_train.py:894 step:19K smpl:154K ep:1K epch:12.78 loss:0.177 grdn:11.740 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:189 mem_gb:0.94 l1_loss:0.160 kld_loss:0.002
+INFO 2026-12-11 03:14:44 ot_train.py:894 step:19K smpl:154K ep:1K epch:12.84 loss:0.179 grdn:11.581 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.163 kld_loss:0.002
+INFO 2026-12-11 03:14:49 ot_train.py:894 step:19K smpl:155K ep:1K epch:12.91 loss:0.182 grdn:11.557 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.045 smp/s:178 mem_gb:0.94 l1_loss:0.166 kld_loss:0.002
+INFO 2026-12-11 03:14:53 ot_train.py:894 step:20K smpl:156K ep:1K epch:12.98 loss:0.181 grdn:11.550 lr:1.0e-05 data_s:0.000 prep_s:0.000 updt_s:0.039 step_s:0.041 smp/s:197 mem_gb:0.94 l1_loss:0.165 kld_loss:0.002
+INFO 2026-12-11 03:14:57 ot_train.py:894 step:20K smpl:157K ep:1K epch:13.04 loss:0.178 grdn:11.651 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.161 kld_loss:0.002
+INFO 2026-12-11 03:15:01 ot_train.py:894 step:20K smpl:158K ep:1K epch:13.11 loss:0.174 grdn:11.631 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.158 kld_loss:0.002
+INFO 2026-12-11 03:15:06 ot_train.py:894 step:20K smpl:158K ep:1K epch:13.18 loss:0.175 grdn:11.625 lr:1.0e-05 data_s:0.000 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.159 kld_loss:0.002
+INFO 2026-12-11 03:15:10 ot_train.py:894 step:20K smpl:159K ep:1K epch:13.24 loss:0.176 grdn:11.826 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.160 kld_loss:0.002
+INFO 2026-12-11 03:15:14 ot_train.py:894 step:20K smpl:160K ep:1K epch:13.31 loss:0.179 grdn:11.746 lr:1.0e-05 data_s:0.000 prep_s:0.000 updt_s:0.039 step_s:0.040 smp/s:199 mem_gb:0.94 l1_loss:0.163 kld_loss:0.002
+INFO 2026-12-11 03:15:14 ot_train.py:936 Checkpoint policy after step 20000
+INFO 2026-12-11 03:15:14 n\_torch.py:299 Model weights successfully saved to D:\OMSCS\9. PHY AI\Demonstration-Efficiency-Curve-project\outputs\runs\n100_s2\train\checkpoints\020000\pretrained_model!
+INFO 2026-12-11 03:15:19 ot_train.py:894 step:20K smpl:161K ep:1K epch:13.38 loss:0.176 grdn:11.650 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:188 mem_gb:0.94 l1_loss:0.161 kld_loss:0.001
+INFO 2026-12-11 03:15:23 ot_train.py:894 step:20K smpl:162K ep:1K epch:13.44 loss:0.175 grdn:11.620 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:187 mem_gb:0.94 l1_loss:0.160 kld_loss:0.002
+INFO 2026-12-11 03:15:27 ot_train.py:894 step:20K smpl:162K ep:1K epch:13.51 loss:0.171 grdn:11.487 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.157 kld_loss:0.001
+INFO 2026-12-11 03:15:31 ot_train.py:894 step:20K smpl:163K ep:1K epch:13.58 loss:0.171 grdn:11.562 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.154 kld_loss:0.002
+INFO 2026-12-11 03:15:36 ot_train.py:894 step:20K smpl:164K ep:1K epch:13.64 loss:0.174 grdn:11.633 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:191 mem_gb:0.94 l1_loss:0.159 kld_loss:0.001
+INFO 2026-12-11 03:15:40 ot_train.py:894 step:21K smpl:165K ep:1K epch:13.71 loss:0.173 grdn:11.597 lr:1.0e-05 data_s:0.000 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:191 mem_gb:0.94 l1_loss:0.158 kld_loss:0.002
+INFO 2026-12-11 03:15:44 ot_train.py:894 step:21K smpl:166K ep:1K epch:13.78 loss:0.172 grdn:11.674 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.157 kld_loss:0.002
+INFO 2026-12-11 03:15:48 ot_train.py:894 step:21K smpl:166K ep:1K epch:13.84 loss:0.173 grdn:11.396 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.159 kld_loss:0.001
+INFO 2026-12-11 03:15:53 ot_train.py:894 step:21K smpl:167K ep:1K epch:13.91 loss:0.172 grdn:11.251 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.157 kld_loss:0.001
+INFO 2026-12-11 03:15:57 ot_train.py:894 step:21K smpl:168K ep:1K epch:13.98 loss:0.171 grdn:11.487 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.157 kld_loss:0.001
+INFO 2026-12-11 03:16:01 ot_train.py:894 step:21K smpl:169K ep:1K epch:14.04 loss:0.168 grdn:10.980 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.042 smp/s:192 mem_gb:0.94 l1_loss:0.153 kld_loss:0.001
+INFO 2026-12-11 03:16:06 ot_train.py:894 step:21K smpl:170K ep:1K epch:14.11 loss:0.167 grdn:10.968 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:191 mem_gb:0.94 l1_loss:0.153 kld_loss:0.001
+INFO 2026-12-11 03:16:10 ot_train.py:894 step:21K smpl:170K ep:1K epch:14.18 loss:0.167 grdn:11.714 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.042 smp/s:192 mem_gb:0.94 l1_loss:0.153 kld_loss:0.001
+INFO 2026-12-11 03:16:14 ot_train.py:894 step:21K smpl:171K ep:1K epch:14.24 loss:0.168 grdn:11.571 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:181 mem_gb:0.94 l1_loss:0.154 kld_loss:0.001
+INFO 2026-12-11 03:16:19 ot_train.py:894 step:22K smpl:172K ep:1K epch:14.31 loss:0.167 grdn:10.967 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:180 mem_gb:0.94 l1_loss:0.154 kld_loss:0.001
+INFO 2026-12-11 03:16:23 ot_train.py:894 step:22K smpl:173K ep:1K epch:14.37 loss:0.167 grdn:10.969 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:188 mem_gb:0.94 l1_loss:0.154 kld_loss:0.001
+INFO 2026-12-11 03:16:27 ot_train.py:894 step:22K smpl:174K ep:1K epch:14.44 loss:0.170 grdn:10.642 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:187 mem_gb:0.94 l1_loss:0.156 kld_loss:0.001
+INFO 2026-12-11 03:16:31 ot_train.py:894 step:22K smpl:174K ep:1K epch:14.51 loss:0.169 grdn:11.145 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.154 kld_loss:0.001
+INFO 2026-12-11 03:16:36 ot_train.py:894 step:22K smpl:175K ep:1K epch:14.57 loss:0.167 grdn:11.160 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.044 smp/s:183 mem_gb:0.94 l1_loss:0.154 kld_loss:0.001
+INFO 2026-12-11 03:16:40 ot_train.py:894 step:22K smpl:176K ep:1K epch:14.64 loss:0.165 grdn:11.103 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:183 mem_gb:0.94 l1_loss:0.152 kld_loss:0.001
+INFO 2026-12-11 03:16:45 ot_train.py:894 step:22K smpl:177K ep:1K epch:14.71 loss:0.165 grdn:10.975 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.151 kld_loss:0.001
+INFO 2026-12-11 03:16:49 ot_train.py:894 step:22K smpl:178K ep:1K epch:14.77 loss:0.165 grdn:10.979 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.152 kld_loss:0.001
+INFO 2026-12-11 03:16:53 ot_train.py:894 step:22K smpl:178K ep:1K epch:14.84 loss:0.165 grdn:11.190 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.152 kld_loss:0.001
+INFO 2026-12-11 03:16:58 ot_train.py:894 step:22K smpl:179K ep:1K epch:14.91 loss:0.162 grdn:10.565 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:184 mem_gb:0.94 l1_loss:0.150 kld_loss:0.001
+INFO 2026-12-11 03:17:02 ot_train.py:894 step:22K smpl:180K ep:1K epch:14.97 loss:0.163 grdn:10.949 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.045 smp/s:178 mem_gb:0.94 l1_loss:0.151 kld_loss:0.001
+INFO 2026-12-11 03:17:06 ot_train.py:894 step:23K smpl:181K ep:2K epch:15.04 loss:0.163 grdn:11.049 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.044 smp/s:184 mem_gb:0.94 l1_loss:0.150 kld_loss:0.001
+INFO 2026-12-11 03:17:11 ot_train.py:894 step:23K smpl:182K ep:2K epch:15.11 loss:0.159 grdn:11.116 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:188 mem_gb:0.94 l1_loss:0.146 kld_loss:0.001
+INFO 2026-12-11 03:17:15 ot_train.py:894 step:23K smpl:182K ep:2K epch:15.17 loss:0.164 grdn:10.927 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:187 mem_gb:0.94 l1_loss:0.151 kld_loss:0.001
+INFO 2026-12-11 03:17:19 ot_train.py:894 step:23K smpl:183K ep:2K epch:15.24 loss:0.161 grdn:10.685 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.045 smp/s:178 mem_gb:0.94 l1_loss:0.150 kld_loss:0.001
+INFO 2026-12-11 03:17:24 ot_train.py:894 step:23K smpl:184K ep:2K epch:15.31 loss:0.157 grdn:10.586 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.046 smp/s:176 mem_gb:0.94 l1_loss:0.146 kld_loss:0.001
+INFO 2026-12-11 03:17:28 ot_train.py:894 step:23K smpl:185K ep:2K epch:15.37 loss:0.161 grdn:10.891 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:187 mem_gb:0.94 l1_loss:0.148 kld_loss:0.001
+INFO 2026-12-11 03:17:33 ot_train.py:894 step:23K smpl:186K ep:2K epch:15.44 loss:0.162 grdn:10.868 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:187 mem_gb:0.94 l1_loss:0.150 kld_loss:0.001
+INFO 2026-12-11 03:17:37 ot_train.py:894 step:23K smpl:186K ep:2K epch:15.51 loss:0.161 grdn:10.752 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:184 mem_gb:0.94 l1_loss:0.148 kld_loss:0.001
+INFO 2026-12-11 03:17:41 ot_train.py:894 step:23K smpl:187K ep:2K epch:15.57 loss:0.160 grdn:10.553 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:188 mem_gb:0.94 l1_loss:0.148 kld_loss:0.001
+INFO 2026-12-11 03:17:45 ot_train.py:894 step:24K smpl:188K ep:2K epch:15.64 loss:0.160 grdn:10.701 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.149 kld_loss:0.001
+INFO 2026-12-11 03:17:50 ot_train.py:894 step:24K smpl:189K ep:2K epch:15.71 loss:0.159 grdn:10.384 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:181 mem_gb:0.94 l1_loss:0.148 kld_loss:0.001
+INFO 2026-12-11 03:17:54 ot_train.py:894 step:24K smpl:190K ep:2K epch:15.77 loss:0.161 grdn:10.466 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.150 kld_loss:0.001
+INFO 2026-12-11 03:17:59 ot_train.py:894 step:24K smpl:190K ep:2K epch:15.84 loss:0.157 grdn:10.795 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.146 kld_loss:0.001
+INFO 2026-12-11 03:18:03 ot_train.py:894 step:24K smpl:191K ep:2K epch:15.91 loss:0.159 grdn:10.838 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:189 mem_gb:0.94 l1_loss:0.146 kld_loss:0.001
+INFO 2026-12-11 03:18:08 ot_train.py:894 step:24K smpl:192K ep:2K epch:15.97 loss:0.157 grdn:10.970 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.046 smp/s:175 mem_gb:0.94 l1_loss:0.146 kld_loss:0.001
+INFO 2026-12-11 03:18:12 ot_train.py:894 step:24K smpl:193K ep:2K epch:16.04 loss:0.158 grdn:11.154 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.046 smp/s:176 mem_gb:0.94 l1_loss:0.146 kld_loss:0.001
+INFO 2026-12-11 03:18:16 ot_train.py:894 step:24K smpl:194K ep:2K epch:16.11 loss:0.157 grdn:10.423 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:195 mem_gb:0.94 l1_loss:0.146 kld_loss:0.001
+INFO 2026-12-11 03:18:20 ot_train.py:894 step:24K smpl:194K ep:2K epch:16.17 loss:0.155 grdn:10.589 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:194 mem_gb:0.94 l1_loss:0.144 kld_loss:0.001
+INFO 2026-12-11 03:18:24 ot_train.py:894 step:24K smpl:195K ep:2K epch:16.24 loss:0.156 grdn:10.489 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:196 mem_gb:0.94 l1_loss:0.146 kld_loss:0.001
+INFO 2026-12-11 03:18:29 ot_train.py:894 step:24K smpl:196K ep:2K epch:16.30 loss:0.155 grdn:10.398 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.045 smp/s:179 mem_gb:0.94 l1_loss:0.144 kld_loss:0.001
+INFO 2026-12-11 03:18:33 ot_train.py:894 step:25K smpl:197K ep:2K epch:16.37 loss:0.156 grdn:10.814 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.045 smp/s:177 mem_gb:0.94 l1_loss:0.146 kld_loss:0.001
+INFO 2026-12-11 03:18:38 ot_train.py:894 step:25K smpl:198K ep:2K epch:16.44 loss:0.155 grdn:10.277 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.145 kld_loss:0.001
+INFO 2026-12-11 03:18:42 ot_train.py:894 step:25K smpl:198K ep:2K epch:16.50 loss:0.152 grdn:10.238 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:188 mem_gb:0.94 l1_loss:0.141 kld_loss:0.001
+INFO 2026-12-11 03:18:46 ot_train.py:894 step:25K smpl:199K ep:2K epch:16.57 loss:0.154 grdn:10.604 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:191 mem_gb:0.94 l1_loss:0.144 kld_loss:0.001
+INFO 2026-12-11 03:18:50 ot_train.py:894 step:25K smpl:200K ep:2K epch:16.64 loss:0.155 grdn:10.399 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.145 kld_loss:0.001
+INFO 2026-12-11 03:18:50 ot_train.py:936 Checkpoint policy after step 25000
+INFO 2026-12-11 03:18:50 n\_torch.py:299 Model weights successfully saved to D:\OMSCS\9. PHY AI\Demonstration-Efficiency-Curve-project\outputs\runs\n100_s2\train\checkpoints\025000\pretrained_model!
+INFO 2026-12-11 03:18:55 ot_train.py:894 step:25K smpl:201K ep:2K epch:16.70 loss:0.153 grdn:10.539 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:180 mem_gb:0.94 l1_loss:0.142 kld_loss:0.001
+INFO 2026-12-11 03:18:59 ot_train.py:894 step:25K smpl:202K ep:2K epch:16.77 loss:0.154 grdn:10.441 lr:1.0e-05 data_s:0.000 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:191 mem_gb:0.94 l1_loss:0.144 kld_loss:0.001
+INFO 2026-12-11 03:19:04 ot_train.py:894 step:25K smpl:202K ep:2K epch:16.84 loss:0.155 grdn:10.823 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.145 kld_loss:0.001
+INFO 2026-12-11 03:19:08 ot_train.py:894 step:25K smpl:203K ep:2K epch:16.90 loss:0.154 grdn:10.171 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:193 mem_gb:0.94 l1_loss:0.145 kld_loss:0.001
+INFO 2026-12-11 03:19:12 ot_train.py:894 step:26K smpl:204K ep:2K epch:16.97 loss:0.153 grdn:10.271 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:188 mem_gb:0.94 l1_loss:0.144 kld_loss:0.001
+INFO 2026-12-11 03:19:16 ot_train.py:894 step:26K smpl:205K ep:2K epch:17.04 loss:0.150 grdn:10.308 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.045 smp/s:179 mem_gb:0.94 l1_loss:0.140 kld_loss:0.001
+INFO 2026-12-11 03:19:21 ot_train.py:894 step:26K smpl:206K ep:2K epch:17.10 loss:0.149 grdn:10.087 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:184 mem_gb:0.94 l1_loss:0.140 kld_loss:0.001
+INFO 2026-12-11 03:19:25 ot_train.py:894 step:26K smpl:206K ep:2K epch:17.17 loss:0.149 grdn:10.264 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.042 smp/s:192 mem_gb:0.94 l1_loss:0.140 kld_loss:0.001
+INFO 2026-12-11 03:19:29 ot_train.py:894 step:26K smpl:207K ep:2K epch:17.24 loss:0.151 grdn:10.295 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.042 smp/s:193 mem_gb:0.94 l1_loss:0.141 kld_loss:0.001
+INFO 2026-12-11 03:19:33 ot_train.py:894 step:26K smpl:208K ep:2K epch:17.30 loss:0.149 grdn:10.123 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:191 mem_gb:0.94 l1_loss:0.139 kld_loss:0.001
+INFO 2026-12-11 03:19:38 ot_train.py:894 step:26K smpl:209K ep:2K epch:17.37 loss:0.148 grdn:9.927 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:181 mem_gb:0.94 l1_loss:0.139 kld_loss:0.001
+INFO 2026-12-11 03:19:42 ot_train.py:894 step:26K smpl:210K ep:2K epch:17.44 loss:0.153 grdn:10.795 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.143 kld_loss:0.001
+INFO 2026-12-11 03:19:47 ot_train.py:894 step:26K smpl:210K ep:2K epch:17.50 loss:0.146 grdn:10.111 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.136 kld_loss:0.001
+INFO 2026-12-11 03:19:51 ot_train.py:894 step:26K smpl:211K ep:2K epch:17.57 loss:0.149 grdn:10.513 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:187 mem_gb:0.94 l1_loss:0.139 kld_loss:0.001
+INFO 2026-12-11 03:19:55 ot_train.py:894 step:26K smpl:212K ep:2K epch:17.64 loss:0.151 grdn:10.639 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:195 mem_gb:0.94 l1_loss:0.141 kld_loss:0.001
+INFO 2026-12-11 03:19:59 ot_train.py:894 step:27K smpl:213K ep:2K epch:17.70 loss:0.150 grdn:10.178 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.044 smp/s:184 mem_gb:0.94 l1_loss:0.141 kld_loss:0.001
+INFO 2026-12-11 03:20:04 ot_train.py:894 step:27K smpl:214K ep:2K epch:17.77 loss:0.150 grdn:10.176 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.141 kld_loss:0.001
+INFO 2026-12-11 03:20:08 ot_train.py:894 step:27K smpl:214K ep:2K epch:17.84 loss:0.147 grdn:9.988 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.138 kld_loss:0.001
+INFO 2026-12-11 03:20:12 ot_train.py:894 step:27K smpl:215K ep:2K epch:17.90 loss:0.151 grdn:10.389 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.142 kld_loss:0.001
+INFO 2026-12-11 03:20:16 ot_train.py:894 step:27K smpl:216K ep:2K epch:17.97 loss:0.145 grdn:10.347 lr:1.0e-05 data_s:0.000 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:196 mem_gb:0.94 l1_loss:0.136 kld_loss:0.001
+INFO 2026-12-11 03:20:21 ot_train.py:894 step:27K smpl:217K ep:2K epch:18.04 loss:0.149 grdn:9.735 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.044 smp/s:184 mem_gb:0.94 l1_loss:0.140 kld_loss:0.001
+INFO 2026-12-11 03:20:25 ot_train.py:894 step:27K smpl:218K ep:2K epch:18.10 loss:0.145 grdn:9.935 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.136 kld_loss:0.001
+INFO 2026-12-11 03:20:29 ot_train.py:894 step:27K smpl:218K ep:2K epch:18.17 loss:0.146 grdn:9.885 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.137 kld_loss:0.001
+INFO 2026-12-11 03:20:33 ot_train.py:894 step:27K smpl:219K ep:2K epch:18.23 loss:0.145 grdn:9.897 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:188 mem_gb:0.94 l1_loss:0.136 kld_loss:0.001
+INFO 2026-12-11 03:20:37 ot_train.py:894 step:28K smpl:220K ep:2K epch:18.30 loss:0.145 grdn:10.028 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:194 mem_gb:0.94 l1_loss:0.136 kld_loss:0.001
+INFO 2026-12-11 03:20:42 ot_train.py:894 step:28K smpl:221K ep:2K epch:18.37 loss:0.149 grdn:10.327 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:189 mem_gb:0.94 l1_loss:0.140 kld_loss:0.001
+INFO 2026-12-11 03:20:46 ot_train.py:894 step:28K smpl:222K ep:2K epch:18.43 loss:0.140 grdn:9.642 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:180 mem_gb:0.94 l1_loss:0.132 kld_loss:0.001
+INFO 2026-12-11 03:20:51 ot_train.py:894 step:28K smpl:222K ep:2K epch:18.50 loss:0.142 grdn:9.764 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.133 kld_loss:0.001
+INFO 2026-12-11 03:20:55 ot_train.py:894 step:28K smpl:223K ep:2K epch:18.57 loss:0.146 grdn:9.919 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.138 kld_loss:0.001
+INFO 2026-12-11 03:20:59 ot_train.py:894 step:28K smpl:224K ep:2K epch:18.63 loss:0.146 grdn:9.864 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:191 mem_gb:0.94 l1_loss:0.137 kld_loss:0.001
+INFO 2026-12-11 03:21:03 ot_train.py:894 step:28K smpl:225K ep:2K epch:18.70 loss:0.143 grdn:9.544 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.136 kld_loss:0.001
+INFO 2026-12-11 03:21:08 ot_train.py:894 step:28K smpl:226K ep:2K epch:18.77 loss:0.144 grdn:9.691 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.044 smp/s:183 mem_gb:0.94 l1_loss:0.136 kld_loss:0.001
+INFO 2026-12-11 03:21:12 ot_train.py:894 step:28K smpl:226K ep:2K epch:18.83 loss:0.143 grdn:9.747 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:188 mem_gb:0.94 l1_loss:0.135 kld_loss:0.001
+INFO 2026-12-11 03:21:16 ot_train.py:894 step:28K smpl:227K ep:2K epch:18.90 loss:0.145 grdn:10.082 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:187 mem_gb:0.94 l1_loss:0.136 kld_loss:0.001
+INFO 2026-12-11 03:21:20 ot_train.py:894 step:28K smpl:228K ep:2K epch:18.97 loss:0.144 grdn:9.970 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.136 kld_loss:0.001
+INFO 2026-12-11 03:21:24 ot_train.py:894 step:29K smpl:229K ep:2K epch:19.03 loss:0.141 grdn:9.893 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:194 mem_gb:0.94 l1_loss:0.132 kld_loss:0.001
+INFO 2026-12-11 03:21:29 ot_train.py:894 step:29K smpl:230K ep:2K epch:19.10 loss:0.142 grdn:10.133 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.044 smp/s:184 mem_gb:0.94 l1_loss:0.134 kld_loss:0.001
+INFO 2026-12-11 03:21:33 ot_train.py:894 step:29K smpl:230K ep:2K epch:19.17 loss:0.142 grdn:9.553 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.135 kld_loss:0.001
+INFO 2026-12-11 03:21:37 ot_train.py:894 step:29K smpl:231K ep:2K epch:19.23 loss:0.143 grdn:10.020 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:187 mem_gb:0.94 l1_loss:0.135 kld_loss:0.001
+INFO 2026-12-11 03:21:42 ot_train.py:894 step:29K smpl:232K ep:2K epch:19.30 loss:0.140 grdn:9.842 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:191 mem_gb:0.94 l1_loss:0.132 kld_loss:0.001
+INFO 2026-12-11 03:21:46 ot_train.py:894 step:29K smpl:233K ep:2K epch:19.37 loss:0.142 grdn:10.102 lr:1.0e-05 data_s:0.000 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:196 mem_gb:0.94 l1_loss:0.135 kld_loss:0.001
+INFO 2026-12-11 03:21:50 ot_train.py:894 step:29K smpl:234K ep:2K epch:19.43 loss:0.142 grdn:9.809 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.133 kld_loss:0.001
+INFO 2026-12-11 03:21:54 ot_train.py:894 step:29K smpl:234K ep:2K epch:19.50 loss:0.143 grdn:9.731 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.044 smp/s:183 mem_gb:0.94 l1_loss:0.135 kld_loss:0.001
+INFO 2026-12-11 03:21:59 ot_train.py:894 step:29K smpl:235K ep:2K epch:19.57 loss:0.142 grdn:10.071 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.044 smp/s:183 mem_gb:0.94 l1_loss:0.134 kld_loss:0.001
+INFO 2026-12-11 03:22:03 ot_train.py:894 step:30K smpl:236K ep:2K epch:19.63 loss:0.143 grdn:9.889 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:188 mem_gb:0.94 l1_loss:0.135 kld_loss:0.001
+INFO 2026-12-11 03:22:07 ot_train.py:894 step:30K smpl:237K ep:2K epch:19.70 loss:0.140 grdn:9.955 lr:1.0e-05 data_s:0.000 prep_s:0.000 updt_s:0.039 step_s:0.040 smp/s:199 mem_gb:0.94 l1_loss:0.132 kld_loss:0.001
+INFO 2026-12-11 03:22:11 ot_train.py:894 step:30K smpl:238K ep:2K epch:19.77 loss:0.138 grdn:9.416 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:191 mem_gb:0.94 l1_loss:0.130 kld_loss:0.001
+INFO 2026-12-11 03:22:16 ot_train.py:894 step:30K smpl:238K ep:2K epch:19.83 loss:0.141 grdn:9.681 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.045 smp/s:179 mem_gb:0.94 l1_loss:0.134 kld_loss:0.001
+INFO 2026-12-11 03:22:20 ot_train.py:894 step:30K smpl:239K ep:2K epch:19.90 loss:0.139 grdn:9.678 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:181 mem_gb:0.94 l1_loss:0.131 kld_loss:0.001
+INFO 2026-12-11 03:22:24 ot_train.py:894 step:30K smpl:240K ep:2K epch:19.97 loss:0.138 grdn:9.272 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:180 mem_gb:0.94 l1_loss:0.131 kld_loss:0.001
+INFO 2026-12-11 03:22:24 ot_train.py:936 Checkpoint policy after step 30000
+INFO 2026-12-11 03:22:25 n\_torch.py:299 Model weights successfully saved to D:\OMSCS\9. PHY AI\Demonstration-Efficiency-Curve-project\outputs\runs\n100_s2\train\checkpoints\030000\pretrained_model!
+INFO 2026-12-11 03:22:29 ot_train.py:894 step:30K smpl:241K ep:2K epch:20.03 loss:0.138 grdn:9.516 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.132 kld_loss:0.001
+INFO 2026-12-11 03:22:33 ot_train.py:894 step:30K smpl:242K ep:2K epch:20.10 loss:0.136 grdn:9.462 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.129 kld_loss:0.001
+INFO 2026-12-11 03:22:38 ot_train.py:894 step:30K smpl:242K ep:2K epch:20.16 loss:0.139 grdn:9.250 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.133 kld_loss:0.001
+INFO 2026-12-11 03:22:42 ot_train.py:894 step:30K smpl:243K ep:2K epch:20.23 loss:0.139 grdn:9.573 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.044 smp/s:184 mem_gb:0.94 l1_loss:0.132 kld_loss:0.001
+INFO 2026-12-11 03:22:47 ot_train.py:894 step:30K smpl:244K ep:2K epch:20.30 loss:0.137 grdn:9.475 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.130 kld_loss:0.001
+INFO 2026-12-11 03:22:51 ot_train.py:894 step:31K smpl:245K ep:2K epch:20.36 loss:0.135 grdn:9.613 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.128 kld_loss:0.001
+INFO 2026-12-11 03:22:55 ot_train.py:894 step:31K smpl:246K ep:2K epch:20.43 loss:0.135 grdn:9.191 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:188 mem_gb:0.94 l1_loss:0.128 kld_loss:0.001
+INFO 2026-12-11 03:22:59 ot_train.py:894 step:31K smpl:246K ep:2K epch:20.50 loss:0.137 grdn:9.199 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.044 smp/s:184 mem_gb:0.94 l1_loss:0.130 kld_loss:0.001
+INFO 2026-12-11 03:23:04 ot_train.py:894 step:31K smpl:247K ep:2K epch:20.56 loss:0.138 grdn:9.631 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:180 mem_gb:0.94 l1_loss:0.131 kld_loss:0.001
+INFO 2026-12-11 03:23:08 ot_train.py:894 step:31K smpl:248K ep:2K epch:20.63 loss:0.138 grdn:9.268 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.045 smp/s:180 mem_gb:0.94 l1_loss:0.131 kld_loss:0.001
+INFO 2026-12-11 03:23:13 ot_train.py:894 step:31K smpl:249K ep:2K epch:20.70 loss:0.133 grdn:9.180 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:188 mem_gb:0.94 l1_loss:0.127 kld_loss:0.001
+INFO 2026-12-11 03:23:17 ot_train.py:894 step:31K smpl:250K ep:2K epch:20.76 loss:0.138 grdn:9.667 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:184 mem_gb:0.94 l1_loss:0.131 kld_loss:0.001
+INFO 2026-12-11 03:23:21 ot_train.py:894 step:31K smpl:250K ep:2K epch:20.83 loss:0.134 grdn:9.201 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.044 smp/s:184 mem_gb:0.94 l1_loss:0.128 kld_loss:0.001
+INFO 2026-12-11 03:23:26 ot_train.py:894 step:31K smpl:251K ep:2K epch:20.90 loss:0.137 grdn:9.545 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.130 kld_loss:0.001
+INFO 2026-12-11 03:23:30 ot_train.py:894 step:32K smpl:252K ep:2K epch:20.96 loss:0.134 grdn:9.171 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.046 smp/s:176 mem_gb:0.94 l1_loss:0.127 kld_loss:0.001
+INFO 2026-12-11 03:23:35 ot_train.py:894 step:32K smpl:253K ep:2K epch:21.03 loss:0.135 grdn:9.544 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:180 mem_gb:0.94 l1_loss:0.129 kld_loss:0.001
+INFO 2026-12-11 03:23:39 ot_train.py:894 step:32K smpl:254K ep:2K epch:21.10 loss:0.136 grdn:9.377 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.130 kld_loss:0.001
+INFO 2026-12-11 03:23:43 ot_train.py:894 step:32K smpl:254K ep:2K epch:21.16 loss:0.134 grdn:9.293 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:181 mem_gb:0.94 l1_loss:0.127 kld_loss:0.001
+INFO 2026-12-11 03:23:48 ot_train.py:894 step:32K smpl:255K ep:2K epch:21.23 loss:0.134 grdn:9.577 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.127 kld_loss:0.001
+INFO 2026-12-11 03:23:52 ot_train.py:894 step:32K smpl:256K ep:2K epch:21.30 loss:0.131 grdn:9.185 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.045 smp/s:177 mem_gb:0.94 l1_loss:0.125 kld_loss:0.001
+INFO 2026-12-11 03:23:57 ot_train.py:894 step:32K smpl:257K ep:2K epch:21.36 loss:0.135 grdn:9.421 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:184 mem_gb:0.94 l1_loss:0.128 kld_loss:0.001
+INFO 2026-12-11 03:24:01 ot_train.py:894 step:32K smpl:258K ep:2K epch:21.43 loss:0.134 grdn:9.520 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:194 mem_gb:0.94 l1_loss:0.128 kld_loss:0.001
+INFO 2026-12-11 03:24:05 ot_train.py:894 step:32K smpl:258K ep:2K epch:21.50 loss:0.135 grdn:9.585 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.128 kld_loss:0.001
+INFO 2026-12-11 03:24:09 ot_train.py:894 step:32K smpl:259K ep:2K epch:21.56 loss:0.133 grdn:9.034 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:181 mem_gb:0.94 l1_loss:0.126 kld_loss:0.001
+INFO 2026-12-11 03:24:14 ot_train.py:894 step:32K smpl:260K ep:2K epch:21.63 loss:0.135 grdn:9.436 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.128 kld_loss:0.001
+INFO 2026-12-11 03:24:18 ot_train.py:894 step:33K smpl:261K ep:2K epch:21.70 loss:0.137 grdn:9.444 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:180 mem_gb:0.94 l1_loss:0.131 kld_loss:0.001
+INFO 2026-12-11 03:24:22 ot_train.py:894 step:33K smpl:262K ep:2K epch:21.76 loss:0.132 grdn:9.246 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:194 mem_gb:0.94 l1_loss:0.126 kld_loss:0.001
+INFO 2026-12-11 03:24:27 ot_train.py:894 step:33K smpl:262K ep:2K epch:21.83 loss:0.132 grdn:9.006 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.042 smp/s:192 mem_gb:0.94 l1_loss:0.126 kld_loss:0.001
+INFO 2026-12-11 03:24:31 ot_train.py:894 step:33K smpl:263K ep:2K epch:21.90 loss:0.134 grdn:9.102 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.128 kld_loss:0.001
+INFO 2026-12-11 03:24:35 ot_train.py:894 step:33K smpl:264K ep:2K epch:21.96 loss:0.131 grdn:9.092 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.126 kld_loss:0.001
+INFO 2026-12-11 03:24:40 ot_train.py:894 step:33K smpl:265K ep:2K epch:22.03 loss:0.133 grdn:9.569 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.126 kld_loss:0.001
+INFO 2026-12-11 03:24:44 ot_train.py:894 step:33K smpl:266K ep:2K epch:22.09 loss:0.132 grdn:9.466 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:196 mem_gb:0.94 l1_loss:0.125 kld_loss:0.001
+INFO 2026-12-11 03:24:48 ot_train.py:894 step:33K smpl:266K ep:2K epch:22.16 loss:0.130 grdn:9.398 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.124 kld_loss:0.001
+INFO 2026-12-11 03:24:52 ot_train.py:894 step:33K smpl:267K ep:2K epch:22.23 loss:0.130 grdn:9.190 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.045 smp/s:178 mem_gb:0.94 l1_loss:0.124 kld_loss:0.001
+INFO 2026-12-11 03:24:57 ot_train.py:894 step:34K smpl:268K ep:2K epch:22.29 loss:0.132 grdn:9.129 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.126 kld_loss:0.001
+INFO 2026-12-11 03:25:01 ot_train.py:894 step:34K smpl:269K ep:2K epch:22.36 loss:0.128 grdn:8.765 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.045 smp/s:179 mem_gb:0.94 l1_loss:0.123 kld_loss:0.001
+INFO 2026-12-11 03:25:05 ot_train.py:894 step:34K smpl:270K ep:2K epch:22.43 loss:0.129 grdn:8.798 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:191 mem_gb:0.94 l1_loss:0.123 kld_loss:0.001
+INFO 2026-12-11 03:25:10 ot_train.py:894 step:34K smpl:270K ep:2K epch:22.49 loss:0.133 grdn:9.160 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.042 smp/s:192 mem_gb:0.94 l1_loss:0.128 kld_loss:0.001
+INFO 2026-12-11 03:25:14 ot_train.py:894 step:34K smpl:271K ep:2K epch:22.56 loss:0.132 grdn:8.933 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:195 mem_gb:0.94 l1_loss:0.127 kld_loss:0.001
+INFO 2026-12-11 03:25:18 ot_train.py:894 step:34K smpl:272K ep:2K epch:22.63 loss:0.128 grdn:9.135 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:189 mem_gb:0.94 l1_loss:0.123 kld_loss:0.001
+INFO 2026-12-11 03:25:23 ot_train.py:894 step:34K smpl:273K ep:2K epch:22.69 loss:0.132 grdn:9.072 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.046 smp/s:175 mem_gb:0.94 l1_loss:0.127 kld_loss:0.001
+INFO 2026-12-11 03:25:27 ot_train.py:894 step:34K smpl:274K ep:2K epch:22.76 loss:0.131 grdn:8.748 lr:1.0e-05 data_s:0.000 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:184 mem_gb:0.94 l1_loss:0.126 kld_loss:0.001
+INFO 2026-12-11 03:25:31 ot_train.py:894 step:34K smpl:274K ep:2K epch:22.83 loss:0.131 grdn:9.272 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:194 mem_gb:0.94 l1_loss:0.125 kld_loss:0.001
+INFO 2026-12-11 03:25:35 ot_train.py:894 step:34K smpl:275K ep:2K epch:22.89 loss:0.131 grdn:9.049 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:189 mem_gb:0.94 l1_loss:0.126 kld_loss:0.001
+INFO 2026-12-11 03:25:40 ot_train.py:894 step:34K smpl:276K ep:2K epch:22.96 loss:0.130 grdn:9.094 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:189 mem_gb:0.94 l1_loss:0.124 kld_loss:0.001
+INFO 2026-12-11 03:25:44 ot_train.py:894 step:35K smpl:277K ep:2K epch:23.03 loss:0.126 grdn:8.936 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:187 mem_gb:0.94 l1_loss:0.121 kld_loss:0.001
+INFO 2026-12-11 03:25:48 ot_train.py:894 step:35K smpl:278K ep:2K epch:23.09 loss:0.128 grdn:8.635 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.123 kld_loss:0.001
+INFO 2026-12-11 03:25:52 ot_train.py:894 step:35K smpl:278K ep:2K epch:23.16 loss:0.130 grdn:9.379 lr:1.0e-05 data_s:0.000 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:194 mem_gb:0.94 l1_loss:0.124 kld_loss:0.001
+INFO 2026-12-11 03:25:56 ot_train.py:894 step:35K smpl:279K ep:2K epch:23.23 loss:0.127 grdn:8.967 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:193 mem_gb:0.94 l1_loss:0.122 kld_loss:0.001
+INFO 2026-12-11 03:26:00 ot_train.py:894 step:35K smpl:280K ep:2K epch:23.29 loss:0.127 grdn:8.609 lr:1.0e-05 data_s:0.000 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:194 mem_gb:0.94 l1_loss:0.122 kld_loss:0.000
+INFO 2026-12-11 03:26:00 ot_train.py:936 Checkpoint policy after step 35000
+INFO 2026-12-11 03:26:01 n\_torch.py:299 Model weights successfully saved to D:\OMSCS\9. PHY AI\Demonstration-Efficiency-Curve-project\outputs\runs\n100_s2\train\checkpoints\035000\pretrained_model!
+INFO 2026-12-11 03:26:05 ot_train.py:894 step:35K smpl:281K ep:2K epch:23.36 loss:0.131 grdn:9.185 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.125 kld_loss:0.001
+INFO 2026-12-11 03:26:09 ot_train.py:894 step:35K smpl:282K ep:2K epch:23.43 loss:0.128 grdn:8.890 lr:1.0e-05 data_s:0.000 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:187 mem_gb:0.94 l1_loss:0.123 kld_loss:0.001
+INFO 2026-12-11 03:26:14 ot_train.py:894 step:35K smpl:282K ep:2K epch:23.49 loss:0.128 grdn:8.953 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.123 kld_loss:0.001
+INFO 2026-12-11 03:26:18 ot_train.py:894 step:35K smpl:283K ep:2K epch:23.56 loss:0.125 grdn:8.691 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:188 mem_gb:0.94 l1_loss:0.120 kld_loss:0.001
+INFO 2026-12-11 03:26:22 ot_train.py:894 step:36K smpl:284K ep:2K epch:23.63 loss:0.131 grdn:9.030 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:193 mem_gb:0.94 l1_loss:0.125 kld_loss:0.001
+INFO 2026-12-11 03:26:26 ot_train.py:894 step:36K smpl:285K ep:2K epch:23.69 loss:0.127 grdn:9.056 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.122 kld_loss:0.001
+INFO 2026-12-11 03:26:31 ot_train.py:894 step:36K smpl:286K ep:2K epch:23.76 loss:0.129 grdn:8.999 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.045 smp/s:179 mem_gb:0.94 l1_loss:0.124 kld_loss:0.001
+INFO 2026-12-11 03:26:35 ot_train.py:894 step:36K smpl:286K ep:2K epch:23.82 loss:0.126 grdn:8.503 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.121 kld_loss:0.001
+INFO 2026-12-11 03:26:39 ot_train.py:894 step:36K smpl:287K ep:2K epch:23.89 loss:0.127 grdn:8.689 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.122 kld_loss:0.001
+INFO 2026-12-11 03:26:44 ot_train.py:894 step:36K smpl:288K ep:2K epch:23.96 loss:0.125 grdn:8.392 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.121 kld_loss:0.000
+INFO 2026-12-11 03:26:48 ot_train.py:894 step:36K smpl:289K ep:2K epch:24.02 loss:0.126 grdn:8.749 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.120 kld_loss:0.001
+INFO 2026-12-11 03:26:52 ot_train.py:894 step:36K smpl:290K ep:2K epch:24.09 loss:0.125 grdn:8.867 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:181 mem_gb:0.94 l1_loss:0.120 kld_loss:0.001
+INFO 2026-12-11 03:26:57 ot_train.py:894 step:36K smpl:290K ep:2K epch:24.16 loss:0.125 grdn:8.522 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.120 kld_loss:0.001
+INFO 2026-12-11 03:27:01 ot_train.py:894 step:36K smpl:291K ep:2K epch:24.22 loss:0.126 grdn:8.810 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.121 kld_loss:0.000
+INFO 2026-12-11 03:27:05 ot_train.py:894 step:36K smpl:292K ep:2K epch:24.29 loss:0.124 grdn:8.452 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:188 mem_gb:0.94 l1_loss:0.119 kld_loss:0.000
+INFO 2026-12-11 03:27:09 ot_train.py:894 step:37K smpl:293K ep:2K epch:24.36 loss:0.125 grdn:8.667 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:191 mem_gb:0.94 l1_loss:0.121 kld_loss:0.000
+INFO 2026-12-11 03:27:14 ot_train.py:894 step:37K smpl:294K ep:2K epch:24.42 loss:0.126 grdn:8.214 lr:1.0e-05 data_s:0.001 prep_s:0.001 updt_s:0.044 step_s:0.045 smp/s:176 mem_gb:0.94 l1_loss:0.121 kld_loss:0.000
+INFO 2026-12-11 03:27:18 ot_train.py:894 step:37K smpl:294K ep:2K epch:24.49 loss:0.125 grdn:8.807 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:184 mem_gb:0.94 l1_loss:0.121 kld_loss:0.000
+INFO 2026-12-11 03:27:23 ot_train.py:894 step:37K smpl:295K ep:2K epch:24.56 loss:0.125 grdn:8.326 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.121 kld_loss:0.000
+INFO 2026-12-11 03:27:27 ot_train.py:894 step:37K smpl:296K ep:2K epch:24.62 loss:0.126 grdn:8.964 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:188 mem_gb:0.94 l1_loss:0.122 kld_loss:0.000
+INFO 2026-12-11 03:27:31 ot_train.py:894 step:37K smpl:297K ep:2K epch:24.69 loss:0.127 grdn:8.651 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:196 mem_gb:0.94 l1_loss:0.123 kld_loss:0.000
+INFO 2026-12-11 03:27:35 ot_train.py:894 step:37K smpl:298K ep:2K epch:24.76 loss:0.125 grdn:9.063 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:184 mem_gb:0.94 l1_loss:0.120 kld_loss:0.000
+INFO 2026-12-11 03:27:40 ot_train.py:894 step:37K smpl:298K ep:2K epch:24.82 loss:0.125 grdn:8.951 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.120 kld_loss:0.000
+INFO 2026-12-11 03:27:44 ot_train.py:894 step:37K smpl:299K ep:2K epch:24.89 loss:0.124 grdn:8.580 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:184 mem_gb:0.94 l1_loss:0.119 kld_loss:0.000
+INFO 2026-12-11 03:27:48 ot_train.py:894 step:38K smpl:300K ep:2K epch:24.96 loss:0.124 grdn:8.565 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.119 kld_loss:0.000
+INFO 2026-12-11 03:27:52 ot_train.py:894 step:38K smpl:301K ep:3K epch:25.02 loss:0.124 grdn:8.950 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.040 step_s:0.041 smp/s:195 mem_gb:0.94 l1_loss:0.119 kld_loss:0.000
+INFO 2026-12-11 03:27:57 ot_train.py:894 step:38K smpl:302K ep:3K epch:25.09 loss:0.125 grdn:8.664 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:184 mem_gb:0.94 l1_loss:0.121 kld_loss:0.000
+INFO 2026-12-11 03:28:01 ot_train.py:894 step:38K smpl:302K ep:3K epch:25.16 loss:0.121 grdn:8.664 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.116 kld_loss:0.000
+INFO 2026-12-11 03:28:05 ot_train.py:894 step:38K smpl:303K ep:3K epch:25.22 loss:0.122 grdn:8.677 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:188 mem_gb:0.94 l1_loss:0.117 kld_loss:0.000
+INFO 2026-12-11 03:28:10 ot_train.py:894 step:38K smpl:304K ep:3K epch:25.29 loss:0.123 grdn:8.545 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.043 smp/s:188 mem_gb:0.94 l1_loss:0.119 kld_loss:0.000
+INFO 2026-12-11 03:28:14 ot_train.py:894 step:38K smpl:305K ep:3K epch:25.36 loss:0.120 grdn:8.403 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:189 mem_gb:0.94 l1_loss:0.116 kld_loss:0.000
+INFO 2026-12-11 03:28:18 ot_train.py:894 step:38K smpl:306K ep:3K epch:25.42 loss:0.123 grdn:8.209 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:184 mem_gb:0.94 l1_loss:0.119 kld_loss:0.000
+INFO 2026-12-11 03:28:23 ot_train.py:894 step:38K smpl:306K ep:3K epch:25.49 loss:0.122 grdn:8.577 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:181 mem_gb:0.94 l1_loss:0.118 kld_loss:0.000
+INFO 2026-12-11 03:28:27 ot_train.py:894 step:38K smpl:307K ep:3K epch:25.56 loss:0.125 grdn:8.899 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:184 mem_gb:0.94 l1_loss:0.120 kld_loss:0.000
+INFO 2026-12-11 03:28:31 ot_train.py:894 step:38K smpl:308K ep:3K epch:25.62 loss:0.121 grdn:8.597 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:183 mem_gb:0.94 l1_loss:0.117 kld_loss:0.000
+INFO 2026-12-11 03:28:36 ot_train.py:894 step:39K smpl:309K ep:3K epch:25.69 loss:0.121 grdn:8.487 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:189 mem_gb:0.94 l1_loss:0.116 kld_loss:0.000
+INFO 2026-12-11 03:28:40 ot_train.py:894 step:39K smpl:310K ep:3K epch:25.75 loss:0.123 grdn:8.690 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.119 kld_loss:0.000
+INFO 2026-12-11 03:28:44 ot_train.py:894 step:39K smpl:310K ep:3K epch:25.82 loss:0.123 grdn:8.409 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.118 kld_loss:0.000
+INFO 2026-12-11 03:28:48 ot_train.py:894 step:39K smpl:311K ep:3K epch:25.89 loss:0.122 grdn:9.002 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:186 mem_gb:0.94 l1_loss:0.118 kld_loss:0.000
+INFO 2026-12-11 03:28:53 ot_train.py:894 step:39K smpl:312K ep:3K epch:25.95 loss:0.123 grdn:8.454 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:185 mem_gb:0.94 l1_loss:0.119 kld_loss:0.000
+INFO 2026-12-11 03:28:57 ot_train.py:894 step:39K smpl:313K ep:3K epch:26.02 loss:0.122 grdn:8.729 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.044 smp/s:184 mem_gb:0.94 l1_loss:0.118 kld_loss:0.000
+INFO 2026-12-11 03:29:01 ot_train.py:894 step:39K smpl:314K ep:3K epch:26.09 loss:0.120 grdn:8.498 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:190 mem_gb:0.94 l1_loss:0.116 kld_loss:0.000
+INFO 2026-12-11 03:29:06 ot_train.py:894 step:39K smpl:314K ep:3K epch:26.15 loss:0.119 grdn:8.187 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.043 smp/s:184 mem_gb:0.94 l1_loss:0.115 kld_loss:0.000
+INFO 2026-12-11 03:29:10 ot_train.py:894 step:39K smpl:315K ep:3K epch:26.22 loss:0.121 grdn:8.491 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:189 mem_gb:0.94 l1_loss:0.117 kld_loss:0.000
+INFO 2026-12-11 03:29:14 ot_train.py:894 step:40K smpl:316K ep:3K epch:26.29 loss:0.118 grdn:8.118 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.044 step_s:0.045 smp/s:179 mem_gb:0.94 l1_loss:0.114 kld_loss:0.000
+INFO 2026-12-11 03:29:19 ot_train.py:894 step:40K smpl:317K ep:3K epch:26.35 loss:0.122 grdn:8.891 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:181 mem_gb:0.94 l1_loss:0.117 kld_loss:0.000
+INFO 2026-12-11 03:29:23 ot_train.py:894 step:40K smpl:318K ep:3K epch:26.42 loss:0.121 grdn:8.255 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.041 step_s:0.042 smp/s:189 mem_gb:0.94 l1_loss:0.117 kld_loss:0.000
+INFO 2026-12-11 03:29:27 ot_train.py:894 step:40K smpl:318K ep:3K epch:26.49 loss:0.121 grdn:8.447 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.042 step_s:0.044 smp/s:183 mem_gb:0.94 l1_loss:0.116 kld_loss:0.000
+INFO 2026-12-11 03:29:32 ot_train.py:894 step:40K smpl:319K ep:3K epch:26.55 loss:0.121 grdn:8.113 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:181 mem_gb:0.94 l1_loss:0.117 kld_loss:0.000
+INFO 2026-12-11 03:29:36 ot_train.py:894 step:40K smpl:320K ep:3K epch:26.62 loss:0.122 grdn:8.642 lr:1.0e-05 data_s:0.001 prep_s:0.000 updt_s:0.043 step_s:0.044 smp/s:182 mem_gb:0.94 l1_loss:0.117 kld_loss:0.000
+INFO 2026-12-11 03:29:36 ot_train.py:936 Checkpoint policy after step 40000
+INFO 2026-12-11 03:29:36 n\_torch.py:299 Model weights successfully saved to D:\OMSCS\9. PHY AI\Demonstration-Efficiency-Curve-project\outputs\runs\n100_s2\train\checkpoints\040000\pretrained_model!
+INFO 2026-12-11 03:29:37 t_train.py:1026 End of training

@@ -1,0 +1,113 @@
+{
+  "run_id": "n100_s3",
+  "status": "ok",
+  "train_minutes": 31.474,
+  "trained_at": "2026-12-11T05:03:58",
+  "eval_minutes": 12.811,
+  "eval_minutes_by_tag": {
+    "040000_test": 3.309,
+    "040000_select": 0.933,
+    "020000_test": 3.355,
+    "020000_select": 0.953,
+    "010000_test": 3.322,
+    "010000_select": 0.939
+  },
+  "offline_val_minutes": 0.345,
+  "final_loss": 0.127,
+  "final_l1_loss": 0.122,
+  "peak_gpu_mem_gb": 0.94,
+  "obs_type": "pixels_agent_pos",
+  "checkpoint_steps": [
+    5000,
+    10000,
+    15000,
+    20000,
+    25000,
+    30000,
+    35000,
+    40000
+  ],
+  "checkpoint_size_mb": 590.8,
+  "offline_val_ok": true,
+  "evals": {
+    "040000_test": {
+      "avg_sum_reward": 62.71170200126857,
+      "avg_max_reward": 0.43082718215663135,
+      "pc_success": 9.0,
+      "n_episodes": 200,
+      "n_success": 18,
+      "pc_success_ci95": [
+        5.768744886219316,
+        13.77657187671654
+      ],
+      "eval_s": 191.03692936897278,
+      "eval_ep_s": 0.9551846468448639
+    },
+    "040000_select": {
+      "avg_sum_reward": 57.020590273868294,
+      "avg_max_reward": 0.3692512773242197,
+      "pc_success": 8.0,
+      "n_episodes": 50,
+      "n_success": 4,
+      "pc_success_ci95": [
+        3.1549514088592967,
+        18.838246918342833
+      ],
+      "eval_s": 47.55334711074829,
+      "eval_ep_s": 0.9510669422149658
+    },
+    "020000_test": {
+      "avg_sum_reward": 68.02394401919096,
+      "avg_max_reward": 0.416173743668478,
+      "pc_success": 3.0,
+      "n_episodes": 200,
+      "n_success": 6,
+      "pc_success_ci95": [
+        1.3820314340111346,
+        6.3894292454519235
+      ],
+      "eval_s": 193.02328038215637,
+      "eval_ep_s": 0.9651164019107819
+    },
+    "020000_select": {
+      "avg_sum_reward": 60.001156875488704,
+      "avg_max_reward": 0.3885604527614669,
+      "pc_success": 0.0,
+      "n_episodes": 50,
+      "n_success": 0,
+      "pc_success_ci95": [
+        0.0,
+        7.134759913335868
+      ],
+      "eval_s": 48.48350954055786,
+      "eval_ep_s": 0.9696701908111572
+    },
+    "010000_test": {
+      "avg_sum_reward": 57.98650269272737,
+      "avg_max_reward": 0.36439671961183195,
+      "pc_success": 4.0,
+      "n_episodes": 200,
+      "n_success": 8,
+      "pc_success_ci95": [
+        2.0405632066152313,
+        7.693206820093293
+      ],
+      "eval_s": 190.69654393196106,
+      "eval_ep_s": 0.9534827196598052
+    },
+    "010000_select": {
+      "avg_sum_reward": 49.23525947097689,
+      "avg_max_reward": 0.3212471746746451,
+      "pc_success": 2.0,
+      "n_episodes": 50,
+      "n_success": 1,
+      "pc_success_ci95": [
+        0.3539259271646229,
+        10.495443589637809
+      ],
+      "eval_s": 47.59505486488342,
+      "eval_ep_s": 0.9519010972976685
+    }
+  },
+  "finished_at": "2026-12-11T05:17:07"
+}

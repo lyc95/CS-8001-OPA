@@ -1,0 +1,296 @@
+{
+  "run_id": "n100_s1",
+  "n_demos": 100,
+  "n_frames": 12259,
+  "train_episodes": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    16,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    29,
+    30,
+    31,
+    32,
+    34,
+    36,
+    38,
+    39,
+    41,
+    42,
+    44,
+    47,
+    48,
+    51,
+    52,
+    57,
+    59,
+    63,
+    65,
+    67,
+    69,
+    71,
+    72,
+    73,
+    76,
+    77,
+    79,
+    80,
+    84,
+    85,
+    86,
+    87,
+    89,
+    90,
+    92,
+    94,
+    96,
+    100,
+    104,
+    106,
+    108,
+    110,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    119,
+    120,
+    124,
+    127,
+    128,
+    129,
+    133,
+    134,
+    136,
+    138,
+    139,
+    142,
+    143,
+    144,
+    146,
+    148,
+    152,
+    153,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    170,
+    171,
+    172,
+    179,
+    181,
+    185,
+    186,
+    187,
+    188,
+    190,
+    192,
+    202
+  ],
+  "holdout_episodes": [
+    3,
+    8,
+    15,
+    35,
+    53,
+    61,
+    101,
+    126,
+    167,
+    205
+  ],
+  "train_seed": 1,
+  "subset_rng_seed": 1,
+  "steps": 40000,
+  "save_freq": 5000,
+  "log_freq": 100,
+  "eval_checkpoints": [
+    10000,
+    20000,
+    40000
+  ],
+  "eval_sets": {
+    "test": {
+      "n_episodes": 200,
+      "seed": 1000
+    },
+    "select": {
+      "n_episodes": 50,
+      "seed": 2000
+    }
+  },
+  "eval_batch_size": 10,
+  "eval_seed": 1000,
+  "primary_eval": "040000_test",
+  "evals": [
+    {
+      "tag": "040000_test",
+      "step": 40000,
+      "eval_set": "test",
+      "n_episodes": 200,
+      "seed": 1000
+    },
+    {
+      "tag": "040000_select",
+      "step": 40000,
+      "eval_set": "select",
+      "n_episodes": 50,
+      "seed": 2000
+    },
+    {
+      "tag": "020000_test",
+      "step": 20000,
+      "eval_set": "test",
+      "n_episodes": 200,
+      "seed": 1000
+    },
+    {
+      "tag": "020000_select",
+      "step": 20000,
+      "eval_set": "select",
+      "n_episodes": 50,
+      "seed": 2000
+    },
+    {
+      "tag": "010000_test",
+      "step": 10000,
+      "eval_set": "test",
+      "n_episodes": 200,
+      "seed": 1000
+    },
+    {
+      "tag": "010000_select",
+      "step": 10000,
+      "eval_set": "select",
+      "n_episodes": 50,
+      "seed": 2000
+    }
+  ],
+  "batch_size": 8,
+  "num_workers": 4,
+  "eval_threads": 6,
+  "config_snapshot": {
+    "dataset_repo_id": "lerobot/pusht",
+    "dataset_revision": "v3.0",
+    "env_type": "pusht",
+    "policy_type": "act",
+    "policy_overrides": {
+      "n_action_steps": 10
+    },
+    "core_n_demos": [
+      10,
+      50,
+      100
+    ],
+    "extension_n_demos": [
+      25,
+      196
+    ],
+    "holdout": {
+      "n_episodes": 10,
+      "rng_seed": 0
+    },
+    "train_seeds": [
+      1,
+      2,
+      3
+    ],
+    "steps": 40000,
+    "batch_size": 8,
+    "log_freq": 100,
+    "save_freq": 5000,
+    "num_workers": 4,
+    "cudnn_deterministic": true,
+    "eval_checkpoints": [
+      10000,
+      20000,
+      40000
+    ],
+    "eval_sets": {
+      "test": {
+        "n_episodes": 200,
+        "seed": 1000
+      },
+      "select": {
+        "n_episodes": 50,
+        "seed": 2000
+      }
+    },
+    "eval_batch_size": 10,
+    "eval_use_async_envs": false,
+    "eval_threads": 6,
+    "parallel_eval": true,
+    "device": "cuda",
+    "eval_device": "cpu",
+    "offline_val": {
+      "enabled": true,
+      "batch_size": 64,
+      "max_train_frames": 2000,
+      "seed": 0
+    },
+    "smoke": {
+      "runs": [
+        [
+          10,
+          1
+        ],
+        [
+          10,
+          2
+        ]
+      ],
+      "steps": 200,
+      "save_freq": 100,
+      "log_freq": 20,
+      "eval_checkpoints": [
+        100,
+        200
+      ],
+      "eval_sets": {
+        "test": {
+          "n_episodes": 5,
+          "seed": 1000
+        },
+        "select": {
+          "n_episodes": 3,
+          "seed": 2000
+        }
+      },
+      "eval_batch_size": 5
+    }
+  },
+  "train_command": "D:\\conda_envs\\lerobot\\python.exe \"D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\scripts\\lerobot_train_win.py\" --dataset.repo_id=lerobot/pusht --dataset.revision=v3.0 --dataset.episodes=[5,6,7,9,10,11,16,19,20,21,22,23,24,25,26,27,29,30,31,32,34,36,38,39,41,42,44,47,48,51,52,57,59,63,65,67,69,71,72,73,76,77,79,80,84,85,86,87,89,90,92,94,96,100,104,106,108,110,112,113,114,115,116,117,119,120,124,127,128,129,133,134,136,138,139,142,143,144,146,148,152,153,156,157,158,159,160,161,170,171,172,179,181,185,186,187,188,190,192,202] --policy.type=act --policy.n_action_steps=10 --policy.device=cuda --policy.push_to_hub=false --env.type=pusht --seed=1 --steps=40000 --batch_size=8 --num_workers=4 --log_freq=100 --save_freq=5000 --env_eval_freq=0 --cudnn_deterministic=true --trackio.enable=false \"--output_dir=D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\outputs\\runs\\n100_s1\\train\"",
+  "eval_commands": {
+    "040000_test": "D:\\conda_envs\\lerobot\\python.exe \"D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\scripts\\lerobot_eval_det.py\" --num-threads 6 \"--policy.path=D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\outputs\\runs\\n100_s1\\train\\checkpoints\\040000\\pretrained_model\" --env.type=pusht --eval.n_episodes=200 --eval.batch_size=10 --eval.use_async_envs=false --seed=1000 --policy.device=cpu \"--output_dir=D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\outputs\\runs\\n100_s1\\eval\\040000_test\"",
+    "040000_select": "D:\\conda_envs\\lerobot\\python.exe \"D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\scripts\\lerobot_eval_det.py\" --num-threads 6 \"--policy.path=D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\outputs\\runs\\n100_s1\\train\\checkpoints\\040000\\pretrained_model\" --env.type=pusht --eval.n_episodes=50 --eval.batch_size=10 --eval.use_async_envs=false --seed=2000 --policy.device=cpu \"--output_dir=D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\outputs\\runs\\n100_s1\\eval\\040000_select\"",
+    "020000_test": "D:\\conda_envs\\lerobot\\python.exe \"D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\scripts\\lerobot_eval_det.py\" --num-threads 6 \"--policy.path=D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\outputs\\runs\\n100_s1\\train\\checkpoints\\020000\\pretrained_model\" --env.type=pusht --eval.n_episodes=200 --eval.batch_size=10 --eval.use_async_envs=false --seed=1000 --policy.device=cpu \"--output_dir=D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\outputs\\runs\\n100_s1\\eval\\020000_test\"",
+    "020000_select": "D:\\conda_envs\\lerobot\\python.exe \"D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\scripts\\lerobot_eval_det.py\" --num-threads 6 \"--policy.path=D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\outputs\\runs\\n100_s1\\train\\checkpoints\\020000\\pretrained_model\" --env.type=pusht --eval.n_episodes=50 --eval.batch_size=10 --eval.use_async_envs=false --seed=2000 --policy.device=cpu \"--output_dir=D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\outputs\\runs\\n100_s1\\eval\\020000_select\"",
+    "010000_test": "D:\\conda_envs\\lerobot\\python.exe \"D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\scripts\\lerobot_eval_det.py\" --num-threads 6 \"--policy.path=D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\outputs\\runs\\n100_s1\\train\\checkpoints\\010000\\pretrained_model\" --env.type=pusht --eval.n_episodes=200 --eval.batch_size=10 --eval.use_async_envs=false --seed=1000 --policy.device=cpu \"--output_dir=D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\outputs\\runs\\n100_s1\\eval\\010000_test\"",
+    "010000_select": "D:\\conda_envs\\lerobot\\python.exe \"D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\scripts\\lerobot_eval_det.py\" --num-threads 6 \"--policy.path=D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\outputs\\runs\\n100_s1\\train\\checkpoints\\010000\\pretrained_model\" --env.type=pusht --eval.n_episodes=50 --eval.batch_size=10 --eval.use_async_envs=false --seed=2000 --policy.device=cpu \"--output_dir=D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\outputs\\runs\\n100_s1\\eval\\010000_select\""
+  },
+  "offline_val_command": "D:\\conda_envs\\lerobot\\python.exe \"D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\scripts\\offline_val.py\" --run-dir \"D:\\OMSCS\\9. PHY AI\\Demonstration-Efficiency-Curve-project\\outputs\\runs\\n100_s1\"",
+  "dataset_repo_id": "lerobot/pusht",
+  "dataset_revision": "v3.0",
+  "git_commit": "3caa468",
+  "git_dirty": false,
+  "lerobot_version": "0.7.0",
+  "python": "D:\\conda_envs\\lerobot\\python.exe",
+  "started_at": "2026-12-11T01:23:39"
+}

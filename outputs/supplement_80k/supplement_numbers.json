@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "n_demos": 196,
+    "steps": [
+      10000,
+      20000,
+      40000,
+      60000,
+      80000
+    ],
+    "baseline_step": 40000,
+    "n_boot": 10000,
+    "bootstrap_seed": 0,
+    "note": "post hoc supplement, docs/supplement_80k.md"
+  },
+  "by_step": [
+    {
+      "step": 10000,
+      "n_seeds": 3,
+      "success_mean": 1.6666666666666667,
+      "success_std": 0.2886751345948129,
+      "success_ci95_lo": 0.6666666666666667,
+      "success_ci95_hi": 2.833333333333333,
+      "reward_mean": 0.35136472538625335,
+      "reward_std": 0.0575901349473567,
+      "reward_ci95_lo": 0.2971897210541532,
+      "reward_ci95_hi": 0.41070562536380506,
+      "success_per_seed": "1.5 1.5 2.0",
+      "source": "main"
+    },
+    {
+      "step": 20000,
+      "n_seeds": 3,
+      "success_mean": 2.6666666666666665,
+      "success_std": 1.2583057392117916,
+      "success_ci95_lo": 1.1666666666666667,
+      "success_ci95_hi": 4.5,
+      "reward_mean": 0.44108209320841224,
+      "reward_std": 0.057359120035549105,
+      "reward_ci95_lo": 0.3853060197802855,
+      "reward_ci95_hi": 0.501505768476282,
+      "success_per_seed": "2.5 4.0 1.5",
+      "source": "main"
+    },
+    {
+      "step": 40000,
+      "n_seeds": 3,
+      "success_mean": 11.833333333333334,
+      "success_std": 1.5275252316519468,
+      "success_ci95_lo": 9.0,
+      "success_ci95_hi": 14.833333333333334,
+      "reward_mean": 0.5594486127835686,
+      "reward_std": 0.011575038660125818,
+      "reward_ci95_lo": 0.5270687497207237,
+      "reward_ci95_hi": 0.5920642224357724,
+      "success_per_seed": "11.5 13.5 10.5",
+      "source": "main"
+    },
+    {
+      "step": 60000,
+      "n_seeds": 3,
+      "success_mean": 12.5,
+      "success_std": 3.4641016151377535,
+      "success_ci95_lo": 8.333333333333332,
+      "success_ci95_hi": 16.5,
+      "reward_mean": 0.5896185372514688,
+      "reward_std": 0.031508564092387746,
+      "reward_ci95_lo": 0.5484496241517215,
+      "reward_ci95_hi": 0.6338520046575019,
+      "success_per_seed": "14.5 14.5 8.5",
+      "source": "supplement"
+    },
+    {
+      "step": 80000,
+      "n_seeds": 3,
+      "success_mean": 14.166666666666666,
+      "success_std": 4.752192476461085,
+      "success_ci95_lo": 9.166666666666666,
+      "success_ci95_hi": 19.333333333333332,
+      "reward_mean": 0.6178501189704305,
+      "reward_std": 0.02247649293946168,
+      "reward_ci95_lo": 0.580044474138734,
+      "reward_ci95_hi": 0.6544115574365933,
+      "success_per_seed": "14.0 19.0 9.5",
+      "source": "supplement"
+    }
+  ],
+  "delta_success_60k_vs_40k": {
+    "value": 0.666666666666667,
+    "ci95": [
+      -3.0,
+      4.333333333333334
+    ],
+    "ci95_hierarchical": [
+      -3.5,
+      5.0
+    ],
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "per_seed": [
+      3.0,
+      1.0,
+      -2.0
+    ],
+    "verdict": "no discernible gain from 40k (CI includes 0)"
+  },
+  "delta_reward_60k_vs_40k": {
+    "value": 0.030169924467900268,
+    "ci95": [
+      -0.005247372550186964,
+      0.06553764543235426
+    ],
+    "ci95_hierarchical": [
+      -0.006099195624888429,
+      0.06853507112587977
+    ],
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "per_seed": [
+      0.014729223708800414,
+      0.05283983742352575,
+      0.02294071227137465
+    ]
+  },
+  "delta_success_80k_vs_40k": {
+    "value": 2.333333333333334,
+    "ci95": [
+      -1.4999999999999998,
+      6.000000000000001
+    ],
+    "ci95_hierarchical": [
+      -2.3333333333333335,
+      7.166666666666667
+    ],
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "per_seed": [
+      2.5,
+      5.5,
+      -1.0
+    ],
+    "verdict": "no discernible gain from 40k (CI includes 0)"
+  },
+  "delta_reward_80k_vs_40k": {
+    "value": 0.0584015061868619,
+    "ci95": [
+      0.02653969907990176,
+      0.09007564502621804
+    ],
+    "ci95_hierarchical": [
+      0.024468335780345712,
+      0.09321370708888084
+    ],
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "per_seed": [
+      0.040085166746375765,
+      0.06284376414550934,
+      0.07227558766870061
+    ]
+  },
+  "best_checkpoint_by_seed": {
+    "1": {
+      "best_step": 60000,
+      "test_success": 14.499999999999998,
+      "test_reward": 0.5672382961699622
+    },
+    "2": {
+      "best_step": 80000,
+      "test_success": 19.0,
+      "test_reward": 0.6356547506438801
+    },
+    "3": {
+      "best_step": 40000,
+      "test_success": 10.5,
+      "test_reward": 0.5530257793911733
+    }
+  },
+  "best_checkpoint_test_success_mean": 14.666666666666666,
+  "val_l1": {
+    "5k": 0.4643,
+    "20k": 0.4537,
+    "40k": 0.4604,
+    "60k": 0.4626,
+    "80k": 0.4612
+  },
+  "reference_n100_40k": {
+    "success_mean": 7.166666666666667,
+    "reward_mean": 0.4363612813579629
+  }
+}

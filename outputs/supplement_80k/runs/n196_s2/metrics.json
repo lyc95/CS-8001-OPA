@@ -1,0 +1,85 @@
+{
+  "run_id": "n196_s2",
+  "status": "ok",
+  "train_minutes": 30.909,
+  "trained_at": "2026-12-11T20:51:02",
+  "eval_minutes": 8.367,
+  "eval_minutes_by_tag": {
+    "080000_test": 3.224,
+    "080000_select": 0.915,
+    "060000_test": 3.29,
+    "060000_select": 0.938
+  },
+  "offline_val_minutes": 0.359,
+  "final_loss": 0.115,
+  "final_l1_loss": 0.114,
+  "peak_gpu_mem_gb": 0.94,
+  "obs_type": "pixels_agent_pos",
+  "checkpoint_steps": [
+    45000,
+    50000,
+    55000,
+    60000,
+    65000,
+    70000,
+    75000,
+    80000
+  ],
+  "checkpoint_size_mb": 590.8,
+  "offline_val_ok": true,
+  "evals": {
+    "080000_test": {
+      "avg_sum_reward": 93.4919880670309,
+      "avg_max_reward": 0.6356547506438801,
+      "pc_success": 19.0,
+      "n_episodes": 200,
+      "n_success": 38,
+      "pc_success_ci95": [
+        14.167171527790675,
+        25.00123870759985
+      ],
+      "eval_s": 185.07281970977783,
+      "eval_ep_s": 0.9253640985488891
+    },
+    "080000_select": {
+      "avg_sum_reward": 84.63567018032074,
+      "avg_max_reward": 0.6551076195482165,
+      "pc_success": 20.0,
+      "n_episodes": 50,
+      "n_success": 10,
+      "pc_success_ci95": [
+        11.243750015776111,
+        33.037105932225415
+      ],
+      "eval_s": 45.751513957977295,
+      "eval_ep_s": 0.9150302791595459
+    },
+    "060000_test": {
+      "avg_sum_reward": 94.6564606975019,
+      "avg_max_reward": 0.6256508239218965,
+      "pc_success": 14.499999999999998,
+      "n_episodes": 200,
+      "n_success": 29,
+      "pc_success_ci95": [
+        10.289350642004402,
+        20.048667530781522
+      ],
+      "eval_s": 188.51073384284973,
+      "eval_ep_s": 0.9425536692142487
+    },
+    "060000_select": {
+      "avg_sum_reward": 107.38819651842117,
+      "avg_max_reward": 0.6582478545419872,
+      "pc_success": 10.0,
+      "n_episodes": 50,
+      "n_success": 5,
+      "pc_success_ci95": [
+        4.347576493189044,
+        21.360231437479655
+      ],
+      "eval_s": 47.25584173202515,
+      "eval_ep_s": 0.9451168346405029
+    }
+  },
+  "finished_at": "2026-12-11T20:59:46"
+}

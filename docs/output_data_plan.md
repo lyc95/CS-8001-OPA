@@ -50,6 +50,9 @@ outputs/
 ├── val_curves.csv                # 所有 run 各 checkpoint 的留出集误差（aggregate.py 派生）
 ├── summary.csv / summary.tex     # 按 N 汇总（analyze.py）
 ├── report_numbers.json           # ★ 报告正文引用的所有数字（analyze.py）
+├── analysis/                     # analyze.py 写给 plot_results.py 的小表：efficiency_fit.csv（E3 曲线与区间带）、
+│                                 #   threshold_sensitivity.csv（E4）、success_vs_steps.csv（E1）、outcomes.csv、
+│                                 #   start_states.csv（每个起始状态的初始奖励与各 N 的成功率 / 奖励）、val_l1_vs_success.csv（E2）
 ├── figures/                      # plot_results.py，每张图 PDF + PNG
 ├── smoke_test/                   # 冒烟测试，结构与下面相同，不进入分析
 └── runs/
@@ -210,7 +213,7 @@ outputs/
 
 ### `summary.csv` / `summary.tex`（每个 N 一行）
 
-`n_demos, n_seeds, n_frames_mean, epochs_equiv_mean, success_mean, success_std, success_ci95_lo, success_ci95_hi, reward_mean, reward_std, reward_ci95_lo, reward_ci95_hi, above_chance, success_10k_mean, success_20k_mean, success_best_mean, val_l1_final_mean, train_minutes_mean`
+`n_demos, n_seeds, n_frames_mean, epochs_equiv_mean, success_mean, success_std, success_ci95_lo, success_ci95_hi, success_pooled_wilson_lo, success_pooled_wilson_hi, reward_mean, reward_std, reward_ci95_lo, reward_ci95_hi, above_chance, success_10k_mean, success_20k_mean, success_best_mean, val_l1_final_mean, train_minutes_mean`
 
 - 标准差用样本标准差（ddof = 1）；95% 区间用分层 bootstrap（方法见实现计划 4.6）。
 - 表格中：成功率保留 1 位小数，奖励和误差保留 3 位小数。
@@ -254,7 +257,7 @@ outputs/
 | 进 git | 不进 git（写入 `.gitignore`） |
 |---|---|
 | `configs/`、`scripts/`、`docs/`、`README.md`、锁定文件 | `outputs/runs/*/train/checkpoints/`（模型权重，约 69 GB） |
-| `outputs/` 下所有 csv、json、tex、log、`figures/` | `outputs/runs/*/eval/videos/`（图 6 用到的截图已在 `figures/` 中） |
+| `outputs/` 下所有 csv、json、tex、log、`figures/` | `outputs/runs/*/eval/*/videos/`（图 6 用到的截图已在 `figures/` 中） |
 | `outputs/runs/*/` 下的 `manifest.json`、`metrics.json`、`train.log`、`eval_*.log`、`offline_val.log`、`train_curve.csv`、`val_curve.csv`、`config/`、`eval/*/eval_info.json`、`TRAINED`、`DONE`、`ERROR.txt` | `outputs/runs/*/*_raw.log`（含进度条的原始日志）、`outputs/smoke_test/`、数据集缓存 |
 
 这样，**只用 git 仓库**（不需要 checkpoint 和视频）就能重新运行 `aggregate.py → analyze.py → plot_results.py`，得到与报告完全相同的数字和图（T7.2）。重新生成 checkpoint 需要重跑 `run_experiments.py`，所需时间约为 `train_minutes` 之和。

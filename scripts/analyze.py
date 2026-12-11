@@ -201,6 +201,23 @@ def main() -> int:
         put(f"flat_n{lo}_to_n{hi}", bool(dd["ci95"][0] <= 0 <= dd["ci95"][1] and dd["value"] < 5),
             "pre-registered flattening rule: 95% CI of the paired difference includes 0 and estimate < 5 points")
 
+    # ---------------- seed-aware comparison (exploratory, added after review; NOT pre-registered)
+    # The 5.2 intervals condition on the three trained models (evaluation noise only). Subsets are nested within a
+    # seed, so seed s at N_lo and seed s at N_hi form a natural pair: report the per-seed differences, how many are
+    # positive, and a hierarchical paired bootstrap (resample seeds, then start states). Separate RNG, so every
+    # pre-registered number above and below is unchanged.
+    rng_sa = np.random.default_rng([a.bootstrap_seed, 5])
+    for lo, hi in pairs:
+        for metric, mats, scale, unit in (("success", success_mats, 100, "percentage points"),
+                                          ("reward", reward_mats, 1, None)):
+            dm = scale * (mats[hi] - mats[lo])           # seeds x start states, rows paired by seed
+            per_seed = dm.mean(axis=1)
+            put(f"seedaware_delta_{metric}_n{hi}_vs_n{lo}", float(dm.mean()),
+                "exploratory, post hoc (review): per-seed paired differences (seed s at both N); CI: hierarchical "
+                "paired bootstrap resampling seeds, then start states", unit=unit,
+                ci95=ci(hier_boot(dm, a.n_boot, rng_sa)), per_seed=per_seed.tolist(),
+                n_seeds_positive=int((per_seed > 0).sum()), n_seeds=int(len(per_seed)))
+
     # ---------------- seed variance (H2)
     n_lo, n_hi = min(ns), max(ns)
     s_lo, s_hi = summary.set_index("n_demos").loc[n_lo], summary.set_index("n_demos").loc[n_hi]

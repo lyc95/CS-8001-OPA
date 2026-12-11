@@ -354,6 +354,192 @@
     "value": false,
     "method": "pre-registered flattening rule: 95% CI of the paired difference includes 0 and estimate < 5 points"
   },
+  "seedaware_delta_success_n25_vs_n10": {
+    "value": 0.8333333333333334,
+    "method": "exploratory, post hoc (review): per-seed paired differences (seed s at both N); CI: hierarchical paired bootstrap resampling seeds, then start states",
+    "unit": "percentage points",
+    "ci95": [
+      -0.6666666666666666,
+      2.6666666666666665
+    ],
+    "per_seed": [
+      -0.5,
+      0.5,
+      2.5
+    ],
+    "n_seeds_positive": 2,
+    "n_seeds": 3
+  },
+  "seedaware_delta_reward_n25_vs_n10": {
+    "value": 0.05583283721223552,
+    "method": "exploratory, post hoc (review): per-seed paired differences (seed s at both N); CI: hierarchical paired bootstrap resampling seeds, then start states",
+    "ci95": [
+      0.007864714351716184,
+      0.09848560848586259
+    ],
+    "per_seed": [
+      0.008272888387873536,
+      0.08702399714915372,
+      0.07220162609967928
+    ],
+    "n_seeds_positive": 3,
+    "n_seeds": 3
+  },
+  "seedaware_delta_success_n50_vs_n10": {
+    "value": 3.1666666666666665,
+    "method": "exploratory, post hoc (review): per-seed paired differences (seed s at both N); CI: hierarchical paired bootstrap resampling seeds, then start states",
+    "unit": "percentage points",
+    "ci95": [
+      1.0,
+      5.5
+    ],
+    "per_seed": [
+      1.5,
+      3.0,
+      5.0
+    ],
+    "n_seeds_positive": 3,
+    "n_seeds": 3
+  },
+  "seedaware_delta_reward_n50_vs_n10": {
+    "value": 0.22688005138475772,
+    "method": "exploratory, post hoc (review): per-seed paired differences (seed s at both N); CI: hierarchical paired bootstrap resampling seeds, then start states",
+    "ci95": [
+      0.17430166285694032,
+      0.281586928860473
+    ],
+    "per_seed": [
+      0.1840525015100866,
+      0.27904140863871363,
+      0.217546244005473
+    ],
+    "n_seeds_positive": 3,
+    "n_seeds": 3
+  },
+  "seedaware_delta_success_n100_vs_n10": {
+    "value": 6.666666666666667,
+    "method": "exploratory, post hoc (review): per-seed paired differences (seed s at both N); CI: hierarchical paired bootstrap resampling seeds, then start states",
+    "unit": "percentage points",
+    "ci95": [
+      3.3333333333333335,
+      10.0
+    ],
+    "per_seed": [
+      8.0,
+      3.5,
+      8.5
+    ],
+    "n_seeds_positive": 3,
+    "n_seeds": 3
+  },
+  "seedaware_delta_reward_n100_vs_n10": {
+    "value": 0.22357918466590415,
+    "method": "exploratory, post hoc (review): per-seed paired differences (seed s at both N); CI: hierarchical paired bootstrap resampling seeds, then start states",
+    "ci95": [
+      0.18068153988558994,
+      0.2644972147130029
+    ],
+    "per_seed": [
+      0.24845212348736823,
+      0.2265367708724807,
+      0.1957486596378635
+    ],
+    "n_seeds_positive": 3,
+    "n_seeds": 3
+  },
+  "seedaware_delta_success_n50_vs_n25": {
+    "value": 2.3333333333333335,
+    "method": "exploratory, post hoc (review): per-seed paired differences (seed s at both N); CI: hierarchical paired bootstrap resampling seeds, then start states",
+    "unit": "percentage points",
+    "ci95": [
+      0.5,
+      4.166666666666667
+    ],
+    "per_seed": [
+      2.0,
+      2.5,
+      2.5
+    ],
+    "n_seeds_positive": 3,
+    "n_seeds": 3
+  },
+  "seedaware_delta_reward_n50_vs_n25": {
+    "value": 0.17104721417252222,
+    "method": "exploratory, post hoc (review): per-seed paired differences (seed s at both N); CI: hierarchical paired bootstrap resampling seeds, then start states",
+    "ci95": [
+      0.13519130879340552,
+      0.206536003165585
+    ],
+    "per_seed": [
+      0.17577961312221305,
+      0.1920174114895599,
+      0.1453446179057937
+    ],
+    "n_seeds_positive": 3,
+    "n_seeds": 3
+  },
+  "seedaware_delta_success_n100_vs_n50": {
+    "value": 3.5,
+    "method": "exploratory, post hoc (review): per-seed paired differences (seed s at both N); CI: hierarchical paired bootstrap resampling seeds, then start states",
+    "unit": "percentage points",
+    "ci95": [
+      0.0,
+      7.166666666666667
+    ],
+    "per_seed": [
+      6.5,
+      0.5,
+      3.5
+    ],
+    "n_seeds_positive": 3,
+    "n_seeds": 3
+  },
+  "seedaware_delta_reward_n100_vs_n50": {
+    "value": -0.0033008667188535856,
+    "method": "exploratory, post hoc (review): per-seed paired differences (seed s at both N); CI: hierarchical paired bootstrap resampling seeds, then start states",
+    "ci95": [
+      -0.062242051522115274,
+      0.06384739991497515
+    ],
+    "per_seed": [
+      0.06439962197728163,
+      -0.05250463776623292,
+      -0.021797584367609483
+    ],
+    "n_seeds_positive": 1,
+    "n_seeds": 3
+  },
+  "seedaware_delta_success_n196_vs_n100": {
+    "value": 4.666666666666667,
+    "method": "exploratory, post hoc (review): per-seed paired differences (seed s at both N); CI: hierarchical paired bootstrap resampling seeds, then start states",
+    "unit": "percentage points",
+    "ci95": [
+      -0.3333333333333333,
+      10.166666666666666
+    ],
+    "per_seed": [
+      2.5,
+      10.0,
+      1.5
+    ],
+    "n_seeds_positive": 3,
+    "n_seeds": 3
+  },
+  "seedaware_delta_reward_n196_vs_n100": {
+    "value": 0.12308733142560566,
+    "method": "exploratory, post hoc (review): per-seed paired differences (seed s at both N); CI: hierarchical paired bootstrap resampling seeds, then start states",
+    "ci95": [
+      0.07804446910765471,
+      0.16862350546622065
+    ],
+    "per_seed": [
+      0.0876440572905085,
+      0.15941933975176653,
+      0.12219859723454192
+    ],
+    "n_seeds_positive": 3,
+    "n_seeds": 3
+  },
   "seed_std_ratio_success_n10_over_n196": {
     "value": 0.32732683535398854,
     "method": "sample std over seeds at N=10 divided by that at N=196"

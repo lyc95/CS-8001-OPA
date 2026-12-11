@@ -39,14 +39,14 @@ def _rounded(s: str) -> float | None:
     return float(m.group(1)) * SUFFIX[m.group(2)] if m else None
 
 
-def parse(log_path: Path, log_freq: int) -> list[dict]:
+def parse(log_path: Path, log_freq: int, start_step: int = 0) -> list[dict]:
     rows = []
     with open(log_path, encoding="utf-8", errors="replace") as f:
         for line in f:
             m = LINE_RE.search(line.strip())
             if not m:
                 continue
-            step = (len(rows) + 1) * log_freq
+            step = start_step + (len(rows) + 1) * log_freq
             row = {"step": step, "step_str": m.group(1), "epoch": _num(m.group(2))}
             for k, v in TOKEN_RE.findall(m.group(3)):
                 row[RENAME.get(k, k)] = _num(v)
@@ -54,10 +54,10 @@ def parse(log_path: Path, log_freq: int) -> list[dict]:
     return rows
 
 
-def validate(rows: list[dict], log_freq: int, steps: int | None) -> list[str]:
+def validate(rows: list[dict], log_freq: int, steps: int | None, start_step: int = 0) -> list[str]:
     problems = []
     if steps is not None:
-        expected = steps // log_freq
+        expected = (steps - start_step) // log_freq
         if abs(len(rows) - expected) > 1:
             problems.append(f"parsed {len(rows)} log lines, expected {expected} (steps/log_freq)")
     for r in rows:
@@ -90,11 +90,12 @@ def main() -> int:
     ap.add_argument("log")
     ap.add_argument("out")
     ap.add_argument("--log-freq", type=int, required=True)
-    ap.add_argument("--steps", type=int)
+    ap.add_argument("--steps", type=int, help="last training step")
+    ap.add_argument("--start-step", type=int, default=0, help="step the log starts after (resumed training)")
     a = ap.parse_args()
-    rows = parse(Path(a.log), a.log_freq)
+    rows = parse(Path(a.log), a.log_freq, a.start_step)
     write_csv(rows, Path(a.out))
-    problems = validate(rows, a.log_freq, a.steps)
+    problems = validate(rows, a.log_freq, a.steps, a.start_step)
     print(f"parsed {len(rows)} rows -> {a.out}")
     for p in problems:
         print("PROBLEM:", p)

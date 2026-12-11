@@ -6,6 +6,9 @@ __pycache__/
 outputs/runs/*/train/checkpoints/
 outputs/runs/*/eval/**/videos/
 outputs/runs/*/*_raw.log
+outputs/supplement_80k/runs/*/train/checkpoints/
+outputs/supplement_80k/runs/*/eval/**/videos/
+outputs/supplement_80k/runs/*/*_raw.log
 outputs/smoke_test/
 outputs/scratch/
 

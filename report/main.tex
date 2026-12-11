@@ -1,0 +1,331 @@
+\documentclass{article}
+
+% On Overleaf, add the NeurIPS style file (neurips_2024.sty) to the project; locally the fallback layout is used.
+\IfFileExists{neurips_2024.sty}{%
+  \usepackage[preprint]{neurips_2024}%
+}{%
+  \usepackage[letterpaper,margin=1in]{geometry}%
+  \usepackage[numbers,sort&compress]{natbib}%
+  \usepackage{times}%
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+\graphicspath{{figures/}}
+\newcommand{\pp}{\,pp}   % percentage points
+
+\title{How Many Demonstrations Does ACT Need?\\A Pre-Registered Demonstration-Efficiency Curve on PushT}
+
+\author{%
+  Li Youcheng \\
+  Georgia Institute of Technology (OMSCS) \\
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Demonstrations are the expensive input of imitation learning, yet results are usually reported at a single dataset size and a single seed.
+We measure how the closed-loop performance of the Action Chunking Transformer (ACT) on the simulated PushT task changes with the number of human demonstrations $N \in \{10, 25, 50, 100, 196\}$, training three seeds per size, each with its own random demonstration subset, and evaluating every model on the same 200 held-out start states.
+The analysis was pre-registered before any model was trained.
+Success rate rises monotonically with $N$ but stays low: from $0.5 \pm 0.5\%$ at $N{=}10$ to $11.8 \pm 1.5\%$ at $N{=}196$ (mean $\pm$ SD over seeds), with no sign of saturation; the average maximum coverage of the target rises from $0.21$ to $0.56$, far above chance ($0.10$).
+Both pre-registered comparisons against $N{=}10$ are supported by paired-bootstrap intervals that exclude zero ($+3.2$\pp{} for $N{=}50$, $+6.7$\pp{} for $N{=}100$).
+Two pre-registered expectations failed: seed-to-seed variance did not shrink with more data, and held-out action error showed neither the expected overfitting at small $N$ nor improvement with training at large $N$.
+Held-out action error tracked closed-loop success across dataset sizes but not across checkpoints of the same model, so it cannot replace rollouts for model selection.
+A post-hoc extension of the $N{=}196$ runs from 40k to 80k steps added only $+2.3$\pp{} of success (95\% CI $-1.5$ to $+6.0$).
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+
+Every demonstration used to train a visuomotor policy is recorded by a person teleoperating a robot.
+The number of demonstrations a method needs is therefore one of its most practically important properties, but it is rarely measured directly: papers typically train on one dataset of fixed size and report a success rate from a single training run, often without variance \citep{henderson2018matters, kressgazit2024empirical}.
+A reader who has 20 demonstrations instead of 200 cannot tell from such a result what to expect.
+
+This project asks one question: \emph{for ACT \citep{zhao2023act} on PushT \citep{florence2021implicit, chi2023diffusion}, how does closed-loop performance change with the number of demonstrations, and how variable is it?}
+We break it into three sub-questions:
+(Q1)~Does performance keep improving between 10 and 196 demonstrations, or does it flatten?
+(Q2)~How large is the seed-to-seed variation at each dataset size, and does it shrink with more data?
+(Q3)~With a fixed training budget, do small datasets overfit, and does that explain the curve?
+
+The contribution is a carefully controlled demonstration-efficiency curve with honest uncertainty: three seeds per dataset size, each with a different random subset of demonstrations, 200 evaluation episodes per model on a common set of start states, confidence intervals from a hierarchical bootstrap, and hypotheses and analyses fixed in a pre-registration committed before the first training run \citep{nosek2018preregistration}.
+We report the results of all pre-registered tests, including the two that failed.
+
+% =====================================================================
+\section{Related Work}
+
+\paragraph{Behavior cloning.}
+Behavior cloning trains a policy by supervised regression from observations to expert actions \citep{pomerleau1989alvinn}.
+Because the learned policy visits states that the expert never visited, small errors compound over an episode \citep{ross2011dagger}; this is why offline prediction error and closed-loop success can disagree, and why we measure both.
+
+\paragraph{Action chunking and PushT.}
+ACT \citep{zhao2023act} predicts a chunk of future actions with a transformer trained as a conditional VAE, which reduces the effective horizon of the decision problem and was shown to learn fine-grained bimanual tasks from about 50 demonstrations.
+PushT, introduced with Implicit BC \citep{florence2021implicit} and popularized as a benchmark by Diffusion Policy \citep{chi2023diffusion}, requires pushing a T-shaped block into a target pose; its contact-rich, multimodal nature makes it hard for regression-based policies.
+We use the LeRobot implementations of both \citep{cadene2024lerobot}.
+
+\paragraph{Data scale in robot learning.}
+Large multi-robot datasets such as Open X-Embodiment \citep{oxe2024} and DROID \citep{khazatsky2024droid} are motivated by the expectation that more data yields better policies, in analogy with scaling laws in language modeling \citep{hestness2017scaling, kaplan2020scaling}.
+\citet{lin2025scaling} studied data scaling in imitation learning and found that the diversity of environments and objects matters more than the number of demonstrations per environment.
+\citet{mandlekar2021matters} showed that the quality and source of demonstrations strongly affect what is learned, and that offline validation loss is a poor criterion for selecting checkpoints, a finding our results reproduce (Section~\ref{sec:discussion}).
+Our study is much smaller in scope: one task, one policy, and dataset sizes from 10 to 196, but with enough repetitions to put error bars on each point.
+
+\paragraph{Evaluation practice.}
+Few seeds and unreported variance make many reported improvements in deep RL and robot learning statistically fragile \citep{henderson2018matters, agarwal2021precipice}.
+\citet{kressgazit2024empirical} recommend reporting the number of trials, uncertainty, and the evaluation protocol in full.
+We follow these recommendations and add pre-registration, which separates confirmatory from exploratory analyses \citep{nosek2018preregistration}.
+
+% =====================================================================
+\section{Method}
+\label{sec:method}
+
+\paragraph{Task and data.}
+We use the \texttt{lerobot/pusht} dataset (revision v3.0): 206 human demonstrations, 25{,}650 frames at 10\,Hz (124.5 frames per demonstration on average).
+Observations are a $96{\times}96$ RGB image and the 2-D agent position; actions are 2-D target positions of the pusher.
+The environment reward is the coverage of the target region by the block, normalized so that 0.95 coverage gives reward 1; an episode succeeds when coverage exceeds 0.95, and lasts at most 300 steps.
+
+\paragraph{Independent variable: number of demonstrations.}
+Ten demonstrations (1{,}310 frames), drawn at random once, are held out and never used for training; they serve only to measure offline action error.
+For each training seed $s \in \{1,2,3\}$ the remaining 196 demonstrations are put in a random order, and the subset of size $N$ is the first $N$ demonstrations of that order.
+Subsets are therefore nested within a seed (the $N{=}50$ subset contains the $N{=}25$ subset) and differ across seeds.
+Random rather than first-$N$ subsets avoid confounding dataset size with any drift in demonstration quality over the recording session, and they make the seed-to-seed variance include the luck of which demonstrations were collected, as it would in practice.
+$N \in \{10, 50, 100\}$ were the pre-registered core sizes; $N \in \{25, 196\}$ were added as an extension, also before any run.
+At $N{=}196$ all three seeds use the same demonstrations, so their variance reflects initialization and data order only.
+
+\paragraph{Policy and training.}
+We train ACT with LeRobot's default configuration (ImageNet-pretrained ResNet-18 backbone, chunk size 100, CVAE latent dimension 32, KL weight 10, AdamW with learning rate $10^{-5}$ and weight decay $10^{-4}$, no learning-rate schedule) for 40{,}000 steps with batch size 8.
+The only change from the defaults is \texttt{n\_action\_steps}${}=10$: the default executes all 100 predicted actions open loop, which is almost a whole PushT demonstration; this choice was fixed before any experiment.
+The training budget is fixed in steps, so smaller datasets are seen for more epochs (261 at $N{=}10$, 13 at $N{=}196$); Q3 examines this confound.
+Training uses deterministic cuDNN kernels; rerunning a configuration reproduces its losses exactly.
+
+\paragraph{Evaluation.}
+Each model is evaluated in closed loop at checkpoints 10k, 20k and 40k on two fixed sets of start states: a \emph{test} set of 200 episodes (environment seeds 1000--1199), used for all reported results, and a \emph{selection} set of 50 episodes (seeds 2000--2049), used only to pick a best checkpoint.
+The primary result is the 40k checkpoint on the test set.
+Because every model sees the same 200 start states, differences between conditions can be estimated with paired comparisons.
+Evaluation runs on the CPU with a fixed number of threads, which makes results bit-identical across reruns.
+We report two metrics per model: success rate, and \emph{average maximum reward} (the maximum normalized coverage reached within an episode, averaged over episodes), which credits partial progress.
+Chance levels were measured on the same 200 start states: random actions reach an average maximum reward of 0.101 and a still agent 0.074; neither succeeds in any episode.
+Offline action error (\texttt{val\_l1}) is the mean absolute error of the predicted action chunk on the held-out demonstrations, in normalized action units, for every saved checkpoint (every 5k steps).
+
+\paragraph{Statistics and pre-registration.}
+For each $N$ we report the mean and sample standard deviation over the three seeds.
+Confidence intervals for a mean are from a hierarchical bootstrap that resamples seeds and then episodes within seed (10{,}000 resamples) \citep{efron1993bootstrap}.
+Differences between conditions use a paired bootstrap over the 200 start states, each averaged over seeds.
+Hypotheses H1--H4 (Table~\ref{tab:hyp}), the decision rule for each, the analyses E1--E4 labeled as exploratory, and a rule for calling a segment of the curve ``flat'' (paired CI includes 0 and estimate $<5$\pp) were committed to the repository before the first training run.
+The deviation log records one restart of the experiment before any result existed (a fix to Windows process throttling that slowed training) and one post-hoc supplement, reported separately in Section~\ref{sec:supplement}.
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+
+All 15 runs completed (7.8\,h of training and 3.2\,h of evaluation on one RTX 4070 SUPER and the CPU of the same machine).
+Table~\ref{tab:main} and Figure~\ref{fig:curve} give the main result.
+
+\begin{table}[t]
+  \centering
+  \caption{Performance at the final checkpoint (40k steps) on the 200-episode test set. Mean $\pm$ sample SD over 3 seeds; brackets: 95\% hierarchical-bootstrap CI. ``Epochs'': passes over the training subset. ``Best-ckpt'': test success of the checkpoint (10k/20k/40k) chosen on the separate selection set. Chance: success 0\%, reward 0.101 (random actions).}
+  \label{tab:main}
+  \small
+  \input{tables/summary.tex}
+\end{table}
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=\linewidth]{curve.pdf}
+  \caption{Success rate (left) and average maximum reward (right) versus number of demonstrations (log scale). Gray points: individual seeds (200 test episodes each); blue: mean $\pm$ SD over 3 seeds; band: 95\% hierarchical-bootstrap CI. Dashed lines: chance baselines measured on the same start states.}
+  \label{fig:curve}
+\end{figure}
+
+\paragraph{Q1: Performance increases with $N$ and has not saturated.}
+Success rises at every step of the curve, from $0.5\%$ at $N{=}10$ to $11.8\%$ at $N{=}196$, roughly doubling with each doubling of $N$ above 25.
+Paired differences between adjacent sizes are $+0.8$\pp{} (25 vs.\ 10; 95\% CI $-0.2$ to $+2.0$), $+2.3$\pp{} ($+0.7$, $+4.2$), $+3.5$\pp{} ($+1.2$, $+5.8$) and $+4.7$\pp{} ($+1.5$, $+7.8$) for 196 vs.\ 100.
+Only the first segment meets the pre-registered flatness rule; every later segment is a significant increase, and the increments do not shrink.
+Average maximum reward tells a slightly different story (Figure~\ref{fig:curve}, right): the largest jump is from $N{=}25$ to $N{=}50$ ($+0.171$, CI $+0.141$ to $+0.200$), followed by a plateau between 50 and 100 ($-0.003$, CI $-0.038$ to $+0.031$) and another rise to 0.559 at $N{=}196$.
+Even the best models succeed rarely: at $N{=}196$, 43\% of test episodes reach a maximum reward of at least 0.5 without succeeding, and 20\% never reach 0.1 (Figure~\ref{fig:outcomes}).
+
+\begin{table}[t]
+  \centering
+  \caption{Pre-registered hypotheses and decisions (rules fixed before training).}
+  \label{tab:hyp}
+  \small
+  \begin{tabular}{@{}p{0.43\linewidth}p{0.33\linewidth}p{0.15\linewidth}@{}}
+    \toprule
+    Hypothesis & Evidence & Decision \\
+    \midrule
+    H1: success at $N{=}50$ and at $N{=}100$ exceeds $N{=}10$ (paired CIs exclude 0) &
+      $+3.2$\pp{} [1.7, 4.8]; $+6.7$\pp{} [4.5, 9.0] & supported \\
+    H2: seed SD of success is larger at $N{=}10$ than at $N{=}100$ (descriptive) &
+      SD 0.5\pp{} vs.\ 3.2\pp{} & not supported \\
+    H3: at $N{=}10$ \texttt{val\_l1} is minimal before 40k, and at $N{=}100$ \texttt{val\_l1}(40k) $\le$ \texttt{val\_l1}(20k) (majority of seeds) &
+      first part 3/3 seeds (minima at 5k, 10k, 30k); second part 0/3 & not supported \\
+    H4: for $N \ge 50$, mean $-$ SD of reward exceeds the best chance baseline &
+      0.405, 0.410, 0.548 vs.\ 0.101 & supported \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Q2: Seed-to-seed variation does not shrink with $N$.}
+H2 predicted more variable outcomes with fewer demonstrations.
+For success the opposite holds: the SD over seeds is 0.5\pp{} at $N{=}10$ and peaks at 3.2\pp{} at $N{=}100$ (seeds: 9.0, 3.5, 9.0\%).
+This is largely a floor effect: with success near zero there is no room to vary.
+For average maximum reward the SD does decrease from $N{=}25$ (0.042) to $N{=}196$ (0.012), but the smallest value is at the size where all seeds share the same demonstrations, so part of that decrease reflects the design rather than more data.
+In absolute terms the seed spread is large relative to the effects of interest: at $N{=}100$ one seed (3.5\%) performs below the mean of $N{=}50$ (3.7\%).
+
+\paragraph{Q3: No overfitting signature in held-out action error.}
+Held-out action error decreases with $N$ (0.615 at $N{=}10$ to 0.460 at $N{=}196$, at 40k) but is essentially constant over training for every $N$ from the first checkpoint at 5k steps (Figure~\ref{fig:overfit}).
+At $N{=}10$ its minimum falls before 40k for all three seeds, as H3 predicted, but the curve is so flat (0.609--0.616 across checkpoints) that this is not evidence of overfitting; at $N{=}100$, \texttt{val\_l1} at 40k is slightly higher than at 20k for all three seeds, so H3 is not supported.
+Training error on each run's own demonstrations falls steadily and is lowest for small $N$, so the gap between training and held-out error grows with training as expected for memorization, but held-out error does not deteriorate.
+Closed-loop performance, in contrast, keeps improving with training for $N \ge 50$ (exploratory E1, Figure~\ref{fig:steps}): from 20k to 40k, success increases by $+9.2$\pp{} at $N{=}196$ (CI $+6.2$ to $+12.3$) and by $+3.0$\pp{} at $N{=}100$.
+At $N{=}10$ and $N{=}25$, mean success stays below 2\% at every checkpoint.
+Selecting the checkpoint on the separate selection set never improves on the final checkpoint by more than 0.5\pp{} on average, and chooses 40k for all nine runs with $N \ge 50$.
+Hence the fixed-step budget does not penalize small datasets through overfitting; if anything it slightly favors small datasets, which receive many more epochs.
+
+\begin{figure}[!tbp]
+  \centering
+  \begin{subfigure}[t]{\linewidth}
+    \includegraphics[width=\linewidth]{overfitting.pdf}
+    \caption{Action error on the 10 held-out demonstrations (left) and on each run's own training demonstrations (right), every 5k steps.}
+    \label{fig:overfit}
+  \end{subfigure}
+
+  \begin{subfigure}[t]{\linewidth}
+    \includegraphics[width=\linewidth]{success_vs_steps.pdf}
+    \caption{Test success (left) and average maximum reward (right) at the 10k, 20k and 40k checkpoints (E1, exploratory).}
+    \label{fig:steps}
+  \end{subfigure}
+  \caption{Training dynamics (mean $\pm$ SD over 3 seeds). Held-out error separates dataset sizes but is flat over training, while closed-loop performance keeps improving for $N \ge 50$.}
+\end{figure}
+
+\begin{figure}[!tbp]
+  \centering
+  \begin{subfigure}[t]{0.49\linewidth}
+    \includegraphics[width=\linewidth]{outcomes.pdf}
+    \caption{Outcome categories at 40k (all seeds pooled).}
+    \label{fig:outcomes}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\linewidth}
+    \includegraphics[width=\linewidth]{threshold_sensitivity.pdf}
+    \caption{Success under looser coverage thresholds (E4).}
+    \label{fig:threshold}
+  \end{subfigure}
+  \caption{Most failures are partial successes. (a) Share of the 600 test episodes per $N$ by maximum reward: none ($<0.1$), partial ($0.1$--$0.5$), close ($\ge 0.5$, no success), success. (b) Success rate (mean $\pm$ SD over seeds) if success required coverage of only 0.70, 0.80 or 0.90 instead of 0.95.}
+\end{figure}
+
+\paragraph{Exploratory: threshold sensitivity, start states, and a fitted curve.}
+The strict 0.95 success threshold compresses differences.
+With a threshold of 0.70, success rises from 5.7\% at $N{=}10$ to 43.3\% at $N{=}196$ (Figure~\ref{fig:threshold}), and the $N{=}100$ vs.\ $N{=}10$ difference is significant at every threshold we tried (from $+21.8$\pp{} at 0.70 to $+6.7$\pp{} at 0.95), so the conclusion of H1 does not depend on the threshold.
+Across the 200 start states, initial coverage predicts the maximum reward reached (Spearman $\rho = 0.48$) but not success ($\rho = 0.06$): easy starts lead to partial pushes, not to completions.
+A logistic fit of success against $\log N$ (E3) estimates an asymptote of 20\% and that half of it is reached at $N_{50} \approx 153$, but the 95\% CI of $N_{50}$ spans 51 to 2{,}137 demonstrations; with the curve still rising at the largest $N$, the asymptote is not identified by our data and we do not draw conclusions from it.
+
+% =====================================================================
+\section{Training Longer at $N{=}196$ (Post-Hoc Supplement)}
+\label{sec:supplement}
+
+Because the largest jump of E1 happened between 20k and 40k at $N{=}196$, the main curve might reflect undertraining rather than data.
+After seeing the main results we therefore resumed the three $N{=}196$ runs from 40k to 80k steps and evaluated 60k and 80k with the same protocol.
+This was decided after the results and is not part of the pre-registration, but its analysis and decision rule were written down before it ran.
+Resuming restores optimizer, RNG and sampler state; on a short check, resumed and uninterrupted training gave bit-identical weights.
+
+Success at 80k is $14.2 \pm 4.8\%$ (seeds 14.0, 19.0, 9.5), compared with $11.8 \pm 1.5\%$ at 40k: a paired difference of $+2.3$\pp{} (95\% CI $-1.5$ to $+6.0$), which by the pre-specified rule is no discernible gain (Figure~\ref{fig:supp}).
+Average maximum reward still increases, by $+0.058$ (CI $+0.027$ to $+0.090$), consistently across the three seeds.
+Training longer thus continues to improve how far the block is pushed but has not yet translated into reliable completions.
+The 40k curve may understate the $N{=}196$ success rate by a few points, but the step from 20k to 40k is not repeated from 40k to 80k, and the conclusion of Q1 is unchanged.
+Because the other sizes were not retrained, the 80k numbers cannot replace the end point of the main curve.
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=\linewidth]{supplement_steps_n196.pdf}
+  \caption{$N{=}196$ trained to 80k steps. 10k--40k: main runs; 60k--80k (gray region): post-hoc supplement. Gray points: seeds; blue: mean $\pm$ SD; band: 95\% CI. Dashed: $N{=}100$ at 40k for reference. Right: held-out action error (mean $\pm$ SD over seeds).}
+  \label{fig:supp}
+\end{figure}
+
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Shape of the curve.}
+Over a 20-fold range of dataset size, ACT's success on PushT grows steadily in $\log N$ without saturating, and is still low at the largest size available.
+Of the four outcomes we anticipated when planning the study (still rising, rise then plateau, flat, or dominated by noise), the result is clearly ``still rising'', with a slow start: below about 25 demonstrations the policy almost never succeeds and barely moves the block, and between 25 and 50 demonstrations it acquires the pushing behavior that produces most of the reward gain.
+Reliable completion of the final alignment, which the 0.95 threshold requires, is the part that 196 demonstrations do not yet provide.
+For a practitioner the implication is cautious: in this setup, about 50 demonstrations are needed before ACT makes consistent progress, and success on the order of 10\% needs the whole dataset; we cannot say how many demonstrations would be enough for high success.
+We emphasize that this is a statement about ACT with default hyperparameters on PushT; a different policy class such as Diffusion Policy \citep{chi2023diffusion}, or tuned hyperparameters, may produce a very different curve.
+
+\paragraph{Variance is not a small-data problem only.}
+Contrary to H2, the uncertainty that matters most is between seeds at intermediate $N$.
+With three seeds, the 95\% interval for the $N{=}100$ success rate spans 3.5\% to 10.5\%.
+A single-seed comparison of $N{=}50$ and $N{=}100$ could have concluded anything from ``no benefit'' (seed 2: 3.0\% vs.\ 3.5\%) to ``more than doubles''.
+
+\paragraph{Offline error is not a substitute for rollouts.}
+Across all runs and checkpoints, held-out action error correlates with closed-loop performance (exploratory E2; Spearman $\rho = -0.55$ with success, $-0.71$ with reward, $n{=}45$; Figure~\ref{fig:val}).
+That correlation is carried by differences between dataset sizes.
+Within a run, held-out error is flat while success changes several-fold: at $N{=}196$, \texttt{val\_l1} is 0.446 at 10k and 0.460 at 40k while success goes from 1.7\% to 11.8\%.
+This agrees with \citet{mandlekar2021matters}: offline loss can rank datasets but cannot select checkpoints, and a study that stopped training at the minimum of validation error would have reported a much worse policy.
+Our selection-set protocol, which costs 50 extra rollouts per checkpoint, consistently picked the later, better checkpoints.
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{val_l1_vs_success.pdf}
+  \caption{Held-out action error vs.\ test performance for every run and checkpoint (E2, exploratory; $n{=}45$, checkpoints of one run are not independent). Color: $N$; marker: checkpoint. Error separates dataset sizes, but within a size it barely changes while performance rises with training.}
+  \label{fig:val}
+\end{figure}
+
+% =====================================================================
+\section{Limitations}
+
+\begin{itemize}
+  \item \textbf{Scope.} One task, one policy class, simulation only, and no hyperparameter tuning; \texttt{n\_action\_steps} is the only setting changed from LeRobot's defaults. Different hyperparameters (e.g., a larger learning rate or longer training) might change the curve's level and possibly its shape.
+  \item \textbf{Few seeds.} Three seeds per size; each seed changes initialization and the demonstration subset together, so their effects cannot be separated. The seed count dominates the uncertainty: with 200 episodes per model, the binomial standard error of a single model's success rate is about 2\pp{} at 10\% success, smaller than the observed seed spread at $N{=}100$.
+  \item \textbf{Low resolution and range.} Five dataset sizes, with the largest limited by the dataset itself; the shape beyond 196 demonstrations and the location of any plateau are unknown, and the fitted asymptote is not identified.
+  \item \textbf{Fixed step budget.} Small datasets are trained for far more epochs. We found no sign that this hurts them, but larger datasets were still improving at 40k; the 80k supplement covers only $N{=}196$, is post hoc, and its gain in success is not distinguishable from zero.
+  \item \textbf{Non-comparable variance at $N{=}196$.} All seeds use the same 196 demonstrations, so variance at that size excludes subset sampling.
+  \item \textbf{Strict success criterion.} Success requires 0.95 coverage, which makes most rates small and compresses differences; we therefore also report coverage and threshold sensitivity.
+  \item \textbf{Offline error.} The held-out set has only 10 demonstrations; normalization statistics come from the full dataset (a minor leak for small $N$).
+  \item \textbf{Numerical sensitivity.} Results were made reproducible by deterministic training and CPU evaluation; GPU inference gave slightly different rollouts (up to 0.02 in an episode's maximum reward in a smoke test), so individual-episode outcomes are sensitive to numerical noise, although aggregates over 200 episodes should not be.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}
+
+We measured a pre-registered demonstration-efficiency curve for ACT on PushT with three seeds and 200 evaluation episodes per model.
+Performance improves steadily with every increase in data from 25 to 196 demonstrations and has not saturated, but success remains low (about 12\% at 196 demonstrations, 14\% when trained twice as long), most failures are partial pushes, and seed-to-seed variation at intermediate dataset sizes is as large as the difference between adjacent sizes.
+The most important limitation is scope: one task, one policy with default hyperparameters, and three seeds.
+
+\FloatBarrier
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% =====================================================================
+\clearpage
+\appendix
+\section{Reproducibility Statement}
+\label{app:repro}
+
+\begin{description}\setlength\itemsep{1pt}
+  \item[Code and data.] Repository: \textcolor{red}{[GitHub URL]}. Main runs at commit \texttt{3caa468}; 80k supplement at \texttt{89786d7}; all runs recorded a clean working tree. \texttt{python scripts/run\_experiments.py -{}-include-extension} reproduces the main runs, \texttt{scripts/run\_supplement.py} the supplement, and \texttt{scripts/analyze.py}, \texttt{scripts/plot\_results.py} and \texttt{scripts/analyze\_supplement.py} every number, table and figure from the logged outputs. Pre-registration: \texttt{docs/preregistration.md} (commit \texttt{a760ca5}, before the first run).
+  \item[Environment.] Windows 11; Python 3.12.16; PyTorch 2.14.0 (CUDA 13.0, cuDNN 9.24); LeRobot 0.7.0; gym-pusht 0.1.8; gymnasium 1.4.0; NumPy 2.2.6; analysis with SciPy 1.18.1 and Matplotlib 3.11.2. All versions are pinned in \texttt{requirements-lock.txt} and \texttt{environment.yml}.
+  \item[Hardware.] NVIDIA GeForce RTX 4070 SUPER (12\,GB) for training; Intel Core i5-14400F (16 threads), 32\,GB RAM; evaluation on the CPU with 6 threads.
+  \item[Data.] \texttt{lerobot/pusht}, revision v3.0 (206 demonstrations). Held-out demonstrations: indices 3, 8, 15, 35, 53, 61, 101, 126, 167, 205 (NumPy \texttt{default\_rng(0)}). Training subset for seed $s$: the first $N$ of a random permutation of the other 196 demonstrations (\texttt{default\_rng(s)}; \texttt{scripts/subsets.py}); exact indices per run in \texttt{outputs/runs/*/manifest.json}.
+  \item[Random seeds.] Training seeds 1, 2, 3 (also determine the subsets). Test-set environment seeds 1000--1199 (200 episodes per model and checkpoint); selection set 2000--2049 (50 episodes). Bootstrap seed 0 (10{,}000 resamples; 2{,}000 for the curve fit); rerunning with seed 1 moved CI endpoints by at most 0.17\pp.
+  \item[Training.] 40{,}000 steps, batch size 8, 4 data-loader workers, deterministic cuDNN, checkpoints every 5{,}000 steps; ACT defaults except \texttt{n\_action\_steps}${}=10$. 15 runs; 30.1--31.7 minutes each (7.8\,h total). Supplement: 3 runs resumed to 80{,}000 steps, about 31 minutes each.
+  \item[Evaluation.] 90 closed-loop evaluations in the main study (15 runs $\times$ 3 checkpoints $\times$ 2 sets; 11{,}250 episodes), 3.2\,h total, plus 12 in the supplement (1{,}500 episodes). Each episode lasts at most 300 steps. The main study ran from 00:22 to 08:24 with training and evaluation overlapped.
+  \item[AI assistance.] \textcolor{red}{[Author to confirm and edit.]} Claude Code (Anthropic) was used to write the experiment, analysis and plotting scripts and the planning documents, and to draft this report. The experimental design, hypotheses and all decisions were reviewed by the author; every number in the report is produced by the analysis scripts from logged outputs, and the scripts were checked against independent recomputations recorded in \texttt{docs/testing\_verify\_plan.md}.
+\end{description}
+
+\end{document}
